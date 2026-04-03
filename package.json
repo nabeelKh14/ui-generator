@@ -1,0 +1,45 @@
+{
+  "name": "remotion",
+  "version": "1.0.0",
+  "description": "My Remotion video",
+  "repository": {},
+  "license": "UNLICENSED",
+  "private": true,
+  "dependencies": {
+    "@google/genai": "^1.48.0",
+    "@react-spring/web": "^10.0.3",
+    "@remotion/cli": "4.0.443",
+    "@remotion/lottie": "4.0.443",
+    "@remotion/renderer": "4.0.443",
+    "@remotion/tailwind-v4": "4.0.443",
+    "@types/d3": "^7.4.3",
+    "@types/papaparse": "^5.5.2",
+    "csv-parse": "^6.2.1",
+    "d3": "^7.9.0",
+    "framer-motion": "^12.38.0",
+    "papaparse": "^5.5.3",
+    "react": "19.2.3",
+    "react-dom": "19.2.3",
+    "remotion": "4.0.443"
+  },
+  "devDependencies": {
+    "@remotion/eslint-config-flat": "4.0.443",
+    "@types/react": "19.2.7",
+    "@types/web": "0.0.166",
+    "autoprefixer": "^10.4.27",
+    "eslint": "^9.39.4",
+    "postcss": "^8.5.8",
+    "prettier": "3.8.1",
+    "tailwindcss": "^4.2.2",
+    "typescript": "5.9.3"
+  },
+  "scripts": {
+    "dev": "remotion studio",
+    "build": "remotion bundle",
+    "upgrade": "remotion upgrade",
+    "lint": "eslint src && tsc"
+  },
+  "sideEffects": [
+    "*.css"
+  ]
+}
