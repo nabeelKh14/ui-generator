@@ -1,141 +1,319 @@
 "use client";
-import { Audio, useCurrentFrame, useVideoConfig, spring, interpolate, staticFile } from 'remotion';
-import { SceneShell, HeroText, FloatingCard, CenterObject, MetaRow, tokens, fadeIn, softSpring } from '../../components/AiryDesignSystem';
+import {Audio, staticFile, useCurrentFrame, useVideoConfig, interpolate, Easing} from 'remotion';
 import React from 'react';
 
-export const GeneratedVideo: React.FC<{ audioFile: string; transcriptFile: string }> = ({ audioFile, transcriptFile }) => {
+const syne = {fontFamily: 'Syne, Arial, sans-serif'};
+const syneMono = {fontFamily: '"Syne Mono", monospace'};
+const dmSerif = {fontFamily: '"DM Serif Display", serif'};
+
+const styles: {[key: string]: React.CSSProperties} = {
+	container: {
+		flex: 1,
+		backgroundColor: '#080808',
+		color: '#F0EDE6',
+	},
+	scene: {
+		position: 'absolute',
+		width: '100%',
+		height: '100%',
+		display: 'flex',
+		flexDirection: 'column',
+		justifyContent: 'center',
+		alignItems: 'center',
+		textAlign: 'center',
+		padding: '80px',
+		boxSizing: 'border-box',
+	},
+	headline: {
+		...syne,
+		fontWeight: 700,
+		fontSize: '64px',
+		lineHeight: 1.2,
+		margin: 0,
+	},
+	subHeadline: {
+		...syne,
+		fontWeight: 400,
+		fontSize: '32px',
+		color: '#555555',
+		margin: '20px 0 0 0',
+	},
+	productName: {
+		...syne,
+		fontWeight: 800,
+		fontSize: '96px',
+		letterSpacing: '-2px',
+		color: '#F0EDE6',
+	},
+	tagline: {
+		...syne,
+		fontWeight: 400,
+		fontSize: '28px',
+		color: '#F0EDE6',
+		opacity: 0.8,
+		marginTop: '16px',
+	},
+	pullQuote: {
+		...dmSerif,
+		fontStyle: 'italic',
+		fontWeight: 400,
+		fontSize: '52px',
+		lineHeight: 1.4,
+	},
+	dashboardGrid: {
+		display: 'grid',
+		gridTemplateColumns: '1fr 1fr',
+		gridTemplateRows: '1fr 1fr',
+		gap: '20px',
+		width: '90%',
+		height: '70%',
+		maxWidth: '1200px',
+	},
+	card: {
+		backgroundColor: '#111111',
+		border: '1px solid rgba(255, 255, 255, 0.07)',
+		borderRadius: '8px',
+		padding: '24px',
+		display: 'flex',
+		flexDirection: 'column',
+		justifyContent: 'space-between',
+	},
+	cardTitle: {
+		...syneMono,
+		fontSize: '16px',
+		color: '#555555',
+		textTransform: 'uppercase',
+		margin: 0,
+	},
+	source: {
+		...syneMono,
+		position: 'absolute',
+		bottom: '20px',
+		right: '20px',
+		fontSize: '12px',
+		color: '#333333',
+	},
+};
+
+const timeToFrame = (time: number, fps: number) => time * fps;
+
+const Scene: React.FC<{
+	from: number;
+	to: number;
+	children: React.ReactNode;
+	style?: React.CSSProperties;
+}> = ({from, to, children, style}) => {
 	const frame = useCurrentFrame();
-	const { fps, width, height } = useVideoConfig();
+	const {durationInFrames} = useVideoConfig();
 
-	// Scene 1: "Trading crypto shouldn't feel like gambling." (0s - 2.76s)
-	const scene1Start = 0 * fps;
-	const scene1End = 2.76 * fps;
-	const scene1Opacity = interpolate(frame, [scene1Start, scene1Start + 15, scene1End - 15, scene1End], [0, 1, 1, 0], { extrapolateRight: 'clamp' });
-	const parallax1 = Math.sin(frame / 30) * 10;
+	const opacity = interpolate(
+		frame,
+		[from, from + 15, to - 15, to],
+		[0, 1, 1, 0],
+		{extrapolateLeft: 'clamp', extrapolateRight: 'clamp'}
+	);
 
-	// Scene 2: "Meet product name..." (2.76s - 10.96s)
-	const scene2Start = 2.76 * fps;
-	const scene2End = 10.96 * fps;
-	const scene2Opacity = interpolate(frame, [scene2Start, scene2Start + 15, scene2End - 15, scene2End], [0, 1, 1, 0], { extrapolateRight: 'clamp' });
-	const parallax2 = Math.sin(frame / 35 + 1) * 12;
-
-	// Scene 3: "Track live markets..." (10.96s - 18.84s)
-	const scene3Start = 10.96 * fps;
-	const scene3End = 18.84 * fps;
-	const scene3Opacity = interpolate(frame, [scene3Start, scene3Start + 15, scene3End - 15, scene3End], [0, 1, 1, 0], { extrapolateRight: 'clamp' });
-	const parallax3 = Math.sin(frame / 40 + 2) * 15;
-
-	// Scene 4: "No clutter, no guesswork..." (18.84s - 24.41s)
-	const scene4Start = 18.84 * fps;
-	const scene4End = 24.41 * fps;
-	const scene4Opacity = interpolate(frame, [scene4Start, scene4Start + 15, scene4End - 15, scene4End], [0, 1, 1, 0], { extrapolateRight: 'clamp' });
-	const parallax4 = Math.sin(frame / 25 + 3) * 8;
-
-	// Scene 5: "Product name, where speed meets strategy..." (24.41s - end)
-	const scene5Start = 24.41 * fps;
-	const scene5End = 29 * fps;
-	const scene5Opacity = interpolate(frame, [scene5Start, scene5Start + 15], [0, 1], { extrapolateRight: 'clamp' });
-	const parallax5 = Math.sin(frame / 30 + 4) * 10;
+	if (opacity === 0) return null;
 
 	return (
-		<SceneShell>
+		<div style={{...styles.scene, opacity, ...style}}>
+			{children}
+		</div>
+	);
+};
+
+const CliffChart: React.FC = () => {
+	const frame = useCurrentFrame();
+	const {fps} = useVideoConfig();
+	const animationStart = timeToFrame(0.5, fps);
+
+	const progress = interpolate(frame, [animationStart, animationStart + 60], [0, 1], {
+		easing: Easing.out(Easing.ease),
+		extrapolateRight: 'clamp',
+	});
+
+	const path = "M0,150 L100,120 L200,140 L300,100 L400,120 L500,80 L600,100 L700,50 L800,250";
+	const pathLength = 1054; // Pre-calculated path length
+
+	const strokeDashoffset = interpolate(progress, [0, 1], [pathLength, 0]);
+
+	return (
+		<svg width="800" height="300" viewBox="0 0 800 300" style={{marginTop: '40px'}}>
+			<path
+				d={path}
+				fill="none"
+				stroke="#FF4D4D"
+				strokeWidth="3"
+				strokeDasharray={pathLength}
+				strokeDashoffset={strokeDashoffset}
+				strokeLinecap="round"
+			/>
+		</svg>
+	);
+};
+
+const DashboardCard: React.FC<{title: string; delay: number; children: React.ReactNode}> = ({title, delay, children}) => {
+	const frame = useCurrentFrame();
+	const {fps} = useVideoConfig();
+	const animationStart = timeToFrame(11.5, fps) + delay;
+
+	const opacity = interpolate(frame, [animationStart, animationStart + 20], [0, 1], {
+		easing: Easing.out(Easing.ease),
+		extrapolateRight: 'clamp',
+	});
+	const transform = `scale(${interpolate(frame, [animationStart, animationStart + 20], [0.95, 1], {
+		easing: Easing.out(Easing.ease),
+		extrapolateRight: 'clamp',
+	})})`;
+
+	return (
+		<div style={{...styles.card, opacity, transform}}>
+			<h3 style={styles.cardTitle}>{title}</h3>
+			{children}
+		</div>
+	);
+};
+
+const MiniLineChart: React.FC = () => {
+	const frame = useCurrentFrame();
+	const {fps} = useVideoConfig();
+	const animationStart = timeToFrame(12, fps);
+	const progress = interpolate(frame, [animationStart, animationStart + 45], [0, 1], {
+		easing: Easing.out(Easing.ease),
+		extrapolateRight: 'clamp',
+	});
+	const path = "M0,80 L20,70 L40,75 L60,60 L80,50 L100,40";
+	const pathLength = 118;
+	const strokeDashoffset = interpolate(progress, [0, 1], [pathLength, 0]);
+
+	return (
+		<svg width="100%" height="100" viewBox="0 0 100 100" style={{overflow: 'visible'}}>
+			<path d={path} fill="none" stroke="#4DFF6E" strokeWidth="2" strokeDasharray={pathLength} strokeDashoffset={strokeDashoffset} />
+		</svg>
+	);
+};
+
+const MiniGauge: React.FC = () => {
+	const frame = useCurrentFrame();
+	const {fps} = useVideoConfig();
+	const animationStart = timeToFrame(12.5, fps);
+	const progress = interpolate(frame, [animationStart, animationStart + 45], [0, 0.75], {
+		easing: Easing.out(Easing.ease),
+		extrapolateRight: 'clamp',
+	});
+	const r = 40;
+	const circ = 2 * Math.PI * r;
+	const strokeDashoffset = circ * (1 - progress * 0.5); // Half circle
+
+	return (
+		<svg width="100%" height="100" viewBox="0 0 100 55">
+			<path d="M10,50 A40,40 0 0,1 90,50" fill="none" stroke="rgba(255,255,255,0.07)" strokeWidth="8" strokeLinecap="round" />
+			<path d="M10,50 A40,40 0 0,1 90,50" fill="none" stroke="#0033FF" strokeWidth="8" strokeLinecap="round" strokeDasharray={circ} strokeDashoffset={strokeDashoffset} />
+		</svg>
+	);
+};
+
+export const GeneratedVideo: React.FC<{audioFile: string; transcriptFile: string}> = ({audioFile}) => {
+	const frame = useCurrentFrame();
+	const {fps, durationInFrames} = useVideoConfig();
+
+	const timings = {
+		scene1: {start: timeToFrame(0, fps), end: timeToFrame(2.76, fps)},
+		scene2: {start: timeToFrame(2.76, fps), end: timeToFrame(10.96, fps)},
+		scene3: {start: timeToFrame(10.96, fps), end: timeToFrame(18.84, fps)},
+		scene4a: {start: timeToFrame(18.84, fps), end: timeToFrame(21.22, fps)},
+		scene4b: {start: timeToFrame(21.22, fps), end: timeToFrame(24.41, fps)},
+		scene5: {start: timeToFrame(24.41, fps), end: durationInFrames + fps},
+	};
+
+	const text1Opacity = interpolate(frame, [timeToFrame(0, fps), timeToFrame(0.5, fps)], [0, 1], {extrapolateRight: 'clamp'});
+	const text1Y = interpolate(frame, [timeToFrame(0, fps), timeToFrame(0.5, fps)], [20, 0], {easing: Easing.out(Easing.ease), extrapolateRight: 'clamp'});
+
+	const staggeredWords = ["FASTER", "SMARTER", "CONTROL"];
+	const wordAnimStart = timeToFrame(4.5, fps);
+
+	return (
+		<div style={styles.container}>
+			<style>
+				{`
+          @import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=Syne+Mono&family=DM+Serif+Display:ital@1&display=swap');
+        `}
+			</style>
+
+			{/* Scene 1: Gambling */}
+			<Scene from={timings.scene1.start} to={timings.scene1.end}>
+				<div style={{opacity: text1Opacity, transform: `translateY(${text1Y}px)`}}>
+					<h1 style={styles.headline}>Trading crypto shouldn't feel like gambling.</h1>
+				</div>
+				<CliffChart />
+			</Scene>
+
+			{/* Scene 2: Intro */}
+			<Scene from={timings.scene2.start} to={timings.scene2.end}>
+				<p style={{...styles.subHeadline, ...syneMono, fontSize: '20px'}}>MEET</p>
+				<h1 style={styles.productName}>PRODUCT NAME</h1>
+				<div style={{display: 'flex', flexDirection: 'column', alignItems: 'center', marginTop: '40px'}}>
+					{staggeredWords.map((word, i) => {
+						const wordOpacity = interpolate(frame, [wordAnimStart + i * 15, wordAnimStart + i * 15 + 20], [0, 1], {extrapolateRight: 'clamp'});
+						const wordY = interpolate(frame, [wordAnimStart + i * 15, wordAnimStart + i * 15 + 20], [20, 0], {easing: Easing.out(Easing.ease), extrapolateRight: 'clamp'});
+						return (
+							<div key={word} style={{opacity: wordOpacity, transform: `translateY(${wordY}px)`}}>
+								<p style={{...styles.headline, fontSize: '48px', color: '#555555'}}>{word}</p>
+							</div>
+						);
+					})}
+				</div>
+			</Scene>
+
+			{/* Scene 3: Dashboard */}
+			<Scene from={timings.scene3.start} to={timings.scene3.end}>
+				<div style={styles.dashboardGrid}>
+					<DashboardCard title="LIVE MARKETS" delay={0}>
+						<MiniLineChart />
+					</DashboardCard>
+					<DashboardCard title="AUTOMATE STRATEGIES" delay={10}>
+						<svg width="100%" height="100" viewBox="0 0 100 100">
+							<path d="M10 20 L 40 20 L 60 40 L 90 40" stroke="#555" strokeWidth={2} fill="none" />
+							<path d="M10 80 L 40 80 L 60 60 L 90 60" stroke="#555" strokeWidth={2} fill="none" />
+							<circle cx="10" cy="20" r="4" fill="#0033FF" />
+							<circle cx="10" cy="80" r="4" fill="#0033FF" />
+							<circle cx="90" cy="40" r="4" fill="#4DFF6E" />
+							<circle cx="90" cy="60" r="4" fill="#4DFF6E" />
+						</svg>
+					</DashboardCard>
+					<DashboardCard title="MANAGE RISK" delay={20}>
+						<MiniGauge />
+					</DashboardCard>
+					<DashboardCard title="EXECUTE TRADES" delay={30}>
+						<div style={{...syneMono, fontSize: '14px', lineHeight: 1.8}}>
+							<div><span style={{color: '#4DFF6E'}}>BUY</span> BTC/USD @ 68123.45</div>
+							<div><span style={{color: '#FF4D4D'}}>SELL</span> ETH/USD @ 3654.21</div>
+							<div><span style={{color: '#4DFF6E'}}>BUY</span> SOL/USD @ 168.99</div>
+						</div>
+					</DashboardCard>
+				</div>
+				<p style={styles.source}>SOURCE: REAL-TIME EXCHANGE DATA</p>
+			</Scene>
+
+			{/* Scene 4a: No Clutter */}
+			<Scene from={timings.scene4a.start} to={timings.scene4a.end}>
+				<h1 style={styles.headline}>No clutter, no guesswork.</h1>
+			</Scene>
+
+			{/* Scene 4b: Powerful Tools */}
+			<Scene from={timings.scene4b.start} to={timings.scene4b.end}>
+				<h2 style={styles.pullQuote}>
+					Just <span style={{color: '#E3120B'}}>powerful tools</span> built for serious traders.
+				</h2>
+			</Scene>
+
+			{/* Scene 5: Lockup */}
+			<Scene from={timings.scene5.start} to={timings.scene5.end}>
+				<h1 style={styles.productName}>PRODUCT NAME</h1>
+				<p style={styles.tagline}>Where speed meets strategy in crypto trading.</p>
+			</Scene>
+
 			<Audio src={staticFile(audioFile)} />
-
-			{/* Scene 1 */}
-			<div style={{ position: 'absolute', width: '100%', height: '100%', opacity: scene1Opacity, transform: `translateY(${parallax1}px)` }}>
-				<HeroText text="Trading crypto shouldn't feel like gambling." y={450} size={80} />
-				<FloatingCard
-					title="Risky Bet"
-					meta="High Volatility"
-					flag="📉"
-					x={width / 2 - 500}
-					y={200}
-					rotateFrom={-15}
-					rotateTo={-5}
-					delay={0}
-				/>
-				<FloatingCard
-					title="Lucky Guess"
-					meta="Unpredictable"
-					flag="📈"
-					x={width / 2 + 130}
-					y={600}
-					rotateFrom={15}
-					rotateTo={5}
-					delay={10}
-				/>
-			</div>
-
-			{/* Scene 2 */}
-			<div style={{ position: 'absolute', width: '100%', height: '100%', opacity: scene2Opacity, transform: `translateY(${parallax2}px)` }}>
-				<CenterObject label="Product Name" />
-				<div style={{ position: 'absolute', top: 250, width: '100%' }}>
-					<MetaRow text="The all-in-one trading platform" />
-				</div>
-				<div style={{ position: 'absolute', top: 750, width: '100%', display: 'flex', justifyContent: 'center', gap: tokens.spacing.xl }}>
-					<MetaRow text="Move Faster" flag="⚡️" delay={1 * fps} />
-					<MetaRow text="Trade Smarter" flag="💡" delay={2 * fps} />
-					<MetaRow text="Stay in Control" flag="⚙️" delay={3 * fps} />
-				</div>
-			</div>
-
-			{/* Scene 3 */}
-			<div style={{ position: 'absolute', width: '100%', height: '100%', opacity: scene3Opacity, transform: `translateY(${parallax3}px)` }}>
-				<HeroText text="One clean dashboard." y={200} size={70} color={tokens.color.accentBlue} />
-				<FloatingCard
-					title="Live Markets"
-					meta="Real-time data"
-					flag="📈"
-					x={width / 2 - 600}
-					y={350}
-					rotateFrom={-10}
-					rotateTo={-2}
-					delay={0}
-				/>
-				<FloatingCard
-					title="Automate Strategies"
-					meta="24/7 Execution"
-					flag="🤖"
-					x={width / 2 + 230}
-					y={300}
-					rotateFrom={10}
-					rotateTo={2}
-					delay={1.5 * fps}
-				/>
-				<FloatingCard
-					title="Manage Risk"
-					meta="Stop-loss & more"
-					flag="🛡️"
-					x={width / 2 - 550}
-					y={650}
-					rotateFrom={-10}
-					rotateTo={-4}
-					delay={3 * fps}
-				/>
-				<FloatingCard
-					title="Execute Trades"
-					meta="Across all exchanges"
-					flag="🔄"
-					x={width / 2 + 180}
-					y={600}
-					rotateFrom={10}
-					rotateTo={4}
-					delay={4.5 * fps}
-				/>
-			</div>
-
-			{/* Scene 4 */}
-			<div style={{ position: 'absolute', width: '100%', height: '100%', opacity: scene4Opacity, transform: `translateY(${parallax4}px)` }}>
-				<HeroText text="No clutter, no guesswork." y={400} size={90} />
-				<HeroText text="Just powerful tools for serious traders." y={520} size={60} weight={400} delay={2.4 * fps} />
-			</div>
-
-			{/* Scene 5 */}
-			<div style={{ position: 'absolute', width: '100%', height: '100%', opacity: scene5Opacity, transform: `translateY(${parallax5}px)` }}>
-				<CenterObject label="Product Name" />
-				<HeroText text="Where speed meets strategy." y={700} size={70} color={tokens.color.accentBlue} />
-			</div>
-
-		</SceneShell>
+		</div>
 	);
 };

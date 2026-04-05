@@ -32,16 +32,14 @@ Please generate the Remotion React component for this video.
 We will wrap your generated component in a <Player />. 
 
 CRITICAL REQUIREMENT: Sync the visuals to the audio!
-- Use dummy data for \`image\` inside FloatingCard instead of actual images. Pass \`image=""\` to not break rendering, or just omit the \`image\` property entirely if the component allows it. Unsplash URLs are getting blocked.
-- For example, if a key phrase starts at 2.5 seconds, use \`const { fps } = useVideoConfig();\` and calculate the frame as \`2.5 * fps\` to start an animation using \`spring\` or \`interpolate\` at that frame.
+- For example, if a key phrase starts at 2.5 seconds, use \`const { fps } = useVideoConfig();\` and calculate the frame as \`2.5 * fps\` to start an animation using \`interpolate\` at that frame.
+- ALWAYS pass frame numbers (not seconds) to the \`interpolate()\` function.
+- IMPORTANT: When defining arrays for \`interpolate\`, the input range MUST be strictly monotonically increasing (e.g. \`[10, 20, 30]\`, not \`[20, 10, 30]\` or \`[10, 10, 20]\`), otherwise Remotion will throw a fatal error.
 - You can hardcode the text and timings directly into the component based on the transcript provided above.
 - Make sure to use \`<Audio src={staticFile(audioFile)} />\` to play the audio.
-- VERY IMPORTANT: When creating wrapper \`div\`s for your scenes or phrases, you MUST style them with \`position: 'absolute', width: '100%', height: '100%'\` so that the absolutely positioned children inside them (like HeroText and FloatingCard) don't collapse into 0px width!
+- VERY IMPORTANT: When creating wrapper \`div\`s for your scenes or phrases, you MUST style them with \`position: 'absolute', width: '100%', height: '100%'\` so that the absolutely positioned children inside them don't collapse into 0px width!
 
-IMPORTANT: Change the import of AiryDesignSystem to:
-import { SceneShell, HeroText, FloatingCard, CenterObject, MetaRow, tokens, fadeIn, softSpring } from '../../components/AiryDesignSystem';
-
-Also import Audio, useCurrentFrame, useVideoConfig, spring, interpolate, staticFile from 'remotion'.
+Also import Audio, useCurrentFrame, useVideoConfig, interpolate, staticFile from 'remotion'.
 
 Export your component as:
 export const GeneratedVideo: React.FC<{ audioFile: string; transcriptFile: string }> = ({ audioFile, transcriptFile }) => { ... }

@@ -143,6 +143,17 @@ export default function Home() {
     }
   };
 
+  const handleLoadDraft = (draft: any) => {
+    setResult({
+      audioFile: draft.audioFile,
+      transcriptFile: draft.transcriptFile,
+      transcript: draft.transcript
+    });
+    setEditableTranscript(draft.transcript ? JSON.stringify(draft.transcript, null, 2) : '');
+    setSystemPrompt(draft.systemPrompt || systemPrompt);
+    setScript(draft.script || script);
+  };
+
   const handlePreview = async () => {
     setLoading(true);
     setError(null);
