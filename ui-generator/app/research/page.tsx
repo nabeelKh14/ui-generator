@@ -2,7 +2,7 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
 "use client";
 
-import React, { useState, useRef } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 
 const TODAY = new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
@@ -34,6 +34,21 @@ export default function ResearchAgent() {
   const [finalArticle, setFinalArticle] = useState('');
   const [finalScript, setFinalScript] = useState('');
   const [reviews, setReviews] = useState<{ artRev: string, scrRev: string } | null>(null);
+
+  // Script management
+  const [savedScripts, setSavedScripts] = useState<any[]>([]);
+  const [currentDraftId, setCurrentDraftId] = useState<string | null>(null);
+
+  useEffect(() => {
+    fetch('/api/drafts')
+      .then(res => res.json())
+      .then(data => {
+        if (data.drafts) {
+          setSavedScripts(data.drafts.filter((d: any) => !!d.script));
+        }
+      })
+      .catch(console.error);
+  }, []);
 
   // Agent States
   const [agents, setAgents] = useState({
@@ -249,6 +264,28 @@ export default function ResearchAgent() {
       setFinalScript(scrFinal);
       addLog('EDITOR', 'to', 'Final article and script ready');
 
+      // Auto-save the script as a draft
+      try {
+        const saveRes = await fetch('/api/drafts', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ script: scrFinal }),
+        });
+        if (saveRes.ok) {
+          const data = await saveRes.json();
+          setCurrentDraftId(data.draftId);
+          // Refresh saved scripts
+          fetch('/api/drafts')
+            .then(r => r.json())
+            .then(d => {
+              if (d.drafts) setSavedScripts(d.drafts.filter((dr: any) => !!dr.script));
+            })
+            .catch(() => {});
+        }
+      } catch (e) {
+        console.error('Failed to auto-save script:', e);
+      }
+
       // DONE
       setGlobalState({ stat: `pipeline complete — ${Math.floor((Date.now() - startTimeRef.current) / 1000)}s`, dotClass: 'on' });
       setFooterMsg(`Complete in ${Math.floor((Date.now() - startTimeRef.current) / 1000)}s — article + 6-min script + reviews ready`);
@@ -268,27 +305,33 @@ export default function ResearchAgent() {
   };
 
   const handleSendToVideoGenerator = async () => {
-    // Save draft with only the script so the Video Generator can pick it up
-    try {
-      const response = await fetch('/api/drafts', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          script: finalScript,
-          audioFile: '',
-          transcriptFile: '',
-          transcript: '',
-          systemPrompt: '' // It will use default
-        }),
-      });
-      if (response.ok) {
-        // Navigate back to home
+    if (currentDraftId) {
+      router.push('/?draftId=' + currentDraftId);
+    } else {
+      // Save draft with only the script so the Video Generator can pick it up
+      try {
+        const response = await fetch('/api/drafts', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            script: finalScript,
+            audioFile: '',
+            transcriptFile: '',
+            transcript: '',
+            systemPrompt: '' // It will use default
+          }),
+        });
+        if (response.ok) {
+          const data = await response.json();
+          router.push('/?draftId=' + data.draftId);
+        } else {
+          router.push('/');
+        }
+      } catch (e) {
+        console.error(e);
+        // In worst case just route with query param (but URL might be too long)
         router.push('/');
       }
-    } catch (e) {
-      console.error(e);
-      // In worst case just route with query param (but URL might be too long)
-      router.push('/');
     }
   };
 
@@ -347,9 +390,28 @@ export default function ResearchAgent() {
         <span style={{fontFamily:'IBM Plex Mono',fontSize:11,letterSpacing:2,color:'#58565e',textTransform:'uppercase'}}>
           Intelligence Network <span style={{color:'#f2c441'}}>v2</span>
         </span>
-        <button onClick={() => router.push('/')} className="tbtn ml-4 mr-auto border-[#f2c441] text-[#f2c441] hover:text-[#f2c441] hover:bg-[#1a1805]">
+        <button onClick={() => router.push('/')} className="tbtn ml-4 border-[#f2c441] text-[#f2c441] hover:text-[#f2c441] hover:bg-[#1a1805]">
           ← Back to UI Generator
         </button>
+        <select 
+          className="ml-4 mr-auto bg-[#15151a] border border-[#35353f] text-[#eae8e0] text-[10px] p-1 rounded outline-none"
+          value={currentDraftId || ''}
+          onChange={(e) => {
+            const draft = savedScripts.find(d => d.timestamp === e.target.value);
+            if (draft) {
+              setFinalScript(draft.script);
+              setCurrentDraftId(draft.timestamp);
+              setActiveTab('script');
+            }
+          }}
+        >
+          <option value="" disabled>Load Saved Script...</option>
+          {savedScripts.map(s => (
+            <option key={s.timestamp} value={s.timestamp}>
+              {new Date(Number(s.timestamp)).toLocaleString()}
+            </option>
+          ))}
+        </select>
         <div className="pill"><span className={`dot ${globalState.dotClass}`}></span><span>{globalState.stat}</span></div>
       </div>
 

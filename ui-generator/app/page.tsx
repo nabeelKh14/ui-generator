@@ -52,6 +52,30 @@ export default function Home() {
     }
   }, [mode]);
 
+  useEffect(() => {
+    // If there is a draftId in the URL, load it
+    const searchParams = new URLSearchParams(window.location.search);
+    const draftId = searchParams.get('draftId');
+    if (draftId) {
+      fetch('/api/drafts')
+        .then(res => res.json())
+        .then(data => {
+          if (data.drafts) {
+            const draft = data.drafts.find((d: any) => d.timestamp === draftId);
+            if (draft) {
+              handleLoadDraft(draft);
+              setMode('generate');
+            }
+          }
+        })
+        .catch(err => console.error('Failed to load draft from URL:', err));
+      
+      // Clean up URL without reloading
+      const newUrl = window.location.pathname;
+      window.history.replaceState({}, document.title, newUrl);
+    }
+  }, []);
+
   const handleSelectAsset = (timestamp: string) => {
     setSelectedAsset(timestamp);
     const asset = assets.find(a => a.timestamp === timestamp);
@@ -277,6 +301,12 @@ export default function Home() {
               className={`px-6 py-2 rounded-xl font-semibold transition-all ${mode === 'drafts' ? 'bg-blue-600 text-white shadow-md' : 'bg-gray-100 text-gray-600 hover:bg-gray-200'}`}
             >
               Saved Drafts
+            </button>
+            <button
+              onClick={() => router.push('/research')}
+              className="px-6 py-2 rounded-xl font-semibold transition-all bg-purple-100 text-purple-700 hover:bg-purple-200 border border-purple-200 ml-auto"
+            >
+              🧠 Research Agent
             </button>
           </div>
 
