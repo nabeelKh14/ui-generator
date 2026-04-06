@@ -22,6 +22,13 @@ export async function POST(req: Request) {
       fs.mkdirSync(publicDir, { recursive: true });
     }
 
+    // Strip visual/audio cues so ElevenLabs doesn't read them out loud
+    // e.g. removes [PAUSE], [FAST], (MUSIC SHIFTS), (SOUND of door slamming)
+    const spokenScript = script
+      .replace(/\[.*?\]/g, '')
+      .replace(/\(.*?\)/g, '')
+      .trim();
+
     const audioFileName = `audio-${Date.now()}.mp3`;
     const transcriptFileName = `transcript-${Date.now()}.json`;
     const audioPath = path.join(publicDir, audioFileName);
@@ -40,7 +47,7 @@ export async function POST(req: Request) {
         'Content-Type': 'application/json',
       },
       body: JSON.stringify({
-        text: script,
+        text: spokenScript,
         model_id: 'eleven_multilingual_v2',
         voice_settings: {
           stability: 0.5,

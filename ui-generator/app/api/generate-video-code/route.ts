@@ -22,7 +22,7 @@ export async function POST(req: Request) {
     // We want to pass the transcript so it knows the timings if needed,
     // and the original script for context.
     const userPrompt = `
-Here is the script for the video:
+Here is the original script for the video (which includes stage, audio, and visual cues):
 "${script}"
 
 Here is the generated transcript with phrase-level timestamps:
@@ -31,15 +31,25 @@ ${transcript}
 Please generate the Remotion React component for this video.
 We will wrap your generated component in a <Player />. 
 
-CRITICAL REQUIREMENT: Sync the visuals to the audio!
+CRITICAL REQUIREMENT 1: SYNC THE VISUALS TO AUDIO
 - For example, if a key phrase starts at 2.5 seconds, use \`const { fps } = useVideoConfig();\` and calculate the frame as \`2.5 * fps\` to start an animation using \`interpolate\` at that frame.
 - ALWAYS pass frame numbers (not seconds) to the \`interpolate()\` function.
 - IMPORTANT: When defining arrays for \`interpolate\`, the input range MUST be strictly monotonically increasing (e.g. \`[10, 20, 30]\`, not \`[20, 10, 30]\` or \`[10, 10, 20]\`), otherwise Remotion will throw a fatal error.
 - You can hardcode the text and timings directly into the component based on the transcript provided above.
-- Make sure to use \`<Audio src={staticFile(audioFile)} />\` to play the audio.
+- Make sure to use \`<Audio src={staticFile(audioFile)} />\` to play the main voiceover audio.
+
+CRITICAL REQUIREMENT 2: FILTERING MECHANISM FOR AUDIO/VISUAL CUES
+- The original script contains bracketed or parenthetical cues (e.g., [PAUSE], (MUSIC SHIFTS to pulsing beat), (SOUND of door slamming), [FAST]).
+- DO NOT display these cues as text on the screen! They are instructions, not spoken words.
+- However, you MUST translate these cues into actual Remotion code using the \`<Audio>\` and \`<Sequence>\` components.
+- If the script mentions background music (e.g., "tense electronic music"), add an \`<Audio src={staticFile('music.mp3')} volume={0.8} />\` inside a \`<Sequence>\`.
+- You can animate the \`volume\` prop using \`interpolate()\` if the script says "(MUSIC SHIFTS to...)" to create crossfades or volume swells.
+- If the script mentions a sound effect (e.g., "(SOUND of door slamming)"), insert a short \`<Audio src={staticFile('sfx.mp3')} />\` component wrapped in a \`<Sequence>\` that starts at the exact frame corresponding to that cue's location in the transcript.
+- Use \`@remotion/media-utils\` features like \`useAudioData\` and \`visualizeAudio\` if you need to create audio-reactive visual elements (like pulsing frequencies) when the script describes a "pulsing beat" or "audio reactive".
+
 - VERY IMPORTANT: When creating wrapper \`div\`s for your scenes or phrases, you MUST style them with \`position: 'absolute', width: '100%', height: '100%'\` so that the absolutely positioned children inside them don't collapse into 0px width!
 
-Also import Audio, useCurrentFrame, useVideoConfig, interpolate, staticFile from 'remotion'.
+Also import Audio, useCurrentFrame, useVideoConfig, interpolate, staticFile, Sequence from 'remotion'.
 
 Export your component as:
 export const GeneratedVideo: React.FC<{ audioFile: string; transcriptFile: string }> = ({ audioFile, transcriptFile }) => { ... }
