@@ -34,3 +34,32 @@ export async function GET() {
     return NextResponse.json({ error: error.message }, { status: 500 });
   }
 }
+
+export async function POST(req: Request) {
+  try {
+    const { script, audioFile, transcriptFile, transcript, systemPrompt } = await req.json();
+
+    const draftsDir = path.join(process.cwd(), 'drafts');
+    if (!fs.existsSync(draftsDir)) {
+      fs.mkdirSync(draftsDir, { recursive: true });
+    }
+
+    const timestamp = Date.now().toString();
+    const draftMeta = {
+      timestamp,
+      audioFile: audioFile || '',
+      transcriptFile: transcriptFile || '',
+      script: script || '',
+      transcript: transcript || '',
+      systemPrompt: systemPrompt || '',
+      createdAt: new Date().toISOString(),
+    };
+
+    fs.writeFileSync(path.join(draftsDir, `draft-${timestamp}.json`), JSON.stringify(draftMeta, null, 2));
+
+    return NextResponse.json({ success: true, draftId: timestamp });
+  } catch (error: any) {
+    console.error('Error saving draft:', error);
+    return NextResponse.json({ error: error.message }, { status: 500 });
+  }
+}
