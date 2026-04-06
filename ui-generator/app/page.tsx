@@ -144,12 +144,25 @@ export default function Home() {
   };
 
   const handleLoadDraft = (draft: any) => {
+    let parsedTranscript = draft.transcript;
+    try {
+      if (typeof draft.transcript === 'string') {
+        parsedTranscript = JSON.parse(draft.transcript);
+      }
+    } catch (e) {
+      console.warn("Could not parse draft transcript", e);
+    }
+
     setResult({
       audioFile: draft.audioFile,
       transcriptFile: draft.transcriptFile,
-      transcript: draft.transcript
+      transcript: parsedTranscript
     });
-    setEditableTranscript(draft.transcript ? JSON.stringify(draft.transcript, null, 2) : '');
+    setEditableTranscript(
+      typeof draft.transcript === 'string' 
+        ? draft.transcript 
+        : (draft.transcript ? JSON.stringify(draft.transcript, null, 2) : '')
+    );
     setSystemPrompt(draft.systemPrompt || systemPrompt);
     setScript(draft.script || script);
   };
