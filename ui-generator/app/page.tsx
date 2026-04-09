@@ -28,9 +28,20 @@ export default function Page() {
   const [loading, setLoading] = useState(false);
   const [isGeneratingScript, setIsGeneratingScript] = useState(false);
 
-  // New features
+   // New features
   const [voice, setVoice] = useState('21m00Tcm4TlvDq8ikWAM'); // Default Rachel
   const [voices, setVoices] = useState<any[]>([]);
+  const [stylePreset, setStylePreset] = useState('bloomberg_terminal');
+  const stylePresets = [
+    { id: 'bloomberg_terminal', name: 'Bloomberg Financial' },
+    { id: 'apple_keynote', name: 'Apple Keynote' },
+    { id: 'vox_editorial', name: 'Vox Editorial' },
+    { id: 'dark_premium_data', name: 'Dark Documentary' },
+    { id: 'figma_modern', name: 'Figma Modern' },
+    { id: 'futuristic_ai', name: 'Futuristic AI' },
+    { id: 'consulting_infographic', name: 'Consulting Clean' },
+    { id: 'startup_launch', name: 'Startup Launch' },
+  ];
 
   // Pipeline Agents
   const [agents, setAgents] = useState({
@@ -202,11 +213,11 @@ export default function Page() {
       updateAgent('scenes', 'run', 'planning scenes...');
       setFooterMsg('Stage 2 — Planning Scenes');
       addLog('SCENE', 'td', 'Analyzing transcript for visual cues...');
-      const sceneRes = await fetch('/api/plan-scenes', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ script, transcript: audioData.transcript }),
-      });
+       const sceneRes = await fetch('/api/plan-scenes', {
+         method: 'POST',
+         headers: { 'Content-Type': 'application/json' },
+         body: JSON.stringify({ script, transcript: audioData.transcript, stylePreset }),
+       });
       const sceneData = await sceneRes.json();
       if (!sceneRes.ok) throw new Error(sceneData.error);
       updateAgent('scenes', 'done', 'scenes planned');
@@ -237,17 +248,18 @@ export default function Page() {
         body: JSON.stringify({ content: systemPrompt }),
       });
 
-      const codeRes = await fetch('/api/generate-video-code', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          script,
-          transcript: JSON.stringify(audioData.transcript, null, 2),
-          audioFile: audioData.audioFile,
-          transcriptFile: audioData.transcriptFile,
-          systemPrompt
-        }),
-      });
+       const codeRes = await fetch('/api/generate-video-code', {
+         method: 'POST',
+         headers: { 'Content-Type': 'application/json' },
+         body: JSON.stringify({
+           script,
+           transcript: JSON.stringify(audioData.transcript, null, 2),
+           audioFile: audioData.audioFile,
+           transcriptFile: audioData.transcriptFile,
+           systemPrompt,
+           stylePreset
+         }),
+       });
       if (!codeRes.ok) throw new Error('Failed to generate video code');
       
       updateAgent('composer', 'done', 'video ready');
@@ -298,17 +310,18 @@ export default function Page() {
         body: JSON.stringify({ fileName: result.transcriptFile, content: editableTranscript }),
       });
       
-      const codeRes = await fetch('/api/generate-video-code', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          script,
-          transcript: editableTranscript,
-          audioFile: result.audioFile,
-          transcriptFile: result.transcriptFile,
-          systemPrompt
-        }),
-      });
+       const codeRes = await fetch('/api/generate-video-code', {
+         method: 'POST',
+         headers: { 'Content-Type': 'application/json' },
+         body: JSON.stringify({
+           script,
+           transcript: editableTranscript,
+           audioFile: result.audioFile,
+           transcriptFile: result.transcriptFile,
+           systemPrompt,
+           stylePreset
+         }),
+       });
       if (!codeRes.ok) throw new Error('Failed to update video code');
       router.push(`/preview?audio=${result.audioFile}&transcript=${result.transcriptFile}`);
     } catch (e: any) {
@@ -387,7 +400,11 @@ export default function Page() {
           <option value="21m00Tcm4TlvDq8ikWAM">Rachel (Default)</option>
           {voices.map(v => <option key={v.voice_id} value={v.voice_id}>{v.name}</option>)}
         </select>
-        
+
+        <select value={stylePreset} onChange={e => setStylePreset(e.target.value)}>
+          {stylePresets.map(p => <option key={p.id} value={p.id}>{p.name}</option>)}
+        </select>
+
         {!result ? (
           <button className="runbtn" disabled={loading || (mode === 'generate' && !script.trim())} onClick={runDirectorPipeline}>
             {loading ? '⏳ RUNNING PIPELINE...' : '▶ RUN PIPELINE'}
