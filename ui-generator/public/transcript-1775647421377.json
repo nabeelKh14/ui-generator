@@ -1,0 +1,55 @@
+[
+  {
+    "type": "speech",
+    "text": "Markets move fast.",
+    "start": 0.16,
+    "end": 1
+  },
+  {
+    "type": "speech",
+    "text": "You move faster.",
+    "start": 1.48,
+    "end": 2.29
+  },
+  {
+    "type": "cue",
+    "text": "[PAUSE]",
+    "start": 2.29
+  },
+  {
+    "type": "speech",
+    "text": "Meet the crypto trading SaaS built for speed, precision, and nonstop execution.",
+    "start": 3.22,
+    "end": 8.08
+  },
+  {
+    "type": "speech",
+    "text": "Track the market live, automate your strategy, manage risk in real time, and trade across exchanges from one powerful dashboard.",
+    "start": 8.61,
+    "end": 16.51
+  },
+  {
+    "type": "speech",
+    "text": "No chaos, no delay, no missed opportunities.",
+    "start": 17.2,
+    "end": 20.23
+  },
+  {
+    "type": "speech",
+    "text": "Trade smarter, move faster, win louder.",
+    "start": 20.95,
+    "end": 23.51
+  },
+  {
+    "type": "speech",
+    "text": "Optional stronger ending.",
+    "start": 24.8,
+    "end": 26.04
+  },
+  {
+    "type": "speech",
+    "text": "Built for traders who don't wait.",
+    "start": 26.43,
+    "end": 28.2
+  }
+]

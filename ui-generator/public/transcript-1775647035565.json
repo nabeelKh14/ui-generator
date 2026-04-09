@@ -1,0 +1,115 @@
+[
+  {
+    "type": "cue",
+    "text": "[Visual: Black screen. Bass hit. Neon lines pulse like a trading chart.]",
+    "start": 0
+  },
+  {
+    "type": "cue",
+    "text": "[Text on screen: THE FUTURE OF CRYPTO TRADING IS HERE.]",
+    "start": 0
+  },
+  {
+    "type": "speech",
+    "text": "Markets move fast.",
+    "start": 0,
+    "end": 0.99
+  },
+  {
+    "type": "speech",
+    "text": "You move faster.",
+    "start": 1.17,
+    "end": 2.08
+  },
+  {
+    "type": "cue",
+    "text": "[PAUSE]",
+    "start": 2.08
+  },
+  {
+    "type": "cue",
+    "text": "[Visual: Rapid UI montage — live charts, green candles, instant alerts, one-click trades.]",
+    "start": 2.8
+  },
+  {
+    "type": "speech",
+    "text": "Meet the crypto trading SaaS built for speed, precision, and nonstop execution.",
+    "start": 3.11,
+    "end": 7.85
+  },
+  {
+    "type": "cue",
+    "text": "[Visual: Dashboard auto-switches between portfolio, signals, risk controls, and multi-exchange trading.]",
+    "start": 8.5
+  },
+  {
+    "type": "speech",
+    "text": "Track the market live,",
+    "start": 8.88,
+    "end": 9.94
+  },
+  {
+    "type": "speech",
+    "text": "automate your strategy,",
+    "start": 10.08,
+    "end": 11.2
+  },
+  {
+    "type": "speech",
+    "text": "manage risk in real time,",
+    "start": 11.77,
+    "end": 13.06
+  },
+  {
+    "type": "speech",
+    "text": "and trade across exchanges from one powerful dashboard.",
+    "start": 13.39,
+    "end": 16.27
+  },
+  {
+    "type": "cue",
+    "text": "[Visual: Big profit flash, sleek dark-mode interface, glowing buy/sell buttons.]",
+    "start": 16.6
+  },
+  {
+    "type": "speech",
+    "text": "No chaos.",
+    "start": 16.92,
+    "end": 17.51
+  },
+  {
+    "type": "speech",
+    "text": "No delay.",
+    "start": 17.92,
+    "end": 18.42
+  },
+  {
+    "type": "speech",
+    "text": "No missed opportunities.",
+    "start": 18.91,
+    "end": 20.04
+  },
+  {
+    "type": "cue",
+    "text": "[Visual: Logo reveal with intense sound rise.]",
+    "start": 20.3
+  },
+  {
+    "type": "speech",
+    "text": "Trade smarter.",
+    "start": 20.73,
+    "end": 21.41
+  },
+  {
+    "type": "speech",
+    "text": "Move faster.",
+    "start": 21.78,
+    "end": 22.38
+  },
+  {
+    "type": "speech",
+    "text": "Win louder.",
+    "start": 22.76,
+    "end": 23.4
+  }
+]

@@ -7,7 +7,7 @@ const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY });
 
 export async function POST(req: Request) {
   try {
-    const { script } = await req.json();
+    const { script, voiceId } = await req.json();
 
     if (!script) {
       return NextResponse.json({ error: 'Script is required' }, { status: 400 });
@@ -22,11 +22,12 @@ export async function POST(req: Request) {
       fs.mkdirSync(publicDir, { recursive: true });
     }
 
-    // Strip visual/audio cues so ElevenLabs doesn't read them out loud
-    // e.g. removes [PAUSE], [FAST], (MUSIC SHIFTS), (SOUND of door slamming)
+    // Strip visual/audio cues so ElevenLabs doesn't read them out loud.
+    // Handles multi-line cues, markdown bolding around cues, and bullet points.
     const spokenScript = script
-      .replace(/\[.*?\]/g, '')
-      .replace(/\(.*?\)/g, '')
+      .replace(/\*\*\s*[\(\[].*?[\)\]]\s*\*\*/gs, '') // Removes **(CUE)**
+      .replace(/[\(\[].*?[\)\]]/gs, '')               // Removes (CUE) or [CUE]
+      .replace(/^\s*[-*]\s+.+$/gm, '')                // Removes bullet points
       .trim();
 
     const audioFileName = `audio-${Date.now()}.mp3`;
@@ -36,8 +37,8 @@ export async function POST(req: Request) {
 
     console.log('Generating audio with ElevenLabs...');
     
-    const voiceId = 'JBFqnCBsd6RMkjVDRZzb'; // Default voice ID
-    const elevenLabsUrl = `https://api.elevenlabs.io/v1/text-to-speech/${voiceId}`;
+    const targetVoiceId = voiceId || '21m00Tcm4TlvDq8ikWAM'; // Default to Rachel if not provided
+    const elevenLabsUrl = `https://api.elevenlabs.io/v1/text-to-speech/${targetVoiceId}`;
     
     const ttsResponse = await fetch(elevenLabsUrl, {
       method: 'POST',
@@ -81,14 +82,27 @@ export async function POST(req: Request) {
               },
             },
             {
-              text: `Please transcribe this audio into a JSON array of phrases. 
-The exact text should match what is spoken.
-Return the output strictly as a JSON array (no markdown code blocks, just raw JSON) where each object has:
-- "text": the phrase text
+              text: `Please transcribe this audio into a JSON array.
+The original script (with stage directions and audio/visual cues in brackets [] or parentheses ()) is below:
+---
+${script}
+---
+
+Your task is to listen to the audio and return a strictly formatted JSON array of events (no markdown code blocks, just raw JSON).
+Each object in the array should represent EITHER a spoken phrase OR an audio/visual cue.
+
+If it is a spoken phrase:
+- "type": "speech"
+- "text": the phrase text exactly as spoken
 - "start": start time in seconds (float)
 - "end": end time in seconds (float)
 
-Ensure all text is captured, chunked into natural phrases or sentences, with accurate timestamps. The returned text MUST be valid parseable JSON.`,
+If it is an audio/visual cue from the script (e.g. [PAUSE], [FAST], (MUSIC SHIFTS), (SOUND of door slamming), etc.):
+- "type": "cue"
+- "text": the exact text of the cue from the original script
+- "start": the time in seconds (float) where this cue should trigger, based on its position in the script relative to the surrounding spoken words.
+
+Ensure all spoken text and all cues are captured in chronological order, with accurate timestamps. The returned text MUST be valid parseable JSON.`,
             },
           ],
         },

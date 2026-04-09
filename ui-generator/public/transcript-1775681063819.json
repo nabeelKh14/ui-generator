@@ -1,0 +1,159 @@
+[
+  {
+    "type": "speech",
+    "text": "OpenAI.",
+    "start": 0,
+    "end": 0.53
+  },
+  {
+    "type": "speech",
+    "text": "Google.",
+    "start": 1,
+    "end": 1.49
+  },
+  {
+    "type": "speech",
+    "text": "Anthropic.",
+    "start": 1.9,
+    "end": 2.68
+  },
+  {
+    "type": "speech",
+    "text": "Three of the biggest names in AI just formed a new alliance.",
+    "start": 3.39,
+    "end": 6.34
+  },
+  {
+    "type": "cue",
+    "text": "(Cut to host in studio.)",
+    "start": 6.34
+  },
+  {
+    "type": "cue",
+    "text": "[visual: show 3 graphs]",
+    "start": 6.34
+  },
+  {
+    "type": "speech",
+    "text": "Officially, it's about security, protecting powerful AI models from theft.",
+    "start": 7.64,
+    "end": 11.51
+  },
+  {
+    "type": "speech",
+    "text": "Sounds responsible.",
+    "start": 12.33,
+    "end": 13.43
+  },
+  {
+    "type": "speech",
+    "text": "Patriotic even.",
+    "start": 13.82,
+    "end": 14.81
+  },
+  {
+    "type": "speech",
+    "text": "But critics hear a different word,",
+    "start": 15.42,
+    "end": 16.92
+  },
+  {
+    "type": "speech",
+    "text": "cartel.",
+    "start": 17.2,
+    "end": 17.84
+  },
+  {
+    "type": "cue",
+    "text": "(visual:Fast cuts: locked server rooms, model diagrams, chip graphics.)",
+    "start": 17.84
+  },
+  {
+    "type": "speech",
+    "text": "When the companies leading top tier AI start working together,",
+    "start": 18.63,
+    "end": 21.84
+  },
+  {
+    "type": "speech",
+    "text": "they don't just defend technology,",
+    "start": 22.31,
+    "end": 24.1
+  },
+  {
+    "type": "speech",
+    "text": "they start defining the rules.",
+    "start": 24.84,
+    "end": 26.2
+  },
+  {
+    "type": "speech",
+    "text": "Who gets access,",
+    "start": 26.96,
+    "end": 27.9
+  },
+  {
+    "type": "speech",
+    "text": "who gets shut out.",
+    "start": 28.58,
+    "end": 29.54
+  },
+  {
+    "type": "speech",
+    "text": "And with chip partnerships expanding at the same time,",
+    "start": 30.12,
+    "end": 32.74
+  },
+  {
+    "type": "speech",
+    "text": "this looks bigger than software.",
+    "start": 33.34,
+    "end": 35.11
+  },
+  {
+    "type": "cue",
+    "text": "[visual:Split screen: secure data center vs chaotic open-source node network.]",
+    "start": 35.11
+  },
+  {
+    "type": "speech",
+    "text": "This is the real battle.",
+    "start": 35.91,
+    "end": 37.6
+  },
+  {
+    "type": "speech",
+    "text": "Centralized, controlled AI versus open, permissionless AI.",
+    "start": 38.16,
+    "end": 42.61
+  },
+  {
+    "type": "cue",
+    "text": "(Host looks directly into camera.)",
+    "start": 42.61
+  },
+  {
+    "type": "speech",
+    "text": "So maybe this isn't just an alliance.",
+    "start": 43.37,
+    "end": 45.14
+  },
+  {
+    "type": "speech",
+    "text": "Maybe this is the moment the future of AI split in two.",
+    "start": 45.56,
+    "end": 48.25
+  },
+  {
+    "type": "speech",
+    "text": "And now the only question is,",
+    "start": 49.03,
+    "end": 50.62
+  },
+  {
+    "type": "speech",
+    "text": "who gets to decide what comes next?",
+    "start": 51.35,
+    "end": 53.71
+  }
+]

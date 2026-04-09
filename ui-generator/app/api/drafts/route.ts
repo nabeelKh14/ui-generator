@@ -27,7 +27,7 @@ export async function GET() {
       } catch {
         return null;
       }
-    }).filter(Boolean).sort((a, b) => Number(b.timestamp) - Number(a.timestamp));
+    }).filter(Boolean).sort((a: any, b: any) => Number(b?.timestamp || 0) - Number(a?.timestamp || 0));
 
     return NextResponse.json({ drafts });
   } catch (error: any) {

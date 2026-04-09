@@ -1,0 +1,78 @@
+{
+  "global_metadata": {
+    "title": "The Semiconductor Embargo",
+    "objective": "Provide a timeline of chip export restrictions",
+    "audience": "Policy makers and tech enthusiasts",
+    "tone": "Documentary, serious, historical",
+    "pacing_profile": "Methodical",
+    "aspect_ratio": "16:9",
+    "duration_target": 60,
+    "visual_density": "high",
+    "complexity_score": 8,
+    "brand_style_preset": "dark_documentary",
+    "narration_strategy": "Sober, informative",
+    "sound_design_strategy": "Deep ambient drones, mechanical typewriter clicks",
+    "color_system": "Muted monochrome with gold accents",
+    "typography_system": "Cinzel for headers, Lato for body"
+  },
+  "story_structure": {
+    "hook": "The new Cold War isn't fought with weapons. It's fought with silicon.",
+    "context": "Microchips run everything from cars to missiles.",
+    "problem": "Control of advanced nodes is concentrated in a few hands.",
+    "explanation": "A series of escalating export bans have reshaped global trade.",
+    "evidence": "Timeline from 2019 to 2024 showing key embargo dates.",
+    "takeaway": "The supply chain has split in two.",
+    "cta_end_beat": "Subscribe for more geopolitical analysis."
+  },
+  "scenes": [
+    {
+      "scene_id": "scene_01_timeline",
+      "start_time": 0,
+      "end_time": 10,
+      "duration": 10,
+      "purpose": "Map the escalation of bans over time",
+      "narration_text": "Since 2019, a series of escalating export bans have reshaped global trade.",
+      "visual_summary": "A long cinematic timeline panning left to right, highlighting key years and policy shifts.",
+      "emotional_function": "Historical weight",
+      "information_priority": 9,
+      "transition_in": "fade_in",
+      "transition_out": "wipe_right",
+      "camera_language": "Slow horizontal pan tracking the timeline",
+      "motion_language": "Smooth linear motion with stops at key nodes",
+      "component_stack": ["skia_path_draw", "typewriter_segment"],
+      "data_requirements": "Dates and events of chip bans",
+      "success_criteria": "Viewer feels the compounding effect of the policies over time.",
+      "blocks": [
+        {
+          "type": "timeline",
+          "intent": {
+            "chosen_component": "skia_path_draw",
+            "reasoning": "Skia paths are perfect for drawing complex connected timeline nodes.",
+            "entrance_choreography": "Line draws across the screen, pulsing at nodes.",
+            "active_animation_behavior": "Camera pans along the line.",
+            "exit_choreography": "Fade out into the distance.",
+            "emphasis_timing": "5",
+            "fallback_component": "rotating_word_carousel"
+          },
+          "directives": {
+            "background_system": "vignette_dark",
+            "spring_profile": "smooth",
+            "easing": "linear",
+            "reduced_motion_fallback": "static_timeline_image",
+            "performance_risk_score": 6
+          }
+        }
+      ]
+    }
+  ],
+  "quality_gates": {
+    "readability_check": true,
+    "information_overload_check": true,
+    "contrast_check": true,
+    "timing_check": true,
+    "component_duplication_check": true,
+    "boredom_check": true,
+    "generic_visual_check": true,
+    "premium_polish_check": true
+  }
+}

@@ -9,6 +9,7 @@ export const PlayerWrapper: React.FC<{
   transcriptFile: string;
 }> = ({ audioFile, transcriptFile }) => {
   const [durationInFrames, setDurationInFrames] = useState<number | null>(null);
+  const [transcriptData, setTranscriptData] = useState<any[] | null>(null);
 
   useEffect(() => {
     fetch(`/${transcriptFile}`)
@@ -19,6 +20,7 @@ export const PlayerWrapper: React.FC<{
         return res.json();
       })
       .then(data => {
+        setTranscriptData(data);
         if (data && data.length > 0) {
           const lastPhrase = data[data.length - 1];
           // Add a small buffer of 1 second (30 frames) to the end
@@ -33,7 +35,7 @@ export const PlayerWrapper: React.FC<{
       });
   }, [transcriptFile]);
 
-  if (durationInFrames === null) {
+  if (durationInFrames === null || transcriptData === null) {
     return <div className="aspect-video bg-black rounded-xl mb-8 flex items-center justify-center text-white/50">Loading player...</div>;
   }
 
@@ -41,7 +43,7 @@ export const PlayerWrapper: React.FC<{
     <div className="w-full aspect-video rounded-xl overflow-hidden mb-8 border border-gray-200 shadow-sm bg-black relative">
       <Player
         component={GeneratedVideo}
-        inputProps={{ audioFile, transcriptFile }}
+        inputProps={{ audioFile, transcriptFile, transcriptData }}
         durationInFrames={durationInFrames}
         fps={30}
         compositionWidth={1920}

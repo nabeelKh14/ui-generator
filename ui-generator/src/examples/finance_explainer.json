@@ -1,0 +1,128 @@
+{
+  "global_metadata": {
+    "title": "The Yield Curve Inversion",
+    "objective": "Explain why an inverted yield curve historically predicts recessions",
+    "audience": "Retail investors and finance professionals",
+    "tone": "Analytical, objective, serious",
+    "pacing_profile": "Deliberate and steady",
+    "aspect_ratio": "16:9",
+    "duration_target": 45,
+    "visual_density": "high",
+    "complexity_score": 8,
+    "brand_style_preset": "bloomberg_terminal",
+    "narration_strategy": "Data-heavy, clear enunciation",
+    "sound_design_strategy": "Subtle low-frequency hums, crisp tick sounds on data points",
+    "color_system": "Black background, neon green and red lines",
+    "typography_system": "JetBrains Mono for numbers, Inter for labels"
+  },
+  "story_structure": {
+    "hook": "The bond market is flashing the ultimate warning sign.",
+    "context": "Normally, long-term bonds pay more than short-term bonds.",
+    "problem": "Right now, the opposite is happening.",
+    "explanation": "Investors are demanding higher short-term yields because they fear near-term volatility.",
+    "evidence": "Every recession in the last 50 years was preceded by this inversion.",
+    "takeaway": "When the yield curve inverts, the clock starts ticking.",
+    "cta_end_beat": "Follow for more market analysis."
+  },
+  "scenes": [
+    {
+      "scene_id": "scene_01_hook",
+      "start_time": 0,
+      "end_time": 5,
+      "duration": 5,
+      "purpose": "Establish the urgency of the yield curve inversion",
+      "narration_text": "The bond market is flashing the ultimate warning sign.",
+      "on_screen_text": "RECESSION INDICATOR: FLASHING",
+      "visual_summary": "Kinetic typography flashing like a terminal alert, followed by a sudden line graph drop.",
+      "emotional_function": "Caution and attention",
+      "information_priority": 10,
+      "transition_in": "harsh_cut",
+      "transition_out": "glitch_transition",
+      "camera_language": "Static",
+      "motion_language": "Snappy, terminal-style reveal",
+      "component_stack": ["kinetic_headline_01"],
+      "success_criteria": "Immediately sets a serious financial tone.",
+      "blocks": [
+        {
+          "type": "kinetic_headline",
+          "intent": {
+            "chosen_component": "kinetic_headline_01",
+            "reasoning": "Fits the Bloomberg Terminal preset for a serious alert.",
+            "entrance_choreography": "Blinking cursor followed by rapid typing.",
+            "active_animation_behavior": "Subtle red glow pulsation.",
+            "exit_choreography": "Glitch and dissolve.",
+            "emphasis_timing": "3",
+            "fallback_component": "typewriter_segment"
+          },
+          "directives": {
+            "background_system": "pure_black",
+            "spring_profile": "stiff",
+            "easing": "linear",
+            "reduced_motion_fallback": "static_text",
+            "performance_risk_score": 2
+          }
+        }
+      ]
+    },
+    {
+      "scene_id": "scene_02_data",
+      "start_time": 5,
+      "end_time": 15,
+      "duration": 10,
+      "purpose": "Visualize the yield curve inverting",
+      "narration_text": "Normally, 10-year bonds pay more than 2-year bonds. But right now, the curve has inverted.",
+      "visual_summary": "A smooth line graph starts with a normal upward slope, then aggressively twists downward into an inversion.",
+      "emotional_function": "Analytical understanding",
+      "information_priority": 9,
+      "transition_in": "fade_in",
+      "transition_out": "wipe_right",
+      "camera_language": "Slight pan right following the timeline",
+      "motion_language": "Fluid morphing of the line graph",
+      "component_stack": ["smooth_line_graph"],
+      "data_requirements": "2Y vs 10Y Treasury Yields over time",
+      "success_criteria": "The physical crossing/inverting of the line must be the focal point.",
+      "blocks": [
+        {
+          "type": "chart",
+          "intent": {
+            "chosen_component": "smooth_line_graph",
+            "reasoning": "Best way to show a continuous curve shape changing over time.",
+            "entrance_choreography": "Axes draw first, then the normal yield curve line draws from left to right.",
+            "active_animation_behavior": "The right side of the line drops below the left side, turning from green to red.",
+            "exit_choreography": "Fade out while numbers scale down.",
+            "emphasis_timing": "6",
+            "fallback_component": "bar_chart_3d"
+          },
+          "directives": {
+            "background_system": "dark_grid",
+            "spring_profile": "smooth",
+            "easing": "ease_in_out",
+            "reduced_motion_fallback": "static_2d_chart",
+            "performance_risk_score": 6
+          },
+          "data": {
+            "raw_values": [4.1, 4.5],
+            "labels": ["2-Year", "10-Year"],
+            "units": "%",
+            "source_confidence": 100,
+            "chart_type": "line",
+            "chart_reasoning": "Yield curve is inherently a line graph across maturities.",
+            "highlight_values": [4.5],
+            "comparison_targets": [4.1],
+            "animation_strategy": "morph_from_normal_to_inverted"
+          }
+        }
+      ]
+    }
+  ],
+  "quality_gates": {
+    "readability_check": true,
+    "information_overload_check": true,
+    "contrast_check": true,
+    "timing_check": true,
+    "component_duplication_check": true,
+    "boredom_check": true,
+    "generic_visual_check": true,
+    "premium_polish_check": true
+  }
+}
