@@ -8,10 +8,15 @@
   "dependencies": {
     "@google/genai": "^1.48.0",
     "@react-spring/web": "^10.0.3",
+    "@react-three/drei": "^10.7.7",
+    "@react-three/fiber": "^9.5.0",
     "@remotion/cli": "4.0.443",
     "@remotion/lottie": "4.0.443",
     "@remotion/renderer": "4.0.443",
+    "@remotion/skia": "^4.0.446",
     "@remotion/tailwind-v4": "4.0.443",
+    "@remotion/transitions": "^4.0.446",
+    "@shopify/react-native-skia": "^2.6.2",
     "@types/d3": "^7.4.3",
     "@types/papaparse": "^5.5.2",
     "csv-parse": "^6.2.1",
@@ -20,7 +25,8 @@
     "papaparse": "^5.5.3",
     "react": "19.2.3",
     "react-dom": "19.2.3",
-    "remotion": "4.0.443"
+    "remotion": "4.0.443",
+    "three": "^0.183.2"
   },
   "devDependencies": {
     "@remotion/eslint-config-flat": "4.0.443",

@@ -1,12 +1,13 @@
+import { systemShowcaseExample } from "./system-showcase";
+import { textRotationExample } from "./text-rotation";
+import { typewriterHighlightExample } from "./typewriter-highlight";
+import { wordCarouselExample } from "./word-carousel";
 import { animatedShapesExample } from "./animated-shapes";
 import { fallingSpheresExample } from "./falling-spheres";
 import { goldPriceChartExample } from "./gold-price-chart";
 import { histogramExample } from "./histogram";
 import { lottieAnimationExample } from "./lottie-animation";
 import { progressBarExample } from "./progress-bar";
-import { textRotationExample } from "./text-rotation";
-import { typewriterHighlightExample } from "./typewriter-highlight";
-import { wordCarouselExample } from "./word-carousel";
 
 export interface RemotionExample {
   id: string;
@@ -19,6 +20,7 @@ export interface RemotionExample {
 }
 
 export const examples: RemotionExample[] = [
+  systemShowcaseExample,
   textRotationExample,
   histogramExample,
   progressBarExample,

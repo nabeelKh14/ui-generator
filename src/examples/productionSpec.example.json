@@ -1,0 +1,359 @@
+{
+  "specVersion": "1.0.0",
+  "generatedAt": "2026-04-08T19:48:28+05:30",
+  "generator": "Cinematic Infographic Engine v2.0",
+  "metadata": {
+    "title": "The AI Revolution: 2026",
+    "objective": "Explain how AI is reshaping knowledge work",
+    "audience": "Technology decision makers and enterprise leaders",
+    "tone": "authoritative_professional",
+    "pacingProfile": "editorial_balanced",
+    "aspectRatio": "16:9",
+    "durationTarget": 90,
+    "visualDensity": "rich",
+    "complexityScore": 7,
+    "brandStylePreset": "futuristic-ai",
+    "narrationStrategy": "punctuated",
+    "soundDesignStrategy": "atmospheric",
+    "colorSystem": {
+      "primary": "#00D4FF",
+      "secondary": "#7928CA",
+      "accent": "#FF0080",
+      "background": "#000000",
+      "surface": "#0A0A0A",
+      "text": "#FFFFFF",
+      "textMuted": "#4D4D4D",
+      "success": "#00FF94",
+      "warning": "#FFD166",
+      "error": "#FF4757",
+      "neutral": ["#1A1A1A", "#333333", "#4D4D4D", "#666666", "#808080"]
+    },
+    "typographySystem": {
+      "headingFont": "Rajdhani Bold",
+      "bodyFont": "Rajdhani",
+      "monoFont": "JetBrains Mono",
+      "baseSize": 16,
+      "scaleRatio": 1.414,
+      "lineHeight": 1.2,
+      "letterSpacing": 0.02
+    }
+  },
+  "storyStructure": {
+    "hook": "Knowledge work is changing faster than at any point in human history",
+    "context": "Every industry faces transformation from AI capabilities",
+    "problem": "Most organizations are not prepared for the velocity of change",
+    "explanation": "AI isn't replacing work—it's augmenting human capability at scale",
+    "evidence": "78% productivity gains reported by early adopters",
+    "comparison": "Organizations adopting AI see 3x faster growth than competitors",
+    "systemModel": "Human + AI collaboration creates exponential value",
+    "takeaway": "The question isn't if you'll use AI—it's how quickly you'll adapt",
+    "cta": "Start your AI transformation today"
+  },
+  "scenes": [
+    {
+      "sceneId": "scene_001",
+      "startTime": 0,
+      "endTime": 6,
+      "duration": 6,
+      "purpose": "Hook viewer with dramatic opening statement",
+      "emotionalFunction": "Intrigue + awe",
+      "informationPriority": 10,
+      "narrationText": "Knowledge work is changing faster than at any point in human history.",
+      "onScreenText": {
+        "headline": "THE AI REVOLUTION",
+        "subhead": "2026",
+        "annotations": []
+      },
+      "visualSummary": "3D neural network forms in background, kinetic headline scales into view",
+      "transitionIn": "fade",
+      "transitionOut": "cross_dissolve",
+      "cameraLanguage": "slow_zoom",
+      "motionLanguage": "organic_liquid",
+      "componentStack": [
+        {
+          "blockId": "block_001_01",
+          "type": "abstract_concept",
+          "component": "three-d-hero",
+          "componentReasoning": "3D neural network creates premium opening atmosphere",
+          "startTime": 0,
+          "endTime": 6,
+          "duration": 6,
+          "choreography": {
+            "entrance": "Particles assemble into network structure",
+            "active": "Slow rotation with subtle node pulsing",
+            "exit": "Fade out while particles continue moving",
+            "emphasisTiming": [60, 120]
+          },
+          "renderDirectives": {
+            "zIndex": 0,
+            "safeMargins": false,
+            "motionBlur": true,
+            "springProfile": "gentle_spring",
+            "easing": "easeOutQuart",
+            "staggerOffset": 20,
+            "reducedMotionFallback": true,
+            "performanceRisk": 5
+          },
+          "content": {
+            "primary": "neural-network",
+            "secondary": "",
+            "annotations": []
+          },
+          "fallbackComponent": "particle-background"
+        },
+        {
+          "blockId": "block_001_02",
+          "type": "emotional_emphasis",
+          "component": "kinetic-headline",
+          "componentReasoning": "Kinetic type delivers impactful opening statement",
+          "startTime": 1.5,
+          "endTime": 6,
+          "duration": 4.5,
+          "choreography": {
+            "entrance": "Letters animate in from off-screen with stagger",
+            "active": "Subtle floating motion",
+            "exit": "Scale and fade out",
+            "emphasisTiming": [90]
+          },
+          "renderDirectives": {
+            "zIndex": 10,
+            "safeMargins": true,
+            "motionBlur": true,
+            "springProfile": "snappy_responsive",
+            "easing": "easeOutBack",
+            "staggerOffset": 60,
+            "reducedMotionFallback": true,
+            "performanceRisk": 2
+          },
+          "content": {
+            "primary": "THE AI REVOLUTION",
+            "secondary": "2026",
+            "annotations": []
+          },
+          "fallbackComponent": "static-headline"
+        }
+      ],
+      "audioCues": [
+        {
+          "time": 0,
+          "type": "music",
+          "description": "Atmospheric build begins",
+          "volume": 0.3
+        },
+        {
+          "time": 1.5,
+          "type": "sfx",
+          "description": "Whoosh as headline appears",
+          "volume": 0.4
+        }
+      ],
+      "successCriteria": [
+        "Viewer attention is captured within first 2 seconds",
+        "Premium cinematic feel is established",
+        "Core topic is immediately clear"
+      ]
+    },
+    {
+      "sceneId": "scene_002",
+      "startTime": 6,
+      "endTime": 15,
+      "duration": 9,
+      "purpose": "Present shocking adoption statistic",
+      "emotionalFunction": "Surprise + credibility",
+      "informationPriority": 9,
+      "narrationText": "78% of knowledge workers now use AI daily in their jobs.",
+      "onScreenText": {
+        "headline": "78%",
+        "subhead": "of knowledge workers use AI daily",
+        "annotations": ["Source: McKinsey Global Institute 2026"]
+      },
+      "visualSummary": "Large stat burst counts up from 0 to 78 with particle effects",
+      "transitionIn": "cross_dissolve",
+      "transitionOut": "wipe",
+      "cameraLanguage": "static",
+      "motionLanguage": "mechanical_precise",
+      "componentStack": [
+        {
+          "blockId": "block_002_01",
+          "type": "statistic",
+          "component": "stat-burst",
+          "componentReasoning": "Stat burst creates maximum impact for key number",
+          "startTime": 0,
+          "endTime": 9,
+          "duration": 9,
+          "choreography": {
+            "entrance": "Count up animation from 0 to 78 over 2 seconds",
+            "active": "Subtle pulse at peak value",
+            "exit": "Fade while maintaining scale",
+            "emphasisTiming": [60]
+          },
+          "renderDirectives": {
+            "zIndex": 5,
+            "safeMargins": true,
+            "motionBlur": true,
+            "springProfile": "bouncy_playful",
+            "easing": "easeOutElastic",
+            "staggerOffset": 0,
+            "reducedMotionFallback": true,
+            "performanceRisk": 4
+          },
+          "data": {
+            "rawValues": [78],
+            "labels": ["Adoption Rate"],
+            "units": "%",
+            "sourceConfidence": 0.95,
+            "animationStrategy": "Count up with particle emitters at each digit change"
+          },
+          "content": {
+            "primary": "78%",
+            "secondary": "of knowledge workers use AI daily",
+            "tertiary": "Source: McKinsey 2026",
+            "annotations": []
+          },
+          "fallbackComponent": "metric-card"
+        },
+        {
+          "blockId": "block_002_02",
+          "type": "background",
+          "component": "gradient-background",
+          "componentReasoning": "Subtle gradient keeps focus on the statistic",
+          "startTime": 0,
+          "endTime": 9,
+          "duration": 9,
+          "choreography": {
+            "entrance": "Fade in immediately",
+            "active": "Slow gradient shift",
+            "exit": "Fade out",
+            "emphasisTiming": []
+          },
+          "renderDirectives": {
+            "zIndex": 0,
+            "safeMargins": false,
+            "motionBlur": false,
+            "springProfile": "smooth_slow",
+            "easing": "easeInOutSine",
+            "reducedMotionFallback": true,
+            "performanceRisk": 1
+          },
+          "content": {
+            "primary": "dark-cyan",
+            "annotations": []
+          },
+          "fallbackComponent": "solid-background"
+        }
+      ],
+      "audioCues": [
+        {
+          "time": 0,
+          "type": "sfx",
+          "description": "Count up ticking sound",
+          "volume": 0.2
+        },
+        {
+          "time": 2,
+          "type": "sfx",
+          "description": "Impact sound when number hits 78",
+          "volume": 0.5
+        }
+      ],
+      "successCriteria": [
+        "The 78% number is memorable",
+        "Source citation adds credibility",
+        "Viewer understands the scale of adoption"
+      ]
+    },
+    {
+      "sceneId": "scene_003",
+      "startTime": 15,
+      "endTime": 26,
+      "duration": 11,
+      "purpose": "Show productivity comparison",
+      "emotionalFunction": "Persuasion + desire",
+      "informationPriority": 8,
+      "narrationText": "Organizations that have adopted AI see 3x faster revenue growth than their competitors.",
+      "onScreenText": {
+        "headline": "3x Faster Growth",
+        "subhead": "AI adopters vs non-adopters",
+        "annotations": []
+      },
+      "visualSummary": "Comparison bar chart animates showing dramatic difference between two groups",
+      "transitionIn": "wipe",
+      "transitionOut": "slide",
+      "cameraLanguage": "static",
+      "motionLanguage": "snappy_responsive",
+      "componentStack": [
+        {
+          "blockId": "block_003_01",
+          "type": "comparison",
+          "component": "bar-chart",
+          "componentReasoning": "Bar chart clearly visualizes the 3x difference",
+          "startTime": 0,
+          "endTime": 11,
+          "duration": 11,
+          "choreography": {
+            "entrance": "Bars animate up sequentially",
+            "active": "Highlight bar for AI adopters",
+            "exit": "Bars shrink down with stagger",
+            "emphasisTiming": [90, 150]
+          },
+          "renderDirectives": {
+            "zIndex": 5,
+            "safeMargins": true,
+            "motionBlur": false,
+            "springProfile": "snappy_responsive",
+            "easing": "easeOutCubic",
+            "staggerOffset": 150,
+            "reducedMotionFallback": true,
+            "performanceRisk": 2
+          },
+          "data": {
+            "rawValues": [100, 312],
+            "labels": ["Non-adopters", "AI Adopters"],
+            "units": "% growth",
+            "sourceConfidence": 0.88,
+            "chartType": "bar",
+            "chartReasoning": "Side-by-side bars make comparison immediately obvious",
+            "highlightValues": [312],
+            "animationStrategy": "Bars grow from bottom, AI adopter bar highlighted with accent color"
+          },
+          "content": {
+            "primary": "3x Faster Growth",
+            "secondary": "Annual revenue growth comparison",
+            "annotations": []
+          },
+          "fallbackComponent": "comparison-table"
+        }
+      ],
+      "audioCues": [
+        {
+          "time": 0.5,
+          "type": "sfx",
+          "description": "First bar rises",
+          "volume": 0.2
+        },
+        {
+          "time": 1.5,
+          "type": "sfx",
+          "description": "Second bar rises dramatically",
+          "volume": 0.3
+        }
+      ],
+      "successCriteria": [
+        "3x difference is immediately visible",
+        "Comparison is unambiguous",
+        "Data is presented clearly without clutter"
+      ]
+    }
+  ],
+  "qualityGates": {
+    "readabilityScore": 9.2,
+    "informationDensityScore": 7.8,
+    "contrastScore": 9.5,
+    "timingVarianceScore": 8.7,
+    "visualVarietyScore": 8.3,
+    "premiumPolishScore": 9.0,
+    "warnings": [],
+    "errors": []
+  },
+  "stylePreset": "futuristic-ai"
+}
