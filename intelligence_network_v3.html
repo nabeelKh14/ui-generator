@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Intelligence Network v2</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,600;1,9..144,300&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#08080a;--bg2:#0e0e11;--bg3:#15151a;--bg4:#1e1e25;--bg5:#252530;
+  --border:#252530;--border2:#35353f;
+  --text:#eae8e0;--text2:#98968f;--text3:#58565e;
+  --accent:#f2c441;--accent2:#e0793a;--green:#3db870;--red:#d94f4f;--blue:#4d8fd4;--purple:#9060d0;
+  --mono:'IBM Plex Mono',monospace;--serif:'Fraunces',serif;
+}
+html,body{height:100%;overflow:hidden}
+body{background:var(--bg);color:var(--text);font-family:var(--mono);font-size:13px}
+.app{display:grid;grid-template-rows:50px 50px 1fr 26px;height:100vh;overflow:hidden}
+
+/* HEADER */
+.hdr{padding:0 20px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;background:var(--bg)}
+.brand{font-family:var(--serif);font-size:19px;font-weight:600;letter-spacing:-.5px;color:var(--accent)}
+.brand sub{color:var(--text3);font-weight:300;font-size:12px;margin-left:10px;font-family:var(--mono);vertical-align:middle}
+.pill{display:flex;align-items:center;gap:7px;font-size:10px;color:var(--text3);background:var(--bg3);padding:4px 12px;border-radius:20px;border:1px solid var(--border)}
+.dot{width:6px;height:6px;border-radius:50%;background:var(--text3);transition:background .3s,box-shadow .3s;flex-shrink:0}
+.dot.on{background:var(--green);box-shadow:0 0 7px var(--green)}
+.dot.run{background:var(--accent);box-shadow:0 0 7px var(--accent);animation:blink .9s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.25}}
+
+/* CONFIG */
+.cfg{padding:0 18px;border-bottom:1px solid var(--border);background:var(--bg2);display:flex;gap:8px;align-items:center;overflow-x:auto}
+.cfg input{background:var(--bg3);border:1px solid var(--border2);color:var(--text);font-family:var(--mono);font-size:11px;padding:5px 10px;border-radius:3px;outline:none;transition:border .2s;height:28px;flex-shrink:0}
+.cfg input:focus{border-color:var(--accent)}
+.cfg input::placeholder{color:var(--text3)}
+.ki{width:200px}
+.sep{width:1px;height:20px;background:var(--border2);margin:0 2px;flex-shrink:0}
+.tbtn{background:transparent;border:1px solid var(--border2);color:var(--text3);font-family:var(--mono);font-size:9px;padding:0 10px;border-radius:2px;cursor:pointer;transition:all .15s;letter-spacing:.8px;height:26px;flex-shrink:0;white-space:nowrap}
+.tbtn:hover{color:var(--text2);border-color:var(--border2)}
+.tbtn.on{background:var(--accent);color:var(--bg);border-color:var(--accent);font-weight:600}
+.run{background:var(--accent);color:var(--bg);font-family:var(--mono);font-size:10px;font-weight:600;padding:0 16px;border:none;border-radius:3px;cursor:pointer;transition:all .15s;letter-spacing:1px;height:28px;margin-left:auto;flex-shrink:0}
+.run:hover:not(:disabled){background:#ffd060}
+.run:disabled{background:var(--bg4);color:var(--text3);cursor:not-allowed}
+
+/* MAIN */
+.main{display:grid;grid-template-columns:255px 1fr;overflow:hidden}
+
+/* SIDEBAR */
+.sb{border-right:1px solid var(--border);background:var(--bg2);overflow-y:auto;display:flex;flex-direction:column}
+.sbt{font-size:9px;letter-spacing:2.5px;color:var(--text3);padding:10px 14px 5px;text-transform:uppercase;flex-shrink:0}
+.ar{padding:7px 12px;display:flex;align-items:flex-start;gap:8px;border-left:2px solid transparent;transition:border .2s,background .2s;flex-shrink:0;cursor:default}
+.ar.run{border-left-color:var(--accent);background:rgba(242,196,65,.04)}
+.ar.done{border-left-color:var(--green)}
+.ar.rev{border-left-color:var(--purple)}
+.ar.err{border-left-color:var(--red)}
+.ai{font-size:13px;margin-top:1px;flex-shrink:0;width:18px;text-align:center}
+.an{font-size:10px;font-weight:600;color:var(--text);letter-spacing:.4px}
+.ad{font-size:9px;color:var(--text3);margin-top:1px;line-height:1.4}
+.as{font-size:9px;margin-top:2px;transition:color .2s}
+.as.idle{color:var(--text3)}.as.run{color:var(--accent)}.as.done{color:var(--green)}.as.rev{color:var(--purple)}.as.err{color:var(--red)}
+.dv{height:1px;background:var(--border);margin:5px 12px;flex-shrink:0}
+
+/* PANELS */
+.pa{display:flex;flex-direction:column;overflow:hidden}
+.tabs{display:flex;border-bottom:1px solid var(--border);background:var(--bg2);flex-shrink:0;overflow-x:auto}
+.tab{padding:0 14px;font-size:9px;color:var(--text3);cursor:pointer;border-bottom:2px solid transparent;transition:all .15s;letter-spacing:1px;height:34px;display:flex;align-items:center;white-space:nowrap;flex-shrink:0}
+.tab:hover{color:var(--text2)}
+.tab.on{color:var(--accent);border-bottom-color:var(--accent)}
+.panels{flex:1;overflow:hidden}
+.panel{display:none;height:100%;overflow-y:auto;padding:14px 18px}
+.panel.on{display:block}
+
+/* LOG */
+.ll{font-size:10px;line-height:1.9;display:flex;align-items:baseline;gap:0}
+.lts{color:var(--text3);margin-right:7px;flex-shrink:0;font-size:9px;min-width:55px}
+.ltg{padding:1px 5px;border-radius:2px;font-size:8px;margin-right:7px;font-weight:600;flex-shrink:0;letter-spacing:.6px;text-transform:uppercase}
+.lm{color:var(--text2);word-break:break-word;flex:1}
+.ti{background:#0c1c2c;color:#6aaef0}.td{background:#1a0d2e;color:#b070f0}.tr{background:#0a1c12;color:#50c878}
+.tf{background:#1e140a;color:#e09040}.te{background:#1c1800;color:var(--accent)}.to{background:#0a160a;color:#70c870}
+.tv{background:#1a0808;color:#d06060}.ts2{background:#181818;color:var(--text3)}.trv{background:#140a1e;color:var(--purple)}
+
+/* SIGNALS */
+.mb{display:flex;gap:12px;flex-wrap:wrap;padding:0 0 12px;border-bottom:1px solid var(--border);margin-bottom:12px}
+.mi{display:flex;gap:5px;align-items:center;font-size:10px}
+.ms{color:var(--text2);font-weight:600}.up{color:var(--green)}.dn{color:var(--red)}
+.nc{background:var(--bg3);border:1px solid var(--border);border-radius:3px;padding:9px 11px;margin-bottom:7px}
+.ncs{font-size:8px;color:var(--accent2);font-weight:600;letter-spacing:.8px;text-transform:uppercase}
+.nct{font-size:11px;color:var(--text);margin-top:3px;line-height:1.5}
+.ncd{font-size:9px;color:var(--text3);margin-top:3px}
+.badge{display:inline-block;font-size:8px;padding:1px 6px;border-radius:2px;margin-left:6px;vertical-align:middle;font-weight:600;letter-spacing:.5px}
+.badge-ai{background:#0c1c2c;color:var(--blue)}.badge-cr{background:#0a1c12;color:var(--green)}.badge-geo{background:#1a0d2e;color:var(--purple)}
+
+/* OUTPUT */
+.ol{font-size:8px;letter-spacing:2.5px;color:var(--accent);text-transform:uppercase;margin-bottom:10px;padding-bottom:7px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between}
+.cbtn{background:var(--bg3);border:1px solid var(--border2);color:var(--text2);font-family:var(--mono);font-size:9px;padding:3px 10px;border-radius:2px;cursor:pointer;transition:all .15s;letter-spacing:.5px}
+.cbtn:hover{border-color:var(--accent);color:var(--accent)}
+.cr{display:flex;gap:10px;align-items:center;margin-bottom:12px}
+.ct{flex:1;height:2px;background:var(--bg4);border-radius:2px}
+.cf{height:100%;border-radius:2px;background:var(--green);transition:width .6s}
+.cv{font-size:10px;color:var(--text2);min-width:30px}
+.ot{font-family:var(--serif);font-size:15px;line-height:1.95;color:var(--text);white-space:pre-wrap}
+.om{font-family:var(--mono);font-size:11px;line-height:1.85;color:var(--text);white-space:pre-wrap}
+.rev-box{background:var(--bg3);border:1px solid var(--border2);border-left:3px solid var(--purple);border-radius:3px;padding:10px 12px;margin-bottom:12px}
+.rev-label{font-size:8px;letter-spacing:1.5px;color:var(--purple);text-transform:uppercase;margin-bottom:6px}
+.rev-text{font-size:11px;color:var(--text2);line-height:1.7;white-space:pre-wrap}
+.topic-card{background:var(--bg3);border:1px solid var(--border);border-radius:3px;padding:8px 12px;margin-bottom:6px;cursor:pointer;transition:border .15s}
+.topic-card:hover{border-color:var(--accent2)}
+.topic-card.sel{border-color:var(--accent);background:rgba(242,196,65,.04)}
+.tc-num{font-size:9px;color:var(--text3);margin-bottom:3px}
+.tc-title{font-size:12px;color:var(--text);font-weight:600}
+.tc-angle{font-size:10px;color:var(--text2);margin-top:3px;line-height:1.5}
+.tc-scores{font-size:9px;color:var(--text3);margin-top:4px}
+
+.empty{display:flex;flex-direction:column;align-items:center;justify-content:center;height:55%;color:var(--text3);text-align:center;gap:9px;padding:30px}
+.ei{font-size:26px;opacity:.25}
+.et{font-size:11px;line-height:1.8;max-width:290px}
+
+/* FOOTER */
+.ftr{padding:0 18px;border-top:1px solid var(--border);background:var(--bg);display:flex;justify-content:space-between;align-items:center;font-size:9px;color:var(--text3)}
+
+::-webkit-scrollbar{width:3px;height:3px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:var(--border2);border-radius:2px}
+</style>
+</head>
+<body>
+<div class="app">
+
+<div class="hdr">
+  <span style="font-family:var(--mono);font-size:11px;letter-spacing:2px;color:var(--text3);text-transform:uppercase">Intelligence Network <span style="color:var(--accent)">v2</span></span>
+  <div class="pill"><span class="dot" id="gdot"></span><span id="gstat">idle — ready</span></div>
+</div>
+
+<div class="cfg">
+  <input class="ki" id="akey" type="password" placeholder="Anthropic API key  sk-ant-...">
+  <input class="ki" id="ckey" type="password" placeholder="CoinMarketCap key (optional)">
+  <div class="sep"></div>
+  <button class="tbtn on" onclick="setT('ai',this)">AI / TECH</button>
+  <button class="tbtn" onclick="setT('crypto',this)">CRYPTO</button>
+  <button class="tbtn" onclick="setT('geo',this)">GEO</button>
+  <button class="tbtn" onclick="setT('macro',this)">MACRO / FIN</button>
+  <button class="tbtn" onclick="setT('multi',this)">MULTI</button>
+  <button class="run" id="rbtn" onclick="go()">▶ RUN</button>
+</div>
+
+<div class="main">
+<div class="sb">
+  <div class="sbt">ingestion</div>
+  <div class="ar" id="a-ingest"><div class="ai">📡</div><div><div class="an">SIGNAL INGEST</div><div class="ad">Google News · CoinMarketCap</div><div class="as idle" id="s-ingest">idle</div></div></div>
+  <div class="ar" id="a-dispatch"><div class="ai">🗂</div><div><div class="an">TRIAGE DISPATCHER</div><div class="ad">Cluster · score · generate 5 topics</div><div class="as idle" id="s-dispatch">idle</div></div></div>
+  <div class="dv"></div>
+  <div class="sbt">research</div>
+  <div class="ar" id="a-rai"><div class="ai">🤖</div><div><div class="an">AI RESEARCH</div><div class="ad">Models · funding · policy + dates</div><div class="as idle" id="s-rai">idle</div></div></div>
+  <div class="ar" id="a-rcr"><div class="ai">⛓</div><div><div class="an">CRYPTO RESEARCH</div><div class="ad">Market · regulatory · DeFi + dates</div><div class="as idle" id="s-rcr">idle</div></div></div>
+  <div class="ar" id="a-rgeo"><div class="ai">🌐</div><div><div class="an">GEO RESEARCH</div><div class="ad">Sanctions · CBDC · macro + dates</div><div class="as idle" id="s-rgeo">idle</div></div></div>
+  <div class="dv"></div>
+  <div class="sbt">verification</div>
+  <div class="ar" id="a-fact"><div class="ai">🔍</div><div><div class="an">FACT-CHECKER</div><div class="ad">Cross-verify · flag · confidence</div><div class="as idle" id="s-fact">idle</div></div></div>
+  <div class="ar" id="a-bias"><div class="ai">⚖</div><div><div class="an">BIAS DETECTOR</div><div class="ad">Neutrality check · framing audit</div><div class="as idle" id="s-bias">idle</div></div></div>
+  <div class="dv"></div>
+  <div class="sbt">writing</div>
+  <div class="ar" id="a-edit"><div class="ai">✍</div><div><div class="an">EDITOR</div><div class="ad">Voice · hooks · ~900w article</div><div class="as idle" id="s-edit">idle</div></div></div>
+  <div class="ar" id="a-scr"><div class="ai">🎬</div><div><div class="an">SCRIPT WRITER</div><div class="ad">6-min · retention · ElevenLabs</div><div class="as idle" id="s-scr">idle</div></div></div>
+  <div class="dv"></div>
+  <div class="sbt">review loop</div>
+  <div class="ar" id="a-rev1"><div class="ai">👁</div><div><div class="an">ARTICLE REVIEWER</div><div class="ad">Structure · voice · data · SEO</div><div class="as idle" id="s-rev1">idle</div></div></div>
+  <div class="ar" id="a-rev2"><div class="ai">🎯</div><div><div class="an">SCRIPT REVIEWER</div><div class="ad">Hook · retention · pacing · AI-check</div><div class="as idle" id="s-rev2">idle</div></div></div>
+  <div class="ar" id="a-final"><div class="ai">✅</div><div><div class="an">FINAL EDITOR</div><div class="ad">Applies review notes · publishes</div><div class="as idle" id="s-final">idle</div></div></div>
+</div>
+
+<div class="pa">
+  <div class="tabs">
+    <div class="tab on" onclick="swTab('log',this)">AGENT LOG</div>
+    <div class="tab" onclick="swTab('signals',this)">SIGNALS</div>
+    <div class="tab" onclick="swTab('topics',this)">5 TOPICS</div>
+    <div class="tab" onclick="swTab('research',this)">RESEARCH</div>
+    <div class="tab" onclick="swTab('article',this)">ARTICLE</div>
+    <div class="tab" onclick="swTab('script',this)">SCRIPT</div>
+    <div class="tab" onclick="swTab('reviews',this)">REVIEWS</div>
+  </div>
+  <div class="panels">
+
+    <div class="panel on" id="p-log">
+      <div id="logw"><div class="empty"><div class="ei">◈</div><div class="et">Enter your Anthropic API key, pick a topic, and hit RUN to activate the full intelligence pipeline.</div></div></div>
+    </div>
+
+    <div class="panel" id="p-signals">
+      <div id="mktw" class="mb"></div>
+      <div id="newsw"><div class="empty"><div class="ei">📡</div><div class="et">News signals appear here after ingestion.</div></div></div>
+    </div>
+
+    <div class="panel" id="p-topics">
+      <div id="topicsw"><div class="empty"><div class="ei">🗂</div><div class="et">5 prioritized story topics will appear here after dispatch.</div></div></div>
+    </div>
+
+    <div class="panel" id="p-research">
+      <div id="resw"><div class="empty"><div class="ei">🔬</div><div class="et">Verified dated research synthesis will appear here.</div></div></div>
+    </div>
+
+    <div class="panel" id="p-article">
+      <div id="artw"><div class="empty"><div class="ei">📄</div><div class="et">Final reviewed article will appear here.</div></div></div>
+    </div>
+
+    <div class="panel" id="p-script">
+      <div id="scrw"><div class="empty"><div class="ei">🎬</div><div class="et">Final reviewed 6-minute script will appear here.</div></div></div>
+    </div>
+
+    <div class="panel" id="p-reviews">
+      <div id="revw"><div class="empty"><div class="ei">👁</div><div class="et">Agent review notes and revision feedback will appear here.</div></div></div>
+    </div>
+
+  </div>
+</div>
+</div>
+
+<div class="ftr"><span id="fstep">no pipeline running</span><span id="ftime"></span></div>
+</div>
+
+<script>
+const TODAY = new Date().toLocaleDateString('en-US',{year:'numeric',month:'long',day:'numeric'});
+const TOPICS = {
+  ai:     {q:['artificial intelligence OpenAI Anthropic Google','AI regulation policy government 2025','LLM model release benchmark','AI chips semiconductor nvidia','AI startup funding investment'],label:'AI / Tech'},
+  crypto: {q:['Bitcoin Ethereum price market 2025','crypto regulation SEC CFTC enforcement','DeFi protocol TVL blockchain','stablecoin CBDC government','crypto exchange hack security'],label:'Crypto / DeFi'},
+  geo:    {q:['US China technology war sanctions 2025','CBDC digital currency central bank','global energy markets geopolitics','emerging markets economy 2025','NATO Russia Ukraine economic'],label:'Geopolitics'},
+  macro:  {q:['Federal Reserve interest rates inflation 2025','global recession GDP economy','dollar index currency markets','sovereign debt crisis bonds','IMF World Bank emerging markets'],label:'Macro / Finance'},
+  multi:  {q:['AI crypto blockchain technology 2025','geopolitics digital currency regulation','US China tech AI decoupling','DeFi regulation stablecoin policy','artificial intelligence economy jobs'],label:'Multi-topic'}
+};
+
+let topic='ai', running=false, startTime=0, timerInt=null, S={};
+
+function setT(t,btn){topic=t;document.querySelectorAll('.tbtn').forEach(b=>b.classList.remove('on'));btn.classList.add('on')}
+function swTab(id,tab){document.querySelectorAll('.tab').forEach(t=>t.classList.remove('on'));document.querySelectorAll('.panel').forEach(p=>p.classList.remove('on'));tab.classList.add('on');document.getElementById('p-'+id).classList.add('on')}
+function swTabId(id){const ids=['log','signals','topics','research','article','script','reviews'];document.querySelectorAll('.tab').forEach((t,i)=>t.classList.toggle('on',ids[i]===id));document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('on',p.id==='p-'+id))}
+
+function ag(id,st,msg){
+  const r=document.getElementById('a-'+id),s=document.getElementById('s-'+id);
+  if(!r||!s)return;
+  r.className='ar'+(st==='run'?' run':st==='done'?' done':st==='rev'?' rev':st==='err'?' err':'');
+  s.className='as '+st; s.textContent=msg||st;
+}
+function gs(st,msg){document.getElementById('gdot').className='dot'+(st?' '+st:'');document.getElementById('gstat').textContent=msg||st}
+function sf(msg){document.getElementById('fstep').textContent=msg}
+function ts(){const d=new Date();return[d.getHours(),d.getMinutes(),d.getSeconds()].map(n=>String(n).padStart(2,'0')).join(':')}
+function log(tag,cls,msg){
+  const w=document.getElementById('logw');
+  if(w.querySelector('.empty'))w.innerHTML='';
+  const d=document.createElement('div');d.className='ll';
+  d.innerHTML=`<span class="lts">${ts()}</span><span class="ltg ${cls}">${tag}</span><span class="lm">${esc(msg)}</span>`;
+  w.appendChild(d);w.scrollTop=w.scrollHeight;
+}
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+function startT(){startTime=Date.now();timerInt=setInterval(()=>{document.getElementById('ftime').textContent=Math.floor((Date.now()-startTime)/1000)+'s elapsed'},1000)}
+function stopT(){clearInterval(timerInt)}
+
+async function fetchNews(q){
+  const url=`https://news.google.com/rss/search?q=${encodeURIComponent(q)}&hl=en-US&gl=US&ceid=US:en`;
+  const proxy=`https://api.allorigins.win/get?url=${encodeURIComponent(url)}`;
+  try{
+    const r=await fetch(proxy,{signal:AbortSignal.timeout(9000)});
+    const d=await r.json();
+    const xml=new DOMParser().parseFromString(d.contents,'text/xml');
+    return [...xml.querySelectorAll('item')].slice(0,5).map(i=>({
+      title:i.querySelector('title')?.textContent?.replace(/ - [^-]+$/,'')||'',
+      source:i.querySelector('source')?.textContent||'Google News',
+      pubDate:i.querySelector('pubDate')?.textContent||'',
+      link:i.querySelector('link')?.textContent||''
+    }));
+  }catch{return[]}
+}
+
+async function fetchCMC(key){
+  if(!key)return mockCMC();
+  try{
+    const r=await fetch('https://pro-api.coinmarketcap.com/v1/cryptocurrency/listings/latest?limit=10&convert=USD',{headers:{'X-CMC_PRO_API_KEY':key,'Accept':'application/json'},signal:AbortSignal.timeout(8000)});
+    if(!r.ok)throw new Error('CMC '+r.status);
+    const d=await r.json();return d.data||mockCMC();
+  }catch(e){log('CMC','tv','CMC failed, using mock: '+e.message);return mockCMC()}
+}
+
+function mockCMC(){return[
+  {name:'Bitcoin',symbol:'BTC',quote:{USD:{price:67420,percent_change_24h:2.14,market_cap:1.32e12,volume_24h:28e9}}},
+  {name:'Ethereum',symbol:'ETH',quote:{USD:{price:3541,percent_change_24h:-0.82,market_cap:4.25e11,volume_24h:12e9}}},
+  {name:'BNB',symbol:'BNB',quote:{USD:{price:580,percent_change_24h:1.43,market_cap:8.4e10,volume_24h:1.8e9}}},
+  {name:'Solana',symbol:'SOL',quote:{USD:{price:148,percent_change_24h:3.21,market_cap:6.7e10,volume_24h:3.2e9}}},
+  {name:'XRP',symbol:'XRP',quote:{USD:{price:0.523,percent_change_24h:-1.12,market_cap:2.9e10,volume_24h:1.1e9}}},
+  {name:'USDC',symbol:'USDC',quote:{USD:{price:1.00,percent_change_24h:0.01,market_cap:3.2e10,volume_24h:5.1e9}}},
+  {name:'AVAX',symbol:'AVAX',quote:{USD:{price:34.2,percent_change_24h:-2.1,market_cap:1.4e10,volume_24h:5.8e8}}},
+  {name:'MATIC',symbol:'MATIC',quote:{USD:{price:0.88,percent_change_24h:1.8,market_cap:8.8e9,volume_24h:4.2e8}}}
+]}
+
+async function claude(key,system,user,maxTok=1500){
+  const r=await fetch('https://api.anthropic.com/v1/messages',{
+    method:'POST',
+    headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({model:'claude-sonnet-4-6',max_tokens:maxTok,system,messages:[{role:'user',content:user}]})
+  });
+  const d=await r.json();
+  if(d.error)throw new Error(d.error.message);
+  return d.content?.[0]?.text||'';
+}
+
+// RENDER HELPERS
+function renderMkt(cmc){
+  document.getElementById('mktw').innerHTML=cmc.slice(0,7).map(c=>{
+    const p=c.quote.USD,chg=p.percent_change_24h,cls=chg>=0?'up':'dn',sgn=chg>=0?'+':'';
+    const price=p.price<1?p.price.toFixed(4):p.price.toLocaleString('en-US',{maximumFractionDigits:2});
+    return `<div class="mi"><span class="ms">${c.symbol}</span><span style="color:var(--text3);font-size:9px">$${price}</span><span class="${cls}">${sgn}${chg.toFixed(2)}%</span></div>`;
+  }).join('');
+}
+
+function renderNews(arts){
+  const w=document.getElementById('newsw');
+  if(!arts.length){w.innerHTML='<div class="empty"><div class="ei">📭</div><div class="et">No articles fetched. Proxy may be rate-limited.</div></div>';return}
+  w.innerHTML=arts.map(a=>{
+    const d=a.pubDate?new Date(a.pubDate):null;
+    const dateStr=d&&!isNaN(d)?d.toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'}):'';
+    return`<div class="nc"><div class="ncs">${esc(a.source)}${dateStr?` · ${dateStr}`:''}</div><div class="nct">${esc(a.title)}</div></div>`;
+  }).join('');
+}
+
+function renderTopics(parsed){
+  const w=document.getElementById('topicsw');
+  if(!parsed.length){w.innerHTML='<div class="empty"><div class="ei">🗂</div><div class="et">No topics parsed.</div></div>';return}
+  w.innerHTML=parsed.map((t,i)=>`
+    <div class="topic-card${i===0?' sel':''}" id="tc-${i}" onclick="selectTopic(${i})">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <div class="tc-num">STORY ${i+1}</div>
+        <div style="font-size:8px;color:var(--text3);letter-spacing:.5px">${i===0?'<span style="color:var(--accent);font-weight:600">● SELECTED</span>':'click to select'}</div>
+      </div>
+      <div class="tc-title">${esc(t.title||'')}</div>
+      <div class="tc-angle">${esc(t.angle||'')}</div>
+      <div class="tc-scores">Novelty: ${t.novelty||'?'}/100 · Impact: ${t.impact||'?'}/100 · Lanes: ${esc(t.lanes||'')}</div>
+    </div>
+  `).join('');
+}
+
+function renderResearch(text,conf){
+  document.getElementById('resw').innerHTML=`
+    <div class="ol">VERIFIED RESEARCH WITH DATES <span>${TODAY}</span></div>
+    <div class="cr"><span style="font-size:9px;color:var(--text2);min-width:70px">Confidence</span><div class="ct"><div class="cf" style="width:${conf}%"></div></div><span class="cv">${conf}%</span></div>
+    <div class="om">${esc(text)}</div>`;
+}
+
+function renderReviews(artRev,scrRev){
+  document.getElementById('revw').innerHTML=`
+    <div class="ol">ARTICLE REVIEW NOTES</div>
+    <div class="rev-box"><div class="rev-label">Article Reviewer Agent</div><div class="rev-text">${esc(artRev)}</div></div>
+    <div class="ol" style="margin-top:18px">SCRIPT REVIEW NOTES</div>
+    <div class="rev-box"><div class="rev-label">Script Reviewer Agent</div><div class="rev-text">${esc(scrRev)}</div></div>`;
+}
+
+function renderArticle(text){
+  document.getElementById('artw').innerHTML=`
+    <div class="ol">FINAL ARTICLE — POST-REVIEW <button class="cbtn" onclick="cp('art-content')">Copy</button></div>
+    <div class="ot" id="art-content">${esc(text)}</div>`;
+}
+
+function renderScript(text){
+  document.getElementById('scrw').innerHTML=`
+    <div class="ol">FINAL SCRIPT — 6 MIN · ELEVENLABS READY <button class="cbtn" onclick="cp('scr-content')">Copy</button></div>
+    <div class="om" id="scr-content">${esc(text)}</div>`;
+}
+
+function cp(id){const el=document.getElementById(id);if(el)navigator.clipboard.writeText(el.textContent).catch(()=>{})}
+
+let selectedTopicIdx=0;
+
+function selectTopic(idx){
+  if(running)return;
+  selectedTopicIdx=idx;
+  document.querySelectorAll('.topic-card').forEach((el,i)=>{
+    el.classList.toggle('sel',i===idx);
+    const badge=el.querySelector('div[style*="font-size:8px"]');
+    if(badge)badge.innerHTML=i===idx?'<span style="color:var(--accent);font-weight:600">● SELECTED</span>':'click to select';
+  });
+  if(S.topics&&S.topics[idx]){
+    S.lead=S.topics[idx];
+    log('SYS','ts2',`Lead story switched to: "${S.lead.title}"`);
+    // Show run button hint
+    sf(`Story ${idx+1} selected — hit RUN to generate article + script for this topic`);
+  }
+}
+
+function parseTopics(raw){
+  const topics=[];
+  const blocks=raw.split(/STORY\s*\d+:/i).filter(b=>b.trim());
+  blocks.forEach(b=>{
+    const title=(b.match(/^(.+?)(?:\n|NOVELTY)/s)||[])[1]?.trim()||'';
+    const novelty=(b.match(/NOVELTY:\s*(\d+)/i)||[])[1]||'?';
+    const impact=(b.match(/IMPACT:\s*(\d+)/i)||[])[1]||'?';
+    const lanes=(b.match(/LANES:\s*(.+?)(?:\n|ANGLE)/si)||[])[1]?.trim()||'';
+    const angle=(b.match(/ANGLE:\s*(.+?)(?:\n|$)/si)||[])[1]?.trim()||'';
+    if(title)topics.push({title,novelty,impact,lanes,angle});
+  });
+  return topics;
+}
+
+// MAIN PIPELINE
+async function go(){
+  if(running)return;
+  const akey=document.getElementById('akey').value.trim();
+  const ckey=document.getElementById('ckey').value.trim();
+  if(!akey){alert('Enter your Anthropic API key to run the pipeline.');return}
+
+  running=true; S={};
+  document.getElementById('rbtn').disabled=true;
+  document.getElementById('rbtn').textContent='⏳ RUNNING...';
+  document.getElementById('logw').innerHTML='';
+  gs('run','pipeline running');
+  startT();
+  swTabId('log');
+
+  const T=TOPICS[topic];
+
+  try{
+    // ── L1: INGEST ──
+    ag('ingest','run','fetching...');
+    sf('Layer 1 — signal ingestion');
+    log('INGEST','ti',`Pipeline v2 start | topic: ${T.label} | date: ${TODAY}`);
+
+    const allArts=[];
+    for(const q of T.q.slice(0,3)){
+      log('INGEST','ti',`Google News RSS: "${q}"`);
+      const arts=await fetchNews(q);
+      allArts.push(...arts);
+      log('INGEST','ti',`Got ${arts.length} articles`);
+    }
+    log('INGEST','ti','Fetching CoinMarketCap...');
+    const cmc=await fetchCMC(ckey);
+    log('INGEST','ti',`CMC: ${cmc.length} assets`);
+
+    renderMkt(cmc);
+    const arts=allArts.filter((a,i,arr)=>arr.findIndex(b=>b.title===a.title)===i&&a.title.length>10).slice(0,15);
+    renderNews(arts);
+    ag('ingest','done',`${arts.length} signals`);
+
+    S.headlines=arts.map(a=>{
+      const d=a.pubDate?new Date(a.pubDate):null;
+      const dateStr=d&&!isNaN(d)?`[${d.toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'})}]`:'';
+      return`- ${a.title} (${a.source}) ${dateStr}`;
+    }).join('\n');
+
+    S.cmcStr=cmc.slice(0,6).map(c=>{
+      const p=c.quote.USD;
+      return`${c.symbol} $${p.price.toFixed(2)} (${p.percent_change_24h.toFixed(1)}% 24h, mktcap $${(p.market_cap/1e9).toFixed(0)}B)`;
+    }).join(' | ');
+
+    // ── L2: DISPATCH ──
+    ag('dispatch','run','generating 5 topics...');
+    sf('Layer 2 — triage dispatcher (5 topics)');
+    log('DISPATCH','td','Generating 5 prioritized story topics...');
+
+    const dispatchRaw=await claude(akey,
+      `You are a senior news editor and triage dispatcher for an elite investigative media brand. Today is ${TODAY}.
+
+Analyze the headlines and market data. Generate exactly 5 distinct, compelling story topics worth investigating. Each must be genuinely newsworthy and different from the others.
+
+For EACH story output EXACTLY this format (no deviations):
+
+STORY 1: [concise story title]
+NOVELTY: [0-100] | IMPACT: [0-100] | LANES: [AI / Crypto / Geo — can be multiple]
+ANGLE: [one sharp sentence: what is the investigation angle and why does it matter RIGHT NOW]
+
+STORY 2: [concise story title]
+NOVELTY: [0-100] | IMPACT: [0-100] | LANES: [AI / Crypto / Geo]
+ANGLE: [one sharp sentence]
+
+(continue for stories 3, 4, 5)
+
+Be editorial, not generic. Each angle must be distinct. Prioritize stories with data, controversy, or major market/policy implications.`,
+      `Today: ${TODAY}\nHeadlines:\n${S.headlines}\n\nMarket data: ${S.cmcStr}\n\nTopic focus: ${T.label}`
+    ,1000);
+
+    S.topics=parseTopics(dispatchRaw);
+    selectedTopicIdx=0; // reset to first on new ingest
+    renderTopics(S.topics);
+    ag('dispatch','done',`${S.topics.length} topics ready`);
+    log('DISPATCH','td',`Generated ${S.topics.length} story topics`);
+    S.topics.forEach((t,i)=>log('DISPATCH','td',`Story ${i+1}: ${t.title} | N:${t.novelty} I:${t.impact}`));
+
+    // Use selected topic (default 0, user can change in Topics tab)
+    S.lead=S.topics[selectedTopicIdx]||S.topics[0]||{title:'Top story',angle:'Key development'};
+    log('DISPATCH','td',`Lead story [${selectedTopicIdx+1}]: "${S.lead.title}"`);
+    swTabId('topics');
+    log('SYS','ts2','5 topics generated. You can switch tabs to Topics, pick a different story, then the pipeline continues automatically in 3s...');
+    sf('Topics ready — switch to Topics tab to pick a story (auto-continuing in 3s)');
+    await new Promise(r=>setTimeout(r,3000));
+    // Re-read selected topic in case user clicked
+    S.lead=S.topics[selectedTopicIdx]||S.topics[0]||{title:'Top story',angle:'Key development'};
+    log('SYS','ts2',`Continuing with Story ${selectedTopicIdx+1}: "${S.lead.title}"`);
+    swTabId('log');
+
+    // ── L3: RESEARCH (parallel) ──
+    ag('rai','run','researching with dates...');
+    ag('rcr','run','researching with dates...');
+    ag('rgeo','run','researching with dates...');
+    sf('Layer 3 — research agents (parallel, dated)');
+    log('RESEARCH','tr','Launching 3 research agents in parallel with date mandate...');
+
+    const resPrompt=(lane,extra)=>`You are a ${lane} research agent for an investigative media outlet. Today is ${TODAY}.
+
+CRITICAL: Every fact, event, statistic, or development you mention MUST include a specific date or time reference (e.g., "as of April 2025", "on March 15, 2025", "Q1 2025 data shows", "announced last week on April 2"). If you cannot date a fact, mark it [DATE UNVERIFIED].
+
+Produce a sharp, data-dense research brief (220-250 words) covering: ${extra}
+Do NOT use em dashes. Be specific with numbers and attributions.`;
+
+    const [aiR,crR,geoR]=await Promise.all([
+      claude(akey,resPrompt('AI/Technology','model releases and benchmark scores, funding rounds with dollar amounts, regulatory filings and policy announcements, key company moves (OpenAI, Anthropic, Google DeepMind, Meta, Mistral, xAI), and market implications'),
+        `Lead story: "${S.lead.title}"\nAngle: ${S.lead.angle}\nAll 5 topics:\n${S.topics.map((t,i)=>`${i+1}. ${t.title}`).join('\n')}\n\nHeadlines:\n${S.headlines}\n\nFocus: AI/Technology`)
+        .then(r=>{ag('rai','done','brief ready');log('RESEARCH','tr','AI agent: brief with dates complete');return r}),
+
+      claude(akey,resPrompt('Crypto/DeFi','token price movements with specific dates, on-chain metrics (TVL, volume, flows), regulatory actions and enforcement dates, exchange developments, institutional activity, stablecoin data, and DeFi protocol events'),
+        `Lead story: "${S.lead.title}"\nAngle: ${S.lead.angle}\n\nMarket snapshot (${TODAY}): ${S.cmcStr}\n\nHeadlines:\n${S.headlines}\n\nFocus: Crypto/DeFi`)
+        .then(r=>{ag('rcr','done','brief ready');log('RESEARCH','tr','Crypto agent: brief with dates complete');return r}),
+
+      claude(akey,resPrompt('Geopolitics/Macro','sanctions announcements with dates, trade policy changes, CBDC launches and pilots, central bank decisions, geopolitical flashpoints affecting tech and finance, emerging market developments'),
+        `Lead story: "${S.lead.title}"\nAngle: ${S.lead.angle}\n\nHeadlines:\n${S.headlines}\n\nFocus: Geopolitics/Macro`)
+        .then(r=>{ag('rgeo','done','brief ready');log('RESEARCH','tr','Geo agent: brief with dates complete');return r})
+    ]);
+
+    S.research={ai:aiR,crypto:crR,geo:geoR};
+
+    // ── L4: FACT-CHECK + BIAS ──
+    ag('fact','run','cross-verifying...');
+    ag('bias','run','checking neutrality...');
+    sf('Layer 4 — verification (fact-check + bias detection)');
+    log('FACT','tf','Launching fact-checker and bias detector in parallel...');
+
+    const [factR,biasR]=await Promise.all([
+      claude(akey,
+        `You are a senior fact-checker for an investigative newsroom. Today is ${TODAY}.
+
+Review the three research briefs. Your job:
+1. Identify factual conflicts between the briefs
+2. Flag any claims missing dates (marked [DATE UNVERIFIED]) 
+3. Identify speculative statements presented as fact
+4. Assign a confidence score (0-100)
+5. Write a clean 220-word verified synthesis with dates preserved
+
+Format:
+CONFLICTS: [list or "None"]
+DATE FLAGS: [list undated claims or "All dated"]
+SPECULATIVE FLAGS: [list or "None"]
+CONFIDENCE: [0-100]
+
+SYNTHESIS:
+[your 220-word dated, verified synthesis]`,
+        `AI Research:\n${S.research.ai}\n\nCrypto Research:\n${S.research.crypto}\n\nGeo Research:\n${S.research.geo}`
+      ).then(r=>{ag('fact','done',`verified`);log('FACT','tf','Fact-check complete');return r}),
+
+      claude(akey,
+        `You are a media bias and framing auditor. Review the research briefs for:
+1. Ideological framing or slant
+2. Missing counterarguments or perspectives
+3. Overrepresentation of specific sources or viewpoints
+4. Sensationalism or fear-mongering language
+5. Provide specific corrections or additions to improve neutrality
+
+Be specific and actionable. 150 words max.`,
+        `Research briefs:\nAI: ${S.research.ai}\n\nCrypto: ${S.research.crypto}\n\nGeo: ${S.research.geo}`
+      ).then(r=>{ag('bias','done','audited');log('FACT','tf','Bias audit complete');return r})
+    ]);
+
+    const confMatch=factR.match(/CONFIDENCE:\s*(\d+)/);
+    S.confidence=confMatch?parseInt(confMatch[1]):78;
+    const synthMatch=factR.match(/SYNTHESIS:\s*([\s\S]+)/);
+    S.synthesis=synthMatch?synthMatch[1].trim():factR;
+    S.biasNotes=biasR;
+    renderResearch(factR,S.confidence);
+    log('FACT','tf',`Confidence: ${S.confidence}% | Bias audit: ${biasR.slice(0,80)}...`);
+
+    // ── L5: WRITE ──
+    ag('edit','run','writing article...');
+    ag('scr','run','writing 6-min script...');
+    sf('Layer 5 — writing (article + script in parallel)');
+    log('EDITOR','te','Launching editor and script writer in parallel...');
+
+    const [artDraft,scrDraft]=await Promise.all([
+      claude(akey,
+        `You are the editorial agent for an investigative technology journalist who publishes on HackerNoon, covering AI, crypto, blockchain, and geopolitics.
+
+VOICE: Direct, analytical, first-person, data-obsessed. Think The Economist meets Vice motherboard. Not corporate. Not academic.
+
+HARD RULES:
+- NEVER use em dashes (—). Use commas, colons, or new sentences.
+- Open with a sharp QUESTION that stops the scroll. Make it provocative and specific to this story.
+- ~900 words
+- Every major claim needs a date reference or [Source] placeholder
+- Zero promotional adjectives (revolutionary, groundbreaking, game-changing = banned)
+- Structure: Question hook → What is happening (with dates) → The data (numbers, specifics) → What it actually means → What to watch
+- End with a forward-looking question for the reader
+- Top: TITLE: [your HackerNoon title]
+- Bottom: TAGS: [3 tags] | READING TIME: ~X min
+
+Bias notes to consider: ${S.biasNotes}`,
+        `Lead story: "${S.lead.title}"\nAngle: ${S.lead.angle}\n\nVerified synthesis:\n${S.synthesis}\n\nFull research:\nAI: ${S.research.ai}\nCrypto: ${S.research.crypto}\nGeo: ${S.research.geo}\n\nHeadlines: ${S.headlines.slice(0,500)}\nMarket: ${S.cmcStr}`
+      ,1500).then(r=>{log('EDITOR','te','Article draft complete');return r}),
+
+      claude(akey,
+        `You are a YouTube script writer for an investigative tech/crypto journalism channel. Write a script for a 6-MINUTE video (approximately 900-950 words spoken at natural pace = ~150 words/minute).
+
+VOICE: Conversational but sharp. Asks rhetorical questions. Uses "look," "here's the thing," "let me show you." Never sounds like an AI. Sounds like a smart friend who did the research for you.
+
+RETENTION RULES (target 80% retention):
+- First 30 seconds must be the strongest hook possible — make a bold claim or ask a question that cannot be ignored
+- Pattern interrupt every 60-90 seconds (shift topic, reveal a stat, ask a question)
+- Use "but here's what nobody is talking about..." at least once
+- Reveal information progressively — don't give everything away upfront
+- End each section with a micro-hook into the next section
+
+ELEVENLABS MARKERS:
+- [PAUSE] = 1 second pause
+- [EMPHASIS] before a word = stress it
+- [SLOW] before phrase = slow deliberate delivery
+- [BEAT] = short dramatic beat
+- [FAST] = speed up slightly
+
+STRUCTURE:
+[INTRO] — Hook (bold claim or shocking stat + question). 30-45 seconds. NO "welcome back" — start mid-thought.
+[CONTEXT] — What is actually happening. Include dates. 90 seconds.
+[DATA] — The numbers that matter. Be specific. 90 seconds.
+[TURN] — "But here's what nobody is talking about..." — the real implication. 90 seconds.
+[IMPLICATIONS] — What this means for viewers personally or professionally. 60 seconds.
+[OUTRO] — Forward-looking question. CTA: "If you want to understand [topic] before everyone else — [PAUSE] subscribe. [BEAT] See you in the next one."
+
+BANNED WORDS: revolutionary, groundbreaking, game-changing, in this video, as we can see, it's important to note, in conclusion, em dashes.
+
+Bias notes to incorporate balanced perspective: ${S.biasNotes}`,
+        `Lead story: "${S.lead.title}"\nAngle: ${S.lead.angle}\n\nVerified synthesis:\n${S.synthesis}\n\nMarket data: ${S.cmcStr}\n\nAll 5 topics for reference:\n${S.topics.map((t,i)=>`${i+1}. ${t.title} — ${t.angle}`).join('\n')}`
+      ,1500).then(r=>{log('EDITOR','te','Script draft complete');return r})
+    ]);
+
+    S.artDraft=artDraft; S.scrDraft=scrDraft;
+    ag('edit','done','draft done'); ag('scr','done','draft done');
+
+    // ── L6: REVIEW LOOP ──
+    ag('rev1','rev','reviewing article...');
+    ag('rev2','rev','reviewing script...');
+    sf('Layer 6 — review agents');
+    log('REVIEW','trv','Launching article and script reviewers in parallel...');
+
+    const [artReview,scrReview]=await Promise.all([
+      claude(akey,
+        `You are a senior editorial reviewer for an investigative tech journalism outlet. Review this article draft critically.
+
+Check and score (0-10) each dimension:
+1. HOOK STRENGTH: Does the opening question stop the scroll?
+2. DATA DENSITY: Are there enough specific numbers and dates?
+3. VOICE ACCURACY: Does it sound analytical, direct, investigative — not AI-generated?
+4. STRUCTURE: Does it flow logically? Any weak sections?
+5. EM DASH CHECK: Are there any em dashes? (should be zero)
+6. SEO: Is the title strong? Are tags relevant?
+
+Then provide:
+VERDICT: [Approve / Revise]
+CRITICAL FIXES: [list specific changes needed, be precise — quote the exact sentence to fix]
+APPROVED SECTIONS: [what works well]`,
+        `Article draft:\n${artDraft}`
+      ,800).then(r=>{ag('rev1','done','reviewed');log('REVIEW','trv','Article review complete');return r}),
+
+      claude(akey,
+        `You are a YouTube script retention specialist and reviewer. Review this script critically.
+
+Check and score (0-10) each dimension:
+1. HOOK (0-30s): Will this hook 80% of viewers in the first 30 seconds? Is it the strongest possible opening?
+2. PATTERN INTERRUPTS: Are there enough shifts in pace/topic every 60-90 seconds?
+3. RETENTION ARCHITECTURE: Does information reveal progressively? No front-loading?
+4. VOICE AUTHENTICITY: Does it sound human? Not AI-written? Uses natural speech patterns?
+5. ELEVENLABS MARKERS: Are [PAUSE], [EMPHASIS], [SLOW], [BEAT] used effectively?
+6. TIMING: Will this run approximately 6 minutes at natural pace?
+7. AI-DETECTION RISK: Flag any phrases that sound like AI output
+
+Then provide:
+VERDICT: [Approve / Revise]
+CRITICAL FIXES: [specific line-by-line changes — quote exact text to fix]
+RETENTION RISK POINTS: [moments where viewers might drop off and why]`,
+        `Script draft:\n${scrDraft}`
+      ,800).then(r=>{ag('rev2','done','reviewed');log('REVIEW','trv','Script review complete');return r})
+    ]);
+
+    S.artReview=artReview; S.scrReview=scrReview;
+    renderReviews(artReview,scrReview);
+    log('REVIEW','trv',`Article verdict: ${(artReview.match(/VERDICT:\s*(.+)/)||[])[1]||'?'}`);
+    log('REVIEW','trv',`Script verdict: ${(scrReview.match(/VERDICT:\s*(.+)/)||[])[1]||'?'}`);
+
+    // ── L7: FINAL EDITOR ──
+    ag('final','rev','applying revisions...');
+    sf('Layer 7 — final editor (applying review notes)');
+    log('EDITOR','te','Final editor applying review notes to both outputs...');
+
+    const [artFinal,scrFinal]=await Promise.all([
+      claude(akey,
+        `You are the final editor. You have a draft article and detailed reviewer notes. Apply ALL critical fixes from the review. Produce the final, publish-ready version.
+
+Rules:
+- Fix everything flagged in CRITICAL FIXES
+- Keep what worked (APPROVED SECTIONS)  
+- Maintain investigative journalist voice throughout
+- No em dashes
+- Keep ~900 words
+- Preserve all dates and data points
+- Output ONLY the final article, no meta-commentary`,
+        `ORIGINAL DRAFT:\n${artDraft}\n\nREVIEW NOTES:\n${artReview}`
+      ,1500),
+
+      claude(akey,
+        `You are the final script editor. You have a draft script and detailed reviewer notes. Apply ALL critical fixes. Produce the final, record-ready 6-minute script.
+
+Rules:
+- Fix everything in CRITICAL FIXES
+- Address all RETENTION RISK POINTS  
+- Strengthen the hook if flagged
+- Remove any AI-sounding phrases flagged
+- Keep all [PAUSE] [EMPHASIS] [SLOW] [BEAT] [FAST] markers
+- Ensure approx 900-950 words (6-minute run time)
+- Output ONLY the final script, no meta-commentary`,
+        `ORIGINAL SCRIPT:\n${scrDraft}\n\nREVIEW NOTES:\n${scrReview}`
+      ,1500)
+    ]);
+
+    ag('final','done','outputs ready');
+    renderArticle(artFinal);
+    renderScript(scrFinal);
+    log('EDITOR','to','Final article and script ready');
+
+    // DONE
+    gs('on',`pipeline complete — ${Math.floor((Date.now()-startTime)/1000)}s`);
+    sf(`Complete in ${Math.floor((Date.now()-startTime)/1000)}s — article + 6-min script + reviews ready`);
+    stopT();
+    log('SYS','ts2',`All agents done. Lead story: "${S.lead.title}"`);
+    swTabId('article');
+
+  }catch(err){
+    gs('','pipeline error');
+    log('ERROR','tv',String(err.message||err));
+    sf('Pipeline error — check log');
+    stopT();
+    ['ingest','dispatch','rai','rcr','rgeo','fact','bias','edit','scr','rev1','rev2','final'].forEach(id=>ag(id,'err',''));
+  }
+
+  running=false;
+  document.getElementById('rbtn').disabled=false;
+  document.getElementById('rbtn').textContent='▶ RUN';
+}
+</script>
+</body>
+</html>

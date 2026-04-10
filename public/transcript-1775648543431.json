@@ -1,0 +1,138 @@
+[
+  {
+    "type": "cue",
+    "text": "[Visual: Black screen. Bass hit. Neon lines pulse like a trading chart.]",
+    "start": 0
+  },
+  {
+    "type": "cue",
+    "text": "[Text on screen: THE FUTURE OF CRYPTO TRADING IS HERE.]",
+    "start": 0
+  },
+  {
+    "type": "speech",
+    "text": "Markets move fast.",
+    "start": 0.17,
+    "end": 1
+  },
+  {
+    "type": "speech",
+    "text": "You move faster.",
+    "start": 2.11,
+    "end": 3
+  },
+  {
+    "type": "cue",
+    "text": "[PAUSE]",
+    "start": 3.01
+  },
+  {
+    "type": "cue",
+    "text": "[Visual: Rapid UI montage — live charts, green candles, instant alerts, one-click trades.]",
+    "start": 3.86
+  },
+  {
+    "type": "speech",
+    "text": "Meet",
+    "start": 3.86,
+    "end": 4.14
+  },
+  {
+    "type": "speech",
+    "text": "the crypto trading SaaS built for speed, precision, and nonstop execution.",
+    "start": 4.67,
+    "end": 9.35
+  },
+  {
+    "type": "cue",
+    "text": "[Visual: Dashboard auto-switches between portfolio, signals, risk controls, and multi-exchange trading.]",
+    "start": 10.02
+  },
+  {
+    "type": "speech",
+    "text": "Track the market live,",
+    "start": 10.02,
+    "end": 11.23
+  },
+  {
+    "type": "speech",
+    "text": "automate your strategy,",
+    "start": 11.75,
+    "end": 12.87
+  },
+  {
+    "type": "speech",
+    "text": "manage risk in real time,",
+    "start": 13.29,
+    "end": 14.59
+  },
+  {
+    "type": "speech",
+    "text": "and trade across exchanges from one powerful dashboard.",
+    "start": 15.01,
+    "end": 17.75
+  },
+  {
+    "type": "cue",
+    "text": "[Visual: Big profit flash, sleek dark-mode interface, glowing buy/sell buttons.]",
+    "start": 18.3
+  },
+  {
+    "type": "speech",
+    "text": "No chaos.",
+    "start": 18.3,
+    "end": 18.98
+  },
+  {
+    "type": "speech",
+    "text": "No delay.",
+    "start": 19.64,
+    "end": 20.21
+  },
+  {
+    "type": "speech",
+    "text": "No missed opportunities.",
+    "start": 20.97,
+    "end": 22.56
+  },
+  {
+    "type": "cue",
+    "text": "[Visual: Logo reveal with intense sound rise.]",
+    "start": 23.51
+  },
+  {
+    "type": "speech",
+    "text": "Trade smarter.",
+    "start": 23.51,
+    "end": 24.57
+  },
+  {
+    "type": "speech",
+    "text": "Move faster.",
+    "start": 25.29,
+    "end": 26.26
+  },
+  {
+    "type": "speech",
+    "text": "Win louder.",
+    "start": 27.1,
+    "end": 28.1
+  },
+  {
+    "type": "speech",
+    "text": "Optional stronger ending.",
+    "start": 29.17,
+    "end": 30.82
+  },
+  {
+    "type": "cue",
+    "text": "[Visual: Logo reveal with explosive light streaks.]",
+    "start": 32.06
+  },
+  {
+    "type": "speech",
+    "text": "Built for traders who don't wait.",
+    "start": 32.06,
+    "end": 34
+  }
+]

@@ -1,0 +1,1367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1280">
+<title>Brand Design Master Sheet — V2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=Syne+Mono&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+
+:root {
+  /* ── DARK MODE (Broadcast) ── */
+  --bg:         #080808;
+  --surface:    #0e0e0e;
+  --card:       #111111;
+  --border:     rgba(255,255,255,0.07);
+  --border-hi:  rgba(255,255,255,0.14);
+  --off-white:  #F0EDE6;
+  --muted:      #555555;
+  --muted2:     #333333;
+  --red:        #E3120B;
+  --blue:       #0033FF;
+  --green:      #4DFF6E;
+  --sig-red:    #FF4D4D;
+  --orange:     rgba(218,123,50,0.85);
+  --data-blue:  #4a90ba;
+  /* ── LIGHT MODE (Editorial) ── */
+  --parchment:  #F2E8D5;
+  --beige:      #f5f1e8;
+  --ink:        #1A1A1A;
+  --charcoal:   #2c2c2c;
+  --grey-mid:   #888888;
+  --grey-dark:  #444444;
+  --grey-line:  #C8C0B4;
+  --warm-brown: #8b7355;
+  --green-bar:  #6BBF6B;
+}
+
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg);
+  color: var(--off-white);
+  font-family: 'Syne', sans-serif;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+/* ─── NAV ─────────────────────────────────── */
+nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(8,8,8,0.96);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+  padding: 0 60px;
+  display: flex;
+  align-items: center;
+  gap: 0;
+  height: 52px;
+}
+.nav-brand {
+  font-family: 'Syne Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  color: var(--red);
+  text-transform: uppercase;
+  margin-right: 40px;
+  white-space: nowrap;
+}
+.nav-links {
+  display: flex;
+  gap: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.nav-links::-webkit-scrollbar { display: none; }
+.nav-links a {
+  color: var(--muted);
+  text-decoration: none;
+  font-family: 'Syne Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  padding: 0 18px;
+  height: 52px;
+  display: flex;
+  align-items: center;
+  border-right: 1px solid var(--border);
+  transition: color 0.2s;
+  white-space: nowrap;
+}
+.nav-links a:first-child { border-left: 1px solid var(--border); }
+.nav-links a:hover { color: var(--off-white); }
+
+/* ─── HEADER ──────────────────────────────── */
+header {
+  padding: 80px 60px 60px;
+  border-bottom: 1px solid var(--border);
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 40px;
+  align-items: end;
+}
+.hdr-label {
+  font-family: 'Syne Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--red);
+  margin-bottom: 24px;
+}
+header h1 {
+  font-weight: 800;
+  font-size: clamp(44px,6vw,80px);
+  letter-spacing: -0.035em;
+  line-height: 0.95;
+}
+header h1 em { color: var(--red); font-style: normal; }
+.hdr-meta {
+  text-align: right;
+  font-family: 'Syne Mono', monospace;
+  font-size: 10px;
+  color: var(--muted);
+  letter-spacing: 0.06em;
+}
+.hdr-meta strong { display: block; color: var(--off-white); font-size: 13px; margin-bottom: 6px; }
+
+/* ─── SECTION WRAPPER ─────────────────────── */
+section {
+  padding: 64px 60px;
+  border-bottom: 1px solid var(--border);
+}
+.sec-tag {
+  font-family: 'Syne Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--red);
+  margin-bottom: 32px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.sec-tag .n { color: var(--muted2); }
+.sec-tag::after { content:''; flex:1; height:1px; background:var(--border); }
+.sec-title {
+  font-weight: 800;
+  font-size: clamp(22px,2.8vw,36px);
+  letter-spacing: -0.025em;
+  margin-bottom: 40px;
+  line-height: 1.1;
+}
+.sec-title .r { color: var(--red); }
+.sec-title .b { color: var(--blue); }
+
+/* ─── SHARED PRIMITIVES ───────────────────── */
+.row-1px { display:flex; gap:1px; background:var(--border); border:1px solid var(--border); }
+.grid-1px { display:grid; gap:1px; background:var(--border); border:1px solid var(--border); }
+.cell { background: var(--card); }
+
+/* ─── 01 COLOUR ───────────────────────────── */
+.palette-label {
+  font-family:'Syne Mono',monospace;
+  font-size:9px;
+  letter-spacing:0.2em;
+  text-transform:uppercase;
+  color:var(--muted);
+  margin-bottom:12px;
+  margin-top:32px;
+}
+.palette-label:first-of-type { margin-top:0; }
+.swatches {
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(120px,1fr));
+  gap:1px;
+  background:var(--border);
+  border:1px solid var(--border);
+  margin-bottom:4px;
+}
+.sw {
+  background:var(--card);
+  padding:20px 18px 16px;
+}
+.sw-dot {
+  width:32px; height:32px; border-radius:50%;
+  margin-bottom:10px;
+  border:1px solid rgba(255,255,255,0.06);
+}
+.sw-name { font-weight:700; font-size:11px; color:var(--off-white); margin-bottom:3px; }
+.sw-hex { font-family:'Syne Mono',monospace; font-size:10px; color:var(--muted); margin-bottom:3px; }
+.sw-role { font-size:10px; color:var(--muted2); line-height:1.4; }
+
+/* light-mode swatches override */
+.sw.lm { background:#f5f1e8; }
+.sw.lm .sw-name { color:#2c2c2c; }
+.sw.lm .sw-hex { color:#999; }
+.sw.lm .sw-role { color:#bbb; }
+.swatches.lm-grid { background:#e8e4dc; border-color:#e8e4dc; }
+.swatches.lm-grid .sw { background:#f5f1e8; }
+
+/* ─── TOKEN TABLE ─────────────────────────── */
+.token-table { width:100%; border-collapse:collapse; margin-top:32px; }
+.token-table th {
+  font-family:'Syne Mono',monospace;
+  font-size:9px;
+  letter-spacing:0.15em;
+  text-transform:uppercase;
+  color:var(--muted);
+  text-align:left;
+  padding:10px 16px;
+  border-bottom:1px solid var(--border);
+}
+.token-table td {
+  padding:11px 16px;
+  border-bottom:1px solid var(--border);
+  font-size:12px;
+  color:var(--off-white);
+  vertical-align:middle;
+}
+.token-table td:first-child { font-family:'Syne Mono',monospace; font-size:11px; color:var(--red); }
+.token-table tr:last-child td { border-bottom:none; }
+.tok-chip {
+  display:inline-block;
+  width:14px; height:14px; border-radius:50%;
+  vertical-align:middle;
+  margin-right:8px;
+  border:1px solid rgba(255,255,255,0.08);
+}
+
+/* ─── 02 TYPOGRAPHY ───────────────────────── */
+.type-rows { display:flex; flex-direction:column; gap:1px; background:var(--border); border:1px solid var(--border); }
+.type-row {
+  background:var(--card);
+  padding:28px 40px;
+  display:flex;
+  align-items:baseline;
+  gap:32px;
+}
+.type-meta {
+  font-family:'Syne Mono',monospace;
+  font-size:9px;
+  color:var(--muted);
+  letter-spacing:0.06em;
+  min-width:150px;
+  flex-shrink:0;
+  line-height:1.6;
+}
+.t-d1 { font-weight:800; font-size:52px; letter-spacing:-0.035em; color:var(--off-white); line-height:1; }
+.t-d2 { font-weight:800; font-size:32px; letter-spacing:-0.025em; color:var(--off-white); }
+.t-serif { font-family:'DM Serif Display',serif; font-size:22px; color:var(--off-white); font-style:italic; }
+.t-mono { font-family:'Syne Mono',monospace; font-size:12px; color:var(--red); letter-spacing:0.12em; text-transform:uppercase; }
+.t-body { font-size:15px; color:rgba(240,237,230,0.65); line-height:1.7; }
+.t-chart { font-family:'Segoe UI','Helvetica Neue',Arial,sans-serif; font-weight:300; font-size:22px; color:var(--charcoal); }
+
+/* ─── 03 CHARTS GRID ──────────────────────── */
+.charts-grid {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:1px;
+  background:var(--border);
+  border:1px solid var(--border);
+}
+.chart-card {
+  background:var(--card);
+  padding:28px 28px 22px;
+  position:relative;
+  overflow:hidden;
+}
+.chart-card.lm { background:rgba(245,241,232,0.97); }
+.cc-num {
+  position:absolute;
+  top:14px; right:16px;
+  font-family:'Syne Mono',monospace;
+  font-size:9px;
+  color:var(--muted2);
+  letter-spacing:0.15em;
+}
+.cc-label {
+  font-family:'Syne Mono',monospace;
+  font-size:9px;
+  letter-spacing:0.18em;
+  text-transform:uppercase;
+  color:var(--red);
+  margin-bottom:8px;
+}
+.cc-title {
+  font-weight:700;
+  font-size:13px;
+  margin-bottom:4px;
+  color:var(--off-white);
+}
+.chart-card.lm .cc-title { color:var(--ink); }
+.cc-desc {
+  font-size:11px;
+  color:var(--muted);
+  margin-bottom:18px;
+  line-height:1.5;
+}
+.chart-card.lm .cc-desc { color:var(--grey-mid); }
+.cc-prompt {
+  margin-top:14px;
+  font-size:10px;
+  color:var(--red);
+  background:rgba(227,18,11,0.06);
+  border-radius:4px;
+  padding:8px 10px;
+  line-height:1.5;
+}
+.chart-card.lm .cc-prompt { background:rgba(227,18,11,0.05); }
+.cc-prompt b { color:var(--off-white); }
+.chart-card.lm .cc-prompt b { color:var(--ink); }
+
+svg text { font-family:'Georgia',serif; }
+
+/* ─── SECTION LABEL in grid ───────────────── */
+.grid-section-label {
+  grid-column:1/-1;
+  background:var(--surface);
+  padding:12px 28px;
+  font-family:'Syne Mono',monospace;
+  font-size:9px;
+  letter-spacing:0.22em;
+  text-transform:uppercase;
+  color:var(--muted);
+  border-bottom:1px solid var(--border);
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+.grid-section-label::after { content:''; flex:1; height:1px; background:var(--border); }
+
+/* ─── 04 INFOGRAPHIC SAMPLES ─────────────── */
+.info-grid {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:1px;
+  background:var(--border);
+  border:1px solid var(--border);
+}
+.info-card {
+  background:var(--card);
+  padding:32px;
+  overflow:hidden;
+}
+.info-card.lm { background:var(--parchment); }
+
+/* ─── PRINCIPLES ──────────────────────────── */
+.prin-grid {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:1px;
+  background:var(--border);
+  border:1px solid var(--border);
+}
+.prin-card { background:var(--card); padding:32px 28px; }
+.pc-num { font-family:'Syne Mono',monospace; font-size:10px; color:var(--muted2); margin-bottom:16px; letter-spacing:0.1em; }
+.pc-title { font-weight:700; font-size:14px; color:var(--off-white); margin-bottom:12px; letter-spacing:-0.01em; }
+.pc-body { font-size:12px; color:var(--muted); line-height:1.7; }
+
+/* ─── DO / DON'T ──────────────────────────── */
+.dd-grid { display:grid; grid-template-columns:1fr 1fr; gap:1px; background:var(--border); border:1px solid var(--border); }
+.do-p { background:var(--card); padding:32px 36px; border-top:2px solid #2d7a3e; }
+.dont-p { background:var(--card); padding:32px 36px; border-top:2px solid var(--red); }
+.dh { font-family:'Syne Mono',monospace; font-size:9px; letter-spacing:0.2em; text-transform:uppercase; margin-bottom:20px; }
+.do-p .dh { color:#4dff6e; }
+.dont-p .dh { color:var(--red); }
+.dd-list { list-style:none; display:flex; flex-direction:column; gap:10px; }
+.dd-list li { font-size:12px; color:var(--muted); line-height:1.5; padding-left:16px; position:relative; }
+.do-p li::before { content:'→'; position:absolute; left:0; color:#4dff6e; }
+.dont-p li::before { content:'×'; position:absolute; left:0; color:var(--red); }
+
+/* ─── FOOTER ──────────────────────────────── */
+footer {
+  padding:36px 60px;
+  border-top:1px solid var(--border);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+footer .fl { font-family:'Syne Mono',monospace; font-size:9px; color:var(--muted2); letter-spacing:0.1em; text-transform:uppercase; }
+footer .fr { font-family:'DM Serif Display',serif; font-style:italic; font-size:13px; color:var(--muted); }
+
+/* ─── ANIMATIONS ──────────────────────────── */
+@keyframes growX { from{transform:scaleX(0)} to{transform:scaleX(1)} }
+@keyframes growY { from{transform:scaleY(0)} to{transform:scaleY(1)} }
+@keyframes fadeIn { from{opacity:0;transform:translateY(8px)} to{opacity:1;transform:translateY(0)} }
+@keyframes dash {
+  from { stroke-dashoffset: var(--dash-len, 400); }
+  to   { stroke-dashoffset: 0; }
+}
+@keyframes countUp { from{opacity:0} to{opacity:1} }
+@keyframes spin { to{transform:rotate(360deg)} }
+@keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.4} }
+@keyframes waffleIn { from{opacity:0;transform:scale(0)} to{opacity:1;transform:scale(1)} }
+@keyframes nodeIn { from{r:0} to{r:var(--nr,12)} }
+
+.anim-line { animation: dash 1.6s cubic-bezier(0.4,0,0.2,1) forwards; }
+.anim-bar { transform-origin: bottom; animation: growY 1s cubic-bezier(0.4,0,0.2,1) forwards; }
+.anim-barh { transform-origin: left; animation: growX 1s cubic-bezier(0.4,0,0.2,1) forwards; }
+.anim-fade { animation: fadeIn 0.8s ease forwards; }
+
+@media(max-width:900px){
+  header,.sec-tag,section,nav,footer{ padding-left:24px; padding-right:24px; }
+  .charts-grid,.info-grid,.prin-grid,.dd-grid{ grid-template-columns:1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-brand">Design System · V2</div>
+  <div class="nav-links">
+    <a href="#colours">Colours</a>
+    <a href="#tokens">Tokens</a>
+    <a href="#type">Typography</a>
+    <a href="#charts-dark">Dark Charts</a>
+    <a href="#charts-light">Light Charts</a>
+    <a href="#infographics">Infographics</a>
+    <a href="#motion">Motion</a>
+    <a href="#principles">Principles</a>
+    <a href="#dodont">Do / Don't</a>
+  </div>
+</nav>
+
+<!-- HEADER -->
+<header>
+  <div>
+    <div class="hdr-label">Brand Design Master Sheet · Version 2</div>
+    <h1>Visual<br>Identity<br><em>System</em></h1>
+  </div>
+  <div class="hdr-meta">
+    <strong>V2 · April 2026</strong>
+    23 chart types<br>
+    2 mode system<br>
+    Animated · Documented
+  </div>
+</header>
+
+<!-- ══════════════════════════════════════════════════
+     01 COLOURS
+═══════════════════════════════════════════════════════ -->
+<section id="colours">
+  <div class="sec-tag"><span class="n">01</span> Colour System</div>
+  <div class="sec-title">Two modes.<br>One <span class="r">consistent</span> accent system.</div>
+
+  <div class="palette-label">Dark Mode — Broadcast / Video</div>
+  <div class="swatches">
+    <div class="sw"><div class="sw-dot" style="background:#080808;border-color:rgba(255,255,255,0.15)"></div><div class="sw-name">Background</div><div class="sw-hex">#080808</div><div class="sw-role">Primary canvas</div></div>
+    <div class="sw"><div class="sw-dot" style="background:#0e0e0e"></div><div class="sw-name">Surface</div><div class="sw-hex">#0e0e0e</div><div class="sw-role">Panels, containers</div></div>
+    <div class="sw"><div class="sw-dot" style="background:#111111"></div><div class="sw-name">Card</div><div class="sw-hex">#111111</div><div class="sw-role">Chart cards</div></div>
+    <div class="sw"><div class="sw-dot" style="background:#F0EDE6;border-color:#333"></div><div class="sw-name">Off-White</div><div class="sw-hex">#F0EDE6</div><div class="sw-role">Primary text</div></div>
+    <div class="sw"><div class="sw-dot" style="background:#E3120B"></div><div class="sw-name">Red</div><div class="sw-hex">#E3120B</div><div class="sw-role">Primary accent</div></div>
+    <div class="sw"><div class="sw-dot" style="background:#0033FF"></div><div class="sw-name">Blue</div><div class="sw-hex">#0033FF</div><div class="sw-role">Secondary accent</div></div>
+    <div class="sw"><div class="sw-dot" style="background:#4DFF6E"></div><div class="sw-name">Signal Green</div><div class="sw-hex">#4DFF6E</div><div class="sw-role">Positive data</div></div>
+    <div class="sw"><div class="sw-dot" style="background:#FF4D4D"></div><div class="sw-name">Signal Red</div><div class="sw-hex">#FF4D4D</div><div class="sw-role">Negative data</div></div>
+    <div class="sw"><div class="sw-dot" style="background:#555"></div><div class="sw-name">Mid Grey</div><div class="sw-hex">#555555</div><div class="sw-role">Subtext, eyebrows</div></div>
+    <div class="sw"><div class="sw-dot" style="background:#333"></div><div class="sw-name">Dark Grey</div><div class="sw-hex">#333333</div><div class="sw-role">Muted labels</div></div>
+  </div>
+
+  <div class="palette-label" style="margin-top:28px">Light Mode — Editorial / Data Charts</div>
+  <div class="swatches lm-grid">
+    <div class="sw lm"><div class="sw-dot" style="background:#f5f1e8;border-color:#ddd"></div><div class="sw-name">Warm Beige</div><div class="sw-hex">#F5F1E8</div><div class="sw-role">Chart canvas</div></div>
+    <div class="sw lm"><div class="sw-dot" style="background:#F2E8D5;border-color:#ddd"></div><div class="sw-name">Parchment</div><div class="sw-hex">#F2E8D5</div><div class="sw-role">Light frame bg</div></div>
+    <div class="sw lm"><div class="sw-dot" style="background:#2c2c2c"></div><div class="sw-name">Charcoal</div><div class="sw-hex">#2C2C2C</div><div class="sw-role">Primary headlines</div></div>
+    <div class="sw lm"><div class="sw-dot" style="background:#4a90ba"></div><div class="sw-name">Data Blue</div><div class="sw-hex">#4A90BA</div><div class="sw-role">Primary data series</div></div>
+    <div class="sw lm"><div class="sw-dot" style="background:rgba(218,123,50,0.85)"></div><div class="sw-name">Data Orange</div><div class="sw-hex">rgba(218,123,50)</div><div class="sw-role">Comparison / growth</div></div>
+    <div class="sw lm"><div class="sw-dot" style="background:#6BBF6B"></div><div class="sw-name">Chart Green</div><div class="sw-hex">#6BBF6B</div><div class="sw-role">Positive chart area</div></div>
+    <div class="sw lm"><div class="sw-dot" style="background:#E3120B"></div><div class="sw-name">Red (shared)</div><div class="sw-hex">#E3120B</div><div class="sw-role">Accent — identical to dark</div></div>
+    <div class="sw lm"><div class="sw-dot" style="background:#D4A574"></div><div class="sw-name">Tan</div><div class="sw-hex">#D4A574</div><div class="sw-role">Tertiary data series</div></div>
+    <div class="sw lm"><div class="sw-dot" style="background:#8b7355"></div><div class="sw-name">Warm Brown</div><div class="sw-hex">#8B7355</div><div class="sw-role">Subtitles on beige</div></div>
+    <div class="sw lm"><div class="sw-dot" style="background:#C8C0B4"></div><div class="sw-name">Grey Line</div><div class="sw-hex">#C8C0B4</div><div class="sw-role">Axis / dividers</div></div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════
+     02 TOKENS
+═══════════════════════════════════════════════════════ -->
+<section id="tokens">
+  <div class="sec-tag"><span class="n">02</span> Design Tokens</div>
+  <div class="sec-title">Named variables.<br>Use them <span class="b">everywhere.</span></div>
+
+  <div class="grid-1px" style="grid-template-columns:1fr 1fr">
+    <div class="cell" style="padding:0">
+      <table class="token-table">
+        <tr><th>Token</th><th>Value</th><th>Usage</th></tr>
+        <tr><td>--bg</td><td><span class="tok-chip" style="background:#080808;border:1px solid #333"></span>#080808</td><td>Video canvas</td></tr>
+        <tr><td>--red</td><td><span class="tok-chip" style="background:#E3120B"></span>#E3120B</td><td>Primary accent, danger</td></tr>
+        <tr><td>--blue</td><td><span class="tok-chip" style="background:#0033FF"></span>#0033FF</td><td>Secondary, structural</td></tr>
+        <tr><td>--green</td><td><span class="tok-chip" style="background:#4DFF6E"></span>#4DFF6E</td><td>Positive data (dark mode)</td></tr>
+        <tr><td>--sig-red</td><td><span class="tok-chip" style="background:#FF4D4D"></span>#FF4D4D</td><td>Negative data (dark mode)</td></tr>
+        <tr><td>--off-white</td><td><span class="tok-chip" style="background:#F0EDE6;border:1px solid #333"></span>#F0EDE6</td><td>Primary text</td></tr>
+        <tr><td>--muted</td><td><span class="tok-chip" style="background:#555"></span>#555555</td><td>Secondary text</td></tr>
+        <tr><td>--border</td><td><span class="tok-chip" style="background:rgba(255,255,255,0.07);border:1px solid #333"></span>rgba(fff, 7%)</td><td>All dividers, borders</td></tr>
+      </table>
+    </div>
+    <div class="cell" style="padding:0">
+      <table class="token-table">
+        <tr><th>Token</th><th>Value</th><th>Usage</th></tr>
+        <tr><td>--beige</td><td><span class="tok-chip" style="background:#f5f1e8;border:1px solid #ccc"></span>#F5F1E8</td><td>Editorial chart canvas</td></tr>
+        <tr><td>--parchment</td><td><span class="tok-chip" style="background:#F2E8D5;border:1px solid #ccc"></span>#F2E8D5</td><td>Light frame backgrounds</td></tr>
+        <tr><td>--data-blue</td><td><span class="tok-chip" style="background:#4a90ba"></span>#4A90BA</td><td>Chart primary series</td></tr>
+        <tr><td>--orange</td><td><span class="tok-chip" style="background:rgba(218,123,50,0.85)"></span>rgba(218,123,50)</td><td>Chart comparison series</td></tr>
+        <tr><td>--green-bar</td><td><span class="tok-chip" style="background:#6BBF6B"></span>#6BBF6B</td><td>Chart positive area</td></tr>
+        <tr><td>--ink</td><td><span class="tok-chip" style="background:#1A1A1A"></span>#1A1A1A</td><td>Headlines on light</td></tr>
+        <tr><td>--grey-line</td><td><span class="tok-chip" style="background:#C8C0B4"></span>#C8C0B4</td><td>Axis / grid lines</td></tr>
+        <tr><td>--warm-brown</td><td><span class="tok-chip" style="background:#8b7355"></span>#8B7355</td><td>Subtitles on beige</td></tr>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════
+     03 TYPOGRAPHY
+═══════════════════════════════════════════════════════ -->
+<section id="type">
+  <div class="sec-tag"><span class="n">03</span> Typography</div>
+  <div class="sec-title">Two families.<br><span class="r">Never more.</span></div>
+
+  <div class="type-rows">
+    <div class="type-row"><div class="type-meta">Syne 800<br>Display — Broadcast</div><div class="t-d1">Investigate.</div></div>
+    <div class="type-row"><div class="type-meta">Syne 700<br>Headline</div><div class="t-d2">The numbers don't lie.</div></div>
+    <div class="type-row"><div class="type-meta">DM Serif Display Italic<br>Thesis / Pull Quote</div><div class="t-serif">Every data point is a story waiting to be told.</div></div>
+    <div class="type-row"><div class="type-meta">Syne Mono<br>Labels · Eyebrows · Tokens</div><div class="t-mono">Section 01 · Breaking Analysis · v2.0</div></div>
+    <div class="type-row"><div class="type-meta">Syne 400<br>Body Copy</div><div class="t-body">The investigation spans six jurisdictions, four regulatory bodies, and two years of on-chain transaction data. What follows is not conjecture — it is evidence.</div></div>
+    <div class="type-row" style="background:var(--beige)"><div class="type-meta" style="color:#888">System Fallback<br>Editorial / Chart Mode</div><div class="t-chart">Segoe UI · Helvetica Neue · Arial</div></div>
+  </div>
+
+  <div style="margin-top:24px;padding:20px 28px;background:var(--surface);border:1px solid var(--border);border-left:3px solid var(--muted2)">
+    <div style="font-family:'Syne Mono',monospace;font-size:9px;letter-spacing:0.2em;text-transform:uppercase;color:var(--muted);margin-bottom:10px">Font rule for screen recordings</div>
+    <p style="font-size:12px;color:var(--muted);line-height:1.7">All animated chart sequences use system font stacks — no web font loading. Avoids timing artifacts in OBS captures. Syne and DM Serif Display are used for static documents, press graphics, and anything not screen-recorded.</p>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════
+     04 DARK MODE CHART SAMPLES (animated)
+═══════════════════════════════════════════════════════ -->
+<section id="charts-dark">
+  <div class="sec-tag"><span class="n">04</span> Dark Mode Charts — Broadcast</div>
+  <div class="sec-title">Broadcast mode.<br>Terminal dark. <span class="r">High contrast.</span></div>
+
+  <div class="charts-grid">
+
+    <!-- SECTION LABEL -->
+    <div class="grid-section-label">Line &amp; Area Charts</div>
+
+    <!-- C01 Cliff Chart (dark) -->
+    <div class="chart-card">
+      <div class="cc-num">01</div>
+      <div class="cc-label">Cliff Chart</div>
+      <div class="cc-title">Rise &amp; Crash</div>
+      <div class="cc-desc">Green rise area, red crash area, peak dot + badge. Animates via stroke-dashoffset.</div>
+      <svg width="100%" viewBox="0 0 280 140" style="display:block">
+        <line x1="10" y1="130" x2="270" y2="130" stroke="#333" stroke-width="1"/>
+        <!-- green area -->
+        <path d="M 20 120 Q 70 90 110 55 Q 135 30 155 18 L 155 130 L 20 130 Z" fill="#4DFF6E" opacity=".08"/>
+        <!-- green line animated -->
+        <polyline class="anim-line" points="20,120 70,88 110,52 135,28 155,18" fill="none" stroke="#4DFF6E" stroke-width="2.5" stroke-dasharray="400" style="--dash-len:400;animation-delay:.1s"/>
+        <!-- red area -->
+        <path d="M 155 18 Q 180 50 205 85 Q 230 112 258 124 L 258 130 L 155 130 Z" fill="#E3120B" opacity=".1"/>
+        <!-- red line animated -->
+        <polyline class="anim-line" points="155,18 180,55 205,88 230,115 258,126" fill="none" stroke="#E3120B" stroke-width="2.5" stroke-dasharray="400" style="--dash-len:400;animation-delay:.6s"/>
+        <circle cx="155" cy="18" r="5" fill="#E3120B" class="anim-fade" style="animation-delay:.5s"/>
+        <text x="155" y="11" text-anchor="middle" font-size="9" fill="#E3120B" font-weight="700" class="anim-fade" style="animation-delay:.6s">$555B</text>
+        <rect x="188" y="54" width="38" height="17" rx="3" fill="#E3120B" class="anim-fade" style="animation-delay:1.2s"/>
+        <text x="207" y="66" text-anchor="middle" font-size="8" fill="white" font-weight="700" class="anim-fade" style="animation-delay:1.2s">−88%</text>
+        <text x="14" y="126" font-size="8" fill="#555">2022</text>
+        <text x="147" y="126" text-anchor="middle" font-size="8" fill="#555">Peak</text>
+        <text x="258" y="126" text-anchor="end" font-size="8" fill="#555">2024</text>
+      </svg>
+      <div class="cc-prompt"><b>Prompt:</b> "cliff chart — green rise, red crash, peak dot, −88% badge, stroke-dashoffset animation"</div>
+    </div>
+
+    <!-- C02 Divergence Chart (dark) -->
+    <div class="chart-card">
+      <div class="cc-num">02</div>
+      <div class="cc-label">Divergence Chart</div>
+      <div class="cc-title">The Gap</div>
+      <div class="cc-desc">Two lines from same origin. Red fill = the divergence gap. Dashed measurement arrow.</div>
+      <svg width="100%" viewBox="0 0 280 140" style="display:block">
+        <line x1="10" y1="130" x2="270" y2="130" stroke="#333" stroke-width="1"/>
+        <path d="M 20 110 Q 90 80 155 45 Q 200 22 245 12 L 245 124 Q 155 126 20 128 Z" fill="#E3120B" opacity=".08"/>
+        <polyline class="anim-line" points="20,110 90,78 155,42 200,20 245,12" fill="none" stroke="#E3120B" stroke-width="2.5" stroke-dasharray="400" style="--dash-len:400;animation-delay:.1s"/>
+        <polyline class="anim-line" points="20,126 90,125 155,124 200,124 245,123" fill="none" stroke="#4DFF6E" stroke-width="2" stroke-dasharray="400" style="--dash-len:400;animation-delay:.3s"/>
+        <circle cx="245" cy="12" r="4" fill="#E3120B"/>
+        <circle cx="245" cy="123" r="4" fill="#4DFF6E"/>
+        <line x1="232" y1="20" x2="232" y2="116" stroke="#E3120B" stroke-width="1.5" stroke-dasharray="4,3" class="anim-fade" style="animation-delay:1s"/>
+        <text x="224" y="72" text-anchor="end" font-size="9" fill="#E3120B" font-weight="700" class="anim-fade" style="animation-delay:1.1s">$500B</text>
+        <text x="252" y="10" font-size="8" fill="#E3120B">spend</text>
+        <text x="252" y="122" font-size="8" fill="#4DFF6E">rev</text>
+      </svg>
+      <div class="cc-prompt"><b>Prompt:</b> "divergence chart — red spending soars, green revenue flat, red fill gap, dashed gap annotation"</div>
+    </div>
+
+    <!-- C03 Race Chart (dark) -->
+    <div class="chart-card">
+      <div class="cc-num">03</div>
+      <div class="cc-label">Race Chart</div>
+      <div class="cc-title">Forecast Race</div>
+      <div class="cc-desc">Multiple curves racing vs flat burn-rate line. TODAY marker. Crossover tension.</div>
+      <svg width="100%" viewBox="0 0 280 140" style="display:block">
+        <line x1="10" y1="130" x2="270" y2="130" stroke="#333" stroke-width="1"/>
+        <line x1="90" y1="10" x2="90" y2="130" stroke="#E3120B" stroke-width="1" stroke-dasharray="3,3"/>
+        <text x="90" y="8" text-anchor="middle" font-size="7" fill="#E3120B" font-weight="700">TODAY</text>
+        <path class="anim-line" d="M 20 125 Q 90 118 150 82 Q 200 40 258 18" fill="none" stroke="#4DFF6E" stroke-width="2.5" stroke-dasharray="400" style="--dash-len:400;animation-delay:.2s"/>
+        <path class="anim-line" d="M 20 126 Q 90 122 150 108 Q 200 96 258 92" fill="none" stroke="#4DFF6E" stroke-width="1.5" stroke-dasharray="4,3,400" style="--dash-len:400;animation-delay:.5s"/>
+        <path class="anim-line" d="M 20 112 Q 110 106 190 100 Q 230 97 258 96" fill="none" stroke="#E3120B" stroke-width="2" stroke-dasharray="400" style="--dash-len:400;animation-delay:.8s"/>
+        <text x="262" y="16" font-size="8" fill="#4DFF6E" font-weight="700">$13T</text>
+        <text x="262" y="91" font-size="8" fill="#4DFF6E">$1T</text>
+        <text x="262" y="100" font-size="8" fill="#E3120B">burn</text>
+      </svg>
+      <div class="cc-prompt"><b>Prompt:</b> "race chart — forecast curves rising vs flat burn line, TODAY vertical marker, crossover question"</div>
+    </div>
+
+    <!-- SECTION LABEL -->
+    <div class="grid-section-label">Bar Charts</div>
+
+    <!-- C04 Waterfall (dark) -->
+    <div class="chart-card">
+      <div class="cc-num">04</div>
+      <div class="cc-label">Waterfall Bar</div>
+      <div class="cc-title">Magnitude Dropoff</div>
+      <div class="cc-desc">Bars grow from bottom. Tallest to shortest. Scale shock between items.</div>
+      <svg width="100%" viewBox="0 0 280 140" style="display:block">
+        <line x1="10" y1="130" x2="270" y2="130" stroke="#555" stroke-width="1"/>
+        <rect class="anim-bar" x="20" y="18" width="44" height="112" rx="4" fill="#E3120B" style="animation-delay:.1s"/>
+        <text x="42" y="13" text-anchor="middle" font-size="8" fill="#E3120B" font-weight="700">$695B</text>
+        <rect class="anim-bar" x="80" y="46" width="44" height="84" rx="4" fill="#D4A574" style="animation-delay:.3s"/>
+        <text x="102" y="41" text-anchor="middle" font-size="8" fill="#D4A574" font-weight="700">$500B</text>
+        <rect class="anim-bar" x="140" y="108" width="44" height="22" rx="4" fill="#E3120B" opacity=".7" style="animation-delay:.5s"/>
+        <text x="162" y="103" text-anchor="middle" font-size="8" fill="#E3120B">$100B</text>
+        <rect class="anim-bar" x="200" y="121" width="44" height="9" rx="2" fill="#4DFF6E" style="animation-delay:.7s"/>
+        <text x="222" y="116" text-anchor="middle" font-size="8" fill="#4DFF6E">$37B</text>
+        <text x="14" y="140" font-size="8" fill="#555">Spent</text>
+        <text x="80" y="140" font-size="8" fill="#555">Promised</text>
+        <text x="140" y="140" font-size="8" fill="#555">Debt</text>
+        <text x="202" y="140" font-size="8" fill="#4DFF6E">Earned</text>
+      </svg>
+      <div class="cc-prompt"><b>Prompt:</b> "waterfall bar — vertical, tallest to shortest, animated scaleY from bottom"</div>
+    </div>
+
+    <!-- C05 Proportional Horizontal (dark) -->
+    <div class="chart-card">
+      <div class="cc-num">05</div>
+      <div class="cc-label">Proportional Bars</div>
+      <div class="cc-title">Scale Contrast</div>
+      <div class="cc-desc">Horizontal bars to scale. Full-width vs tiny sliver. Visceral comparison.</div>
+      <svg width="100%" viewBox="0 0 280 140" style="display:block">
+        <rect class="anim-barh" x="10" y="16" width="256" height="26" rx="4" fill="#E3120B" style="animation-delay:.1s"/>
+        <text x="258" y="33" text-anchor="end" font-size="9" fill="white" font-weight="700">$695B spent</text>
+        <rect class="anim-barh" x="10" y="50" width="184" height="20" rx="3" fill="#D4A574" style="animation-delay:.3s"/>
+        <text x="14" y="64" font-size="8" fill="white" font-weight="700">$500B promised</text>
+        <rect class="anim-barh" x="10" y="78" width="38" height="18" rx="3" fill="#E3120B" opacity=".65" style="animation-delay:.5s"/>
+        <text x="54" y="91" font-size="8" fill="#E3120B">$100B debt</text>
+        <rect class="anim-barh" x="10" y="104" width="14" height="14" rx="2" fill="#4DFF6E" style="animation-delay:.7s"/>
+        <text x="30" y="115" font-size="8" fill="#4DFF6E">$37B earned</text>
+      </svg>
+      <div class="cc-prompt"><b>Prompt:</b> "proportional horizontal bars — full-width red vs tiny green, animated scaleX"</div>
+    </div>
+
+    <!-- C06 Forecast Comparison (dark) -->
+    <div class="chart-card">
+      <div class="cc-num">06</div>
+      <div class="cc-label">Forecast Comparison</div>
+      <div class="cc-title">Dashed vs Confirmed</div>
+      <div class="cc-desc">Dashed outlines = projections. Solid fills = confirmed. Side-by-side clarity.</div>
+      <svg width="100%" viewBox="0 0 280 140" style="display:block">
+        <line x1="10" y1="130" x2="270" y2="130" stroke="#555" stroke-width="1"/>
+        <rect class="anim-bar" x="20" y="16" width="44" height="114" rx="4" fill="none" stroke="#4DFF6E" stroke-width="2" stroke-dasharray="5,3" style="animation-delay:.1s"/>
+        <text x="42" y="11" text-anchor="middle" font-size="8" fill="#4DFF6E" font-weight="700">$13T</text>
+        <rect class="anim-bar" x="80" y="100" width="44" height="30" rx="4" fill="none" stroke="#4DFF6E" stroke-width="2" stroke-dasharray="5,3" style="animation-delay:.3s"/>
+        <text x="102" y="95" text-anchor="middle" font-size="8" fill="#4DFF6E">$1T</text>
+        <rect class="anim-bar" x="140" y="62" width="44" height="68" rx="4" fill="#E3120B" style="animation-delay:.5s"/>
+        <text x="162" y="57" text-anchor="middle" font-size="8" fill="#E3120B" font-weight="700">$695B</text>
+        <rect class="anim-bar" x="200" y="125" width="44" height="5" rx="2" fill="#4DFF6E" style="animation-delay:.7s"/>
+        <text x="222" y="120" text-anchor="middle" font-size="8" fill="#4DFF6E">$37B</text>
+        <text x="14" y="143" font-size="8" fill="#555">Forecast</text>
+        <text x="74" y="143" font-size="8" fill="#555">Alt</text>
+        <text x="136" y="143" font-size="8" fill="#555">Confirmed</text>
+        <text x="196" y="143" font-size="8" fill="#4DFF6E">Actual</text>
+      </svg>
+      <div class="cc-prompt"><b>Prompt:</b> "forecast comparison bars — dashed outlines for projections, solid fills for confirmed data"</div>
+    </div>
+
+    <!-- SECTION LABEL -->
+    <div class="grid-section-label">Gauges &amp; Ratios</div>
+
+    <!-- C07 Half-Circle Gauge (dark) -->
+    <div class="chart-card">
+      <div class="cc-num">07</div>
+      <div class="cc-label">Half-Circle Gauge</div>
+      <div class="cc-title">Return Rate</div>
+      <div class="cc-desc">SVG arc, stroke-dashoffset animation. Counter in centre.</div>
+      <svg width="100%" viewBox="0 0 280 150" style="display:block">
+        <path d="M 60 130 A 100 100 0 0 1 220 130" fill="none" stroke="#222" stroke-width="20" stroke-linecap="round"/>
+        <path d="M 60 130 A 100 100 0 0 1 220 130" fill="none" stroke="#E3120B" stroke-width="20" stroke-linecap="round" stroke-dasharray="315" stroke-dashoffset="299" style="animation:dash 1.5s 0.3s cubic-bezier(0.4,0,0.2,1) forwards;--dash-len:315"/>
+        <text x="140" y="118" text-anchor="middle" font-size="28" fill="#E3120B" font-weight="700" font-family="Georgia,serif">5.3¢</text>
+        <text x="140" y="138" text-anchor="middle" font-size="10" fill="#555" font-family="Georgia,serif">per dollar returned</text>
+        <text x="52" y="148" font-size="8" fill="#333" text-anchor="middle">0%</text>
+        <text x="228" y="148" font-size="8" fill="#333" text-anchor="middle">100%</text>
+      </svg>
+      <div class="cc-prompt"><b>Prompt:</b> "half-circle gauge — arc fills to 5.3%, animated stroke-dashoffset, counter inside"</div>
+    </div>
+
+    <!-- C08 Donut Ring (dark) -->
+    <div class="chart-card">
+      <div class="cc-num">08</div>
+      <div class="cc-label">Donut Ring</div>
+      <div class="cc-title">Single-Metric Ratio</div>
+      <div class="cc-desc">Circular partial fill. Animated counter inside. Good for single ratios.</div>
+      <svg width="100%" viewBox="0 0 280 150" style="display:block">
+        <circle cx="140" cy="75" r="55" fill="none" stroke="#222" stroke-width="18"/>
+        <circle cx="140" cy="75" r="55" fill="none" stroke="#E3120B" stroke-width="18" stroke-dasharray="346" stroke-dashoffset="327" transform="rotate(-90 140 75)" style="animation:dash 1.5s 0.3s cubic-bezier(0.4,0,0.2,1) forwards;--dash-len:346"/>
+        <text x="140" y="70" text-anchor="middle" font-size="22" fill="#E3120B" font-weight="700" font-family="Georgia,serif">5.3%</text>
+        <text x="140" y="88" text-anchor="middle" font-size="9" fill="#555" font-family="Georgia,serif">returned</text>
+        <text x="140" y="140" text-anchor="middle" font-size="9" fill="#555">94.7% = no return</text>
+      </svg>
+      <div class="cc-prompt"><b>Prompt:</b> "donut ring — circular partial fill, animated counter inside, 5.3% returned"</div>
+    </div>
+
+    <!-- C09 Waffle Grid (dark) -->
+    <div class="chart-card">
+      <div class="cc-num">09</div>
+      <div class="cc-label">Waffle Grid</div>
+      <div class="cc-title">10 × 10 Cells</div>
+      <div class="cc-desc">100 cells. Green = returned. Red = no return. Staggered reveal.</div>
+      <svg width="100%" viewBox="0 0 280 150" style="display:block" id="waffle-dark">
+      </svg>
+      <div class="cc-prompt"><b>Prompt:</b> "waffle grid — 10×10, green = returned, red = spent, staggered reveal animation"</div>
+    </div>
+
+    <!-- SECTION LABEL -->
+    <div class="grid-section-label">Network &amp; Flow</div>
+
+    <!-- C10 Network Graph (dark) -->
+    <div class="chart-card">
+      <div class="cc-num">10</div>
+      <div class="cc-label">Network Graph</div>
+      <div class="cc-title">Hub &amp; Nodes</div>
+      <div class="cc-desc">Central hub, radiating bezier paths, arrow markers, break X indicator.</div>
+      <svg width="100%" viewBox="0 0 280 150" style="display:block">
+        <defs><marker id="arr-d" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="#E3120B" stroke-width="1.5"/></marker></defs>
+        <path class="anim-line" d="M 140 65 Q 100 50 55 40" fill="none" stroke="#E3120B" stroke-width="1.5" marker-end="url(#arr-d)" stroke-dasharray="200" style="--dash-len:200;animation-delay:.3s"/>
+        <path class="anim-line" d="M 140 65 Q 180 50 225 40" fill="none" stroke="#E3120B" stroke-width="1.5" marker-end="url(#arr-d)" stroke-dasharray="200" style="--dash-len:200;animation-delay:.5s"/>
+        <path class="anim-line" d="M 140 65 Q 110 95 75 115" fill="none" stroke="#555" stroke-width="1" stroke-dasharray="4,3,200" style="--dash-len:200;animation-delay:.7s"/>
+        <path class="anim-line" d="M 140 65 Q 170 95 205 115" fill="none" stroke="#555" stroke-width="1" stroke-dasharray="4,3,200" style="--dash-len:200;animation-delay:.9s"/>
+        <circle cx="140" cy="65" r="24" fill="#E3120B" class="anim-fade" style="animation-delay:.1s"/>
+        <text x="140" y="70" text-anchor="middle" font-size="9" fill="white" font-weight="700">NVDA</text>
+        <circle cx="55" cy="40" r="18" fill="#1A1A1A" stroke="#333" stroke-width="1" class="anim-fade" style="animation-delay:.3s"/>
+        <text x="55" y="44" text-anchor="middle" font-size="8" fill="white">OAI</text>
+        <circle cx="225" cy="40" r="18" fill="#1A1A1A" stroke="#333" stroke-width="1" class="anim-fade" style="animation-delay:.5s"/>
+        <text x="225" y="44" text-anchor="middle" font-size="8" fill="white">CW</text>
+        <circle cx="75" cy="115" r="14" fill="#333" class="anim-fade" style="animation-delay:.7s"/>
+        <text x="75" y="119" text-anchor="middle" font-size="7" fill="white">META</text>
+        <circle cx="205" cy="115" r="14" fill="#333" class="anim-fade" style="animation-delay:.9s"/>
+        <text x="205" y="119" text-anchor="middle" font-size="7" fill="white">AMZN</text>
+        <!-- Break X -->
+        <line x1="38" y1="28" x2="50" y2="40" stroke="#E3120B" stroke-width="3" class="anim-fade" style="animation-delay:1.2s"/>
+        <line x1="50" y1="28" x2="38" y2="40" stroke="#E3120B" stroke-width="3" class="anim-fade" style="animation-delay:1.2s"/>
+        <text x="140" y="140" text-anchor="middle" font-size="8" fill="#555">× = broken contract / flow interruption</text>
+      </svg>
+      <div class="cc-prompt"><b>Prompt:</b> "network graph — central hub, bezier paths with amounts, arrow markers, break X"</div>
+    </div>
+
+    <!-- C11 Sankey Flow (dark) -->
+    <div class="chart-card">
+      <div class="cc-num">11</div>
+      <div class="cc-label">Sankey Flow</div>
+      <div class="cc-title">Left-to-Right Stages</div>
+      <div class="cc-desc">3-stage flow. Proportional curved paths. Dividers. Break point.</div>
+      <svg width="100%" viewBox="0 0 280 150" style="display:block">
+        <line x1="97" y1="10" x2="97" y2="140" stroke="#333" stroke-width="1" stroke-dasharray="3,3"/>
+        <line x1="183" y1="10" x2="183" y2="140" stroke="#333" stroke-width="1" stroke-dasharray="3,3"/>
+        <rect x="8" y="45" width="72" height="60" rx="6" fill="#E3120B" class="anim-fade" style="animation-delay:.1s"/>
+        <text x="44" y="79" text-anchor="middle" font-size="9" fill="white" font-weight="700">NVDA</text>
+        <text x="44" y="92" text-anchor="middle" font-size="7" fill="rgba(255,255,255,0.7)">$695B</text>
+        <rect x="110" y="30" width="58" height="38" rx="5" fill="#1A1A1A" stroke="#333" stroke-width="1" class="anim-fade" style="animation-delay:.3s"/>
+        <text x="139" y="53" text-anchor="middle" font-size="8" fill="white">OpenAI</text>
+        <rect x="110" y="82" width="58" height="38" rx="5" fill="#1A1A1A" stroke="#333" stroke-width="1" class="anim-fade" style="animation-delay:.4s"/>
+        <text x="139" y="105" text-anchor="middle" font-size="8" fill="white">CoreWeave</text>
+        <rect x="200" y="45" width="72" height="60" rx="6" fill="#4DFF6E" opacity=".8" class="anim-fade" style="animation-delay:.7s"/>
+        <text x="236" y="76" text-anchor="middle" font-size="9" fill="#080808" font-weight="700">Revenue</text>
+        <text x="236" y="89" text-anchor="middle" font-size="7" fill="#080808" opacity=".7">$37B</text>
+        <path class="anim-line" d="M 80 65 C 90 57 100 50 110 49" fill="none" stroke="#E3120B" stroke-width="8" opacity=".18" stroke-dasharray="100" style="--dash-len:100;animation-delay:.5s"/>
+        <path class="anim-line" d="M 80 100 C 90 103 100 97 110 95" fill="none" stroke="#E3120B" stroke-width="5" opacity=".18" stroke-dasharray="100" style="--dash-len:100;animation-delay:.5s"/>
+        <path class="anim-line" d="M 168 49 C 180 54 190 62 200 68" fill="none" stroke="#4DFF6E" stroke-width="10" opacity=".15" stroke-dasharray="100" style="--dash-len:100;animation-delay:.8s"/>
+        <path class="anim-line" d="M 168 95 C 180 88 190 78 200 74" fill="none" stroke="#4DFF6E" stroke-width="5" opacity=".15" stroke-dasharray="100" style="--dash-len:100;animation-delay:.8s"/>
+      </svg>
+      <div class="cc-prompt"><b>Prompt:</b> "sankey flow — 3 stages, proportional curved paths, stage dividers, left-to-right"</div>
+    </div>
+
+    <!-- C12 Countdown Timeline (dark) -->
+    <div class="chart-card">
+      <div class="cc-num">12</div>
+      <div class="cc-label">Countdown Timeline</div>
+      <div class="cc-title">Vertical Date Nodes</div>
+      <div class="cc-desc">Events branch right of spine. Numbered circles. Pulsing ? for unknowns.</div>
+      <svg width="100%" viewBox="0 0 280 150" style="display:block">
+        <line x1="50" y1="10" x2="50" y2="140" stroke="#E3120B" stroke-width="2.5" class="anim-line" stroke-dasharray="200" style="--dash-len:200;animation-delay:.1s"/>
+        <circle cx="50" cy="25" r="10" fill="#E3120B" class="anim-fade" style="animation-delay:.2s"/>
+        <text x="50" y="29" text-anchor="middle" font-size="7" fill="white" font-weight="700">Q1</text>
+        <text x="68" y="28" font-size="9" fill="#E0DDD6" font-weight="700">$555B peak</text>
+        <circle cx="50" cy="70" r="10" fill="#E3120B" class="anim-fade" style="animation-delay:.5s"/>
+        <text x="50" y="74" text-anchor="middle" font-size="7" fill="white" font-weight="700">Q3</text>
+        <text x="68" y="74" font-size="9" fill="#555">cracks emerge</text>
+        <circle cx="50" cy="115" r="10" fill="#E3120B" class="anim-fade" style="animation-delay:.8s"/>
+        <text x="50" y="119" text-anchor="middle" font-size="7" fill="white" font-weight="700">Q4</text>
+        <rect x="68" y="103" width="78" height="24" rx="4" fill="#E3120B" class="anim-fade" style="animation-delay:.9s"/>
+        <text x="107" y="119" text-anchor="middle" font-size="11" fill="white" font-weight="700">−$200B</text>
+        <!-- Unknown -->
+        <circle cx="50" cy="140" r="10" fill="none" stroke="#E3120B" stroke-width="2" stroke-dasharray="3,2"/>
+        <text x="68" y="143" font-size="9" fill="#E3120B" style="animation:pulse 1.4s infinite">??? 2025</text>
+      </svg>
+      <div class="cc-prompt"><b>Prompt:</b> "countdown timeline — vertical spine, date nodes, events branching right, pulsing ? unknowns"</div>
+    </div>
+
+    <!-- SECTION LABEL -->
+    <div class="grid-section-label">Scale &amp; Proportion</div>
+
+    <!-- C13 Bubble Chart (dark) -->
+    <div class="chart-card">
+      <div class="cc-num">13</div>
+      <div class="cc-label">Bubble Chart</div>
+      <div class="cc-title">Proportional Scale</div>
+      <div class="cc-desc">Circles sized by area. Dashed = forecast, solid = confirmed. Scale shock.</div>
+      <svg width="100%" viewBox="0 0 280 150" style="display:block">
+        <circle cx="100" cy="75" r="62" fill="none" stroke="#4DFF6E" stroke-width="2" stroke-dasharray="7,4" class="anim-fade" style="animation-delay:.2s"/>
+        <text x="100" y="68" text-anchor="middle" font-size="13" fill="#4DFF6E" font-weight="700">$13T</text>
+        <text x="100" y="84" text-anchor="middle" font-size="8" fill="#555">McKinsey</text>
+        <circle cx="210" cy="62" r="26" fill="#E3120B" opacity=".15" stroke="#E3120B" stroke-width="1.5" class="anim-fade" style="animation-delay:.5s"/>
+        <text x="210" y="59" text-anchor="middle" font-size="10" fill="#E3120B" font-weight="700">$695B</text>
+        <text x="210" y="73" text-anchor="middle" font-size="7" fill="#555">spent</text>
+        <circle cx="210" cy="120" r="6" fill="#4DFF6E" class="anim-fade" style="animation-delay:.8s"/>
+        <text x="222" y="123" font-size="8" fill="#4DFF6E">$37B actual</text>
+      </svg>
+      <div class="cc-prompt"><b>Prompt:</b> "bubble chart — circles sized to data, dashed = forecast, solid = confirmed, scale contrast"</div>
+    </div>
+
+    <!-- C14 Domino Chain (dark) -->
+    <div class="chart-card">
+      <div class="cc-num">14</div>
+      <div class="cc-label">Domino Chain</div>
+      <div class="cc-title">Cascade Failure</div>
+      <div class="cc-desc">Numbered nodes → arrows → BREAKS. Sequential cascade animation.</div>
+      <svg width="100%" viewBox="0 0 280 150" style="display:block">
+        <rect x="6" y="50" width="58" height="50" rx="5" fill="rgba(255,255,255,0.03)" stroke="#E3120B" stroke-width="1.5" class="anim-fade" style="animation-delay:.1s"/>
+        <circle cx="18" cy="63" r="8" fill="#E3120B" class="anim-fade" style="animation-delay:.1s"/>
+        <text x="18" y="67" text-anchor="middle" font-size="7" fill="white" font-weight="700">1</text>
+        <text x="40" y="81" text-anchor="middle" font-size="8" fill="#E0DDD6">OpenAI</text>
+        <text x="40" y="93" text-anchor="middle" font-size="7" fill="#E3120B">can't pay</text>
+        <text x="70" y="78" font-size="14" fill="#E3120B" font-weight="700" class="anim-fade" style="animation-delay:.3s">→</text>
+        <rect x="84" y="50" width="58" height="50" rx="5" fill="rgba(255,255,255,0.03)" stroke="#E3120B" stroke-width="1.5" class="anim-fade" style="animation-delay:.4s"/>
+        <circle cx="96" cy="63" r="8" fill="#E3120B" class="anim-fade" style="animation-delay:.4s"/>
+        <text x="96" y="67" text-anchor="middle" font-size="7" fill="white" font-weight="700">2</text>
+        <text x="118" y="81" text-anchor="middle" font-size="8" fill="#E0DDD6">Oracle</text>
+        <text x="118" y="93" text-anchor="middle" font-size="7" fill="#E3120B">cuts</text>
+        <text x="148" y="78" font-size="14" fill="#E3120B" font-weight="700" class="anim-fade" style="animation-delay:.6s">→</text>
+        <rect x="162" y="50" width="52" height="50" rx="5" fill="rgba(255,255,255,0.03)" stroke="#E3120B" stroke-width="1.5" class="anim-fade" style="animation-delay:.7s"/>
+        <text x="188" y="77" text-anchor="middle" font-size="8" fill="#E0DDD6">Nvidia</text>
+        <text x="188" y="89" text-anchor="middle" font-size="7" fill="#E3120B">drops</text>
+        <text x="220" y="78" font-size="14" fill="#E3120B" font-weight="700" class="anim-fade" style="animation-delay:.9s">→</text>
+        <rect x="234" y="50" width="44" height="50" rx="5" fill="#E3120B" class="anim-fade" style="animation-delay:1s"/>
+        <text x="256" y="80" text-anchor="middle" font-size="9" fill="white" font-weight="700">BREAK</text>
+      </svg>
+      <div class="cc-prompt"><b>Prompt:</b> "domino chain — numbered boxes, arrows, cascade to BREAKS"</div>
+    </div>
+
+    <!-- C15 Data Monument (dark) -->
+    <div class="chart-card">
+      <div class="cc-num">15</div>
+      <div class="cc-label">Data Monument</div>
+      <div class="cc-title">Stacked Numbers</div>
+      <div class="cc-desc">Giant numbers like an epitaph. Each = one finding. Ghost scar background.</div>
+      <svg width="100%" viewBox="0 0 280 150" style="display:block">
+        <path d="M 220 140 Q 240 80 250 40 Q 258 14 262 6" fill="none" stroke="#E3120B" stroke-width="2" opacity=".05"/>
+        <line x1="10" y1="8" x2="270" y2="8" stroke="#E3120B" stroke-width="1" opacity=".12"/>
+        <text x="14" y="36" font-size="26" fill="#E3120B" font-weight="700" class="anim-fade" style="animation-delay:.1s">$695B</text>
+        <text x="160" y="32" font-size="9" fill="#555" class="anim-fade" style="animation-delay:.2s">spent</text>
+        <line x1="10" y1="46" x2="270" y2="46" stroke="#D4A574" stroke-width="1" opacity=".12"/>
+        <text x="14" y="74" font-size="26" fill="#D4A574" font-weight="700" class="anim-fade" style="animation-delay:.3s">$500B</text>
+        <text x="160" y="70" font-size="9" fill="#555" class="anim-fade" style="animation-delay:.4s">hole</text>
+        <line x1="10" y1="84" x2="270" y2="84" stroke="#E3120B" stroke-width="1" opacity=".12"/>
+        <text x="14" y="112" font-size="26" fill="#E3120B" font-weight="700" class="anim-fade" style="animation-delay:.5s">$100B</text>
+        <text x="160" y="108" font-size="9" fill="#555" class="anim-fade" style="animation-delay:.6s">financing</text>
+        <text x="14" y="140" font-size="26" fill="#4DFF6E" font-weight="700" class="anim-fade" style="animation-delay:.7s">$37B</text>
+        <text x="140" y="136" font-size="9" fill="#555" class="anim-fade" style="animation-delay:.8s">earned</text>
+      </svg>
+      <div class="cc-prompt"><b>Prompt:</b> "data monument — giant numbers stacked like epitaph, one finding per line, ghost scar"</div>
+    </div>
+
+    <!-- C16 Ghost Watermark (dark) -->
+    <div class="chart-card">
+      <div class="cc-num">16</div>
+      <div class="cc-label">Ghost Watermark</div>
+      <div class="cc-title">Haunting Parallel</div>
+      <div class="cc-desc">Faint background chart (5% opacity). Solid data cards float on top.</div>
+      <svg width="100%" viewBox="0 0 280 150" style="display:block">
+        <path d="M 12 130 Q 65 108 115 70 Q 160 38 190 18" fill="none" stroke="#E3120B" stroke-width="3" opacity=".06"/>
+        <path d="M 190 18 Q 210 50 230 90 Q 248 118 268 130" fill="none" stroke="#E3120B" stroke-width="3" opacity=".06"/>
+        <path d="M 12 130 Q 65 108 115 70 Q 160 38 190 18 Q 210 50 230 90 Q 248 118 268 130 L 268 140 L 12 140 Z" fill="#E3120B" opacity=".025"/>
+        <rect x="148" y="18" width="88" height="36" rx="6" fill="#E3120B" class="anim-fade" style="animation-delay:.4s"/>
+        <text x="192" y="42" text-anchor="middle" font-size="13" fill="white" font-weight="700">$3.4T</text>
+        <rect x="18" y="34" width="80" height="30" rx="5" fill="#080808" stroke="#E3120B" stroke-width="1.5" class="anim-fade" style="animation-delay:.6s"/>
+        <text x="58" y="53" text-anchor="middle" font-size="12" fill="#E3120B" font-weight="700">$695B</text>
+        <rect x="18" y="76" width="80" height="30" rx="5" fill="#080808" stroke="#4DFF6E" stroke-width="1.5" class="anim-fade" style="animation-delay:.8s"/>
+        <text x="58" y="95" text-anchor="middle" font-size="12" fill="#4DFF6E" font-weight="700">$37B</text>
+        <text x="140" y="140" text-anchor="middle" font-size="8" fill="#333">Cisco crash ghost (2001) vs AI bubble (2024)</text>
+      </svg>
+      <div class="cc-prompt"><b>Prompt:</b> "ghost watermark — faint crash line background, solid data cards floating over it"</div>
+    </div>
+
+    <!-- C17 Split Curtain (dark) -->
+    <div class="chart-card">
+      <div class="cc-num">17</div>
+      <div class="cc-label">Split Curtain</div>
+      <div class="cc-title">Cinematic Reveal</div>
+      <div class="cc-desc">Beige data top, dark curtain bottom. Curtain animates down on scroll.</div>
+      <svg width="100%" viewBox="0 0 280 150" style="display:block">
+        <rect width="280" height="80" fill="#F2E8D5"/>
+        <polyline points="20,70 60,56 100,38 140,22 180,12 220,8" fill="none" stroke="#E3120B" stroke-width="2.5"/>
+        <polyline points="20,74 60,73 100,73 140,72 180,72 220,72" fill="none" stroke="#6BBF6B" stroke-width="2"/>
+        <text x="14" y="20" font-size="10" fill="#1A1A1A" font-weight="700" font-family="Georgia,serif">AI spend</text>
+        <text x="14" y="68" font-size="9" fill="#6BBF6B" font-family="Georgia,serif">revenue</text>
+        <rect width="280" y="80" height="70" fill="#0A0A0A"/>
+        <text x="140" y="108" text-anchor="middle" font-size="10" fill="#555" font-style="italic" font-family="Georgia,serif">The answer arrived in Q4.</text>
+        <text x="140" y="132" text-anchor="middle" font-size="14" fill="#E3120B" font-weight="700" font-family="Georgia,serif">Still waiting on it.</text>
+      </svg>
+      <div class="cc-prompt"><b>Prompt:</b> "split curtain — beige chart top half, dark bottom with closing text, animates down"</div>
+    </div>
+
+    <!-- C18 Geological Layers (dark) -->
+    <div class="chart-card">
+      <div class="cc-num">18</div>
+      <div class="cc-label">Geological Layers</div>
+      <div class="cc-title">Sediment Scale</div>
+      <div class="cc-desc">Full-width horizontal bands. Lightest forecast top, darkest reality bottom.</div>
+      <svg width="100%" viewBox="0 0 280 150" style="display:block">
+        <rect x="10" y="10" width="260" height="28" fill="#4DFF6E" opacity=".07" stroke="#4DFF6E" stroke-width="1" class="anim-fade" style="animation-delay:.1s"/>
+        <text x="18" y="28" font-size="10" fill="#4DFF6E" font-weight="700">$13T</text><text x="100" y="28" font-size="8" fill="#333">McKinsey forecast</text>
+        <rect x="10" y="42" width="260" height="24" fill="#4DFF6E" opacity=".1" stroke="#4DFF6E" stroke-width="1" stroke-dasharray="5,3" class="anim-fade" style="animation-delay:.3s"/>
+        <text x="18" y="58" font-size="9" fill="#4DFF6E">$1T</text><text x="60" y="58" font-size="8" fill="#333">Goldman</text>
+        <rect x="10" y="70" width="260" height="30" fill="#E3120B" opacity=".1" stroke="#E3120B" stroke-width="1" class="anim-fade" style="animation-delay:.5s"/>
+        <text x="18" y="90" font-size="11" fill="#E3120B" font-weight="700">$695B</text><text x="110" y="90" font-size="8" fill="#555">confirmed spend</text>
+        <rect x="10" y="104" width="260" height="20" fill="#D4A574" opacity=".1" stroke="#D4A574" stroke-width="1" class="anim-fade" style="animation-delay:.7s"/>
+        <text x="18" y="118" font-size="9" fill="#D4A574">$500B</text><text x="78" y="118" font-size="8" fill="#555">financing hole</text>
+        <rect x="10" y="128" width="260" height="5" fill="#4DFF6E" opacity=".2" stroke="#4DFF6E" stroke-width="1" class="anim-fade" style="animation-delay:.9s"/>
+        <text x="18" y="142" font-size="8" fill="#4DFF6E" font-weight="700">$37B actual revenue</text>
+      </svg>
+      <div class="cc-prompt"><b>Prompt:</b> "geological layers — horizontal bands, lightest forecast top, darkest confirmed reality bottom"</div>
+    </div>
+
+  </div><!-- /charts-grid dark -->
+</section>
+
+<!-- ══════════════════════════════════════════════════
+     05 LIGHT MODE CHART SAMPLES
+═══════════════════════════════════════════════════════ -->
+<section id="charts-light" style="background:var(--beige)">
+  <div class="sec-tag" style="color:#8b4c3a"><span class="n" style="color:#bbb">05</span> Light Mode Charts — Editorial</div>
+  <div class="sec-title" style="color:var(--charcoal)">Newspaper mode.<br>Warm beige. <span style="color:#8b4c3a">Economist-restrained.</span></div>
+
+  <div class="charts-grid" style="background:#d8d4cc;border-color:#d8d4cc">
+
+    <!-- L01 Cliff Chart (light) -->
+    <div class="chart-card lm">
+      <div class="cc-num" style="color:#bbb">L01</div>
+      <div class="cc-label">Cliff Chart</div>
+      <div class="cc-title">Rise &amp; Crash</div>
+      <div class="cc-desc">Same type, editorial palette. Green/red areas. System fonts only.</div>
+      <svg width="100%" viewBox="0 0 280 140" style="display:block">
+        <line x1="10" y1="130" x2="270" y2="130" stroke="#C8C0B4" stroke-width="1"/>
+        <path d="M 20 120 Q 70 90 110 55 Q 135 30 155 18 L 155 130 L 20 130 Z" fill="#6BBF6B" opacity=".12"/>
+        <polyline class="anim-line" points="20,120 70,88 110,52 135,28 155,18" fill="none" stroke="#6BBF6B" stroke-width="2.5" stroke-dasharray="400" style="--dash-len:400;animation-delay:.1s"/>
+        <path d="M 155 18 Q 180 55 205 88 Q 230 115 258 126 L 258 130 L 155 130 Z" fill="#E3120B" opacity=".1"/>
+        <polyline class="anim-line" points="155,18 180,55 205,88 230,115 258,126" fill="none" stroke="#E3120B" stroke-width="2.5" stroke-dasharray="400" style="--dash-len:400;animation-delay:.6s"/>
+        <circle cx="155" cy="18" r="5" fill="#E3120B"/>
+        <text x="155" y="11" text-anchor="middle" font-size="9" fill="#E3120B" font-weight="700">$555B</text>
+        <rect x="185" y="52" width="38" height="17" rx="3" fill="#E3120B"/>
+        <text x="204" y="64" text-anchor="middle" font-size="8" fill="white" font-weight="700">−88%</text>
+        <text x="14" y="126" font-size="8" fill="#888">2022</text>
+        <text x="258" y="126" text-anchor="end" font-size="8" fill="#888">2024</text>
+      </svg>
+      <div class="cc-prompt"><b>Prompt:</b> "cliff chart (editorial) — beige bg, Georgia serif, green rise, red crash, same data"</div>
+    </div>
+
+    <!-- L02 Waterfall (light) -->
+    <div class="chart-card lm">
+      <div class="cc-num" style="color:#bbb">L02</div>
+      <div class="cc-label">Waterfall Bar</div>
+      <div class="cc-title">Magnitude Dropoff</div>
+      <div class="cc-desc">Blue primary series, orange comparison. System fonts. Max 2 data colours.</div>
+      <svg width="100%" viewBox="0 0 280 140" style="display:block">
+        <line x1="10" y1="130" x2="270" y2="130" stroke="#C8C0B4" stroke-width="1"/>
+        <rect class="anim-bar" x="20" y="18" width="44" height="112" rx="4" fill="#4a90ba" style="animation-delay:.1s"/>
+        <text x="42" y="13" text-anchor="middle" font-size="8" fill="#4a90ba" font-weight="700">$695B</text>
+        <rect class="anim-bar" x="80" y="46" width="44" height="84" rx="4" fill="rgba(218,123,50,0.85)" style="animation-delay:.3s"/>
+        <text x="102" y="41" text-anchor="middle" font-size="8" fill="rgba(218,123,50,1)" font-weight="700">$500B</text>
+        <rect class="anim-bar" x="140" y="108" width="44" height="22" rx="4" fill="#4a90ba" opacity=".5" style="animation-delay:.5s"/>
+        <text x="162" y="103" text-anchor="middle" font-size="8" fill="#4a90ba">$100B</text>
+        <rect class="anim-bar" x="200" y="122" width="44" height="8" rx="2" fill="#6BBF6B" style="animation-delay:.7s"/>
+        <text x="222" y="117" text-anchor="middle" font-size="8" fill="#6BBF6B">$37B</text>
+        <text x="8" y="144" font-size="8" fill="#888" font-family="Georgia,serif">Spent</text>
+        <text x="78" y="144" font-size="8" fill="#888" font-family="Georgia,serif">Promised</text>
+        <text x="138" y="144" font-size="8" fill="#888" font-family="Georgia,serif">Debt</text>
+        <text x="200" y="144" font-size="8" fill="#6BBF6B" font-family="Georgia,serif">Earned</text>
+        <text x="270" y="130" text-anchor="end" font-size="8" fill="#888" font-family="Georgia,serif">Source: Public filings 2024</text>
+      </svg>
+      <div class="cc-prompt"><b>Prompt:</b> "waterfall bar (editorial) — blue primary, orange comparison, max 2 data colours, system font"</div>
+    </div>
+
+    <!-- L03 Divergence (light) -->
+    <div class="chart-card lm">
+      <div class="cc-num" style="color:#bbb">L03</div>
+      <div class="cc-label">Divergence</div>
+      <div class="cc-title">The Gap</div>
+      <div class="cc-desc">Blue rising, tan flat. Red-orange fill between. Economist-restrained.</div>
+      <svg width="100%" viewBox="0 0 280 140" style="display:block">
+        <line x1="10" y1="130" x2="270" y2="130" stroke="#C8C0B4" stroke-width="1"/>
+        <line x1="10" y1="10" x2="10" y2="130" stroke="#C8C0B4" stroke-width="1"/>
+        <text x="14" y="130" font-size="7" fill="#888">0</text>
+        <text x="14" y="78" font-size="7" fill="#888">$350B</text>
+        <text x="14" y="26" font-size="7" fill="#888">$700B</text>
+        <path d="M 40 118 Q 110 90 165 52 Q 200 28 250 16 L 250 122 Q 165 126 40 128 Z" fill="#E3120B" opacity=".07"/>
+        <polyline class="anim-line" points="40,118 110,88 165,50 200,26 250,16" fill="none" stroke="#4a90ba" stroke-width="2.5" stroke-dasharray="400" style="--dash-len:400;animation-delay:.1s"/>
+        <polyline class="anim-line" points="40,124 110,123 165,122 200,122 250,121" fill="none" stroke="rgba(218,123,50,0.9)" stroke-width="2" stroke-dasharray="400" style="--dash-len:400;animation-delay:.3s"/>
+        <circle cx="250" cy="16" r="4" fill="#4a90ba"/>
+        <text x="255" y="19" font-size="8" fill="#4a90ba" font-weight="700">$695B</text>
+        <text x="255" y="124" font-size="8" fill="rgba(218,123,50,1)">$37B</text>
+        <line x1="238" y1="24" x2="238" y2="114" stroke="#888" stroke-width="1" stroke-dasharray="3,3"/>
+        <text x="230" y="72" text-anchor="end" font-size="8" fill="#E3120B">gap</text>
+        <text x="270" y="138" text-anchor="end" font-size="7" fill="#8b7355" font-family="Georgia,serif">FY 2024</text>
+      </svg>
+      <div class="cc-prompt"><b>Prompt:</b> "divergence chart (editorial) — blue rise, tan flat, red fill gap, axis labels, source note"</div>
+    </div>
+
+    <!-- L04 Half-Circle Gauge (light) -->
+    <div class="chart-card lm">
+      <div class="cc-num" style="color:#bbb">L04</div>
+      <div class="cc-label">Half-Circle Gauge</div>
+      <div class="cc-title">Return Rate</div>
+      <div class="cc-desc">Warm beige bg. Red accent maintained. System font for counter.</div>
+      <svg width="100%" viewBox="0 0 280 150" style="display:block">
+        <path d="M 60 130 A 100 100 0 0 1 220 130" fill="none" stroke="#E8E0D0" stroke-width="20" stroke-linecap="round"/>
+        <path d="M 60 130 A 100 100 0 0 1 220 130" fill="none" stroke="#E3120B" stroke-width="20" stroke-linecap="round" stroke-dasharray="315" stroke-dashoffset="299" style="animation:dash 1.5s 0.3s cubic-bezier(0.4,0,0.2,1) forwards;--dash-len:315"/>
+        <text x="140" y="118" text-anchor="middle" font-size="28" fill="#E3120B" font-weight="700" font-family="Georgia,serif">5.3¢</text>
+        <text x="140" y="138" text-anchor="middle" font-size="10" fill="#8b7355" font-family="Georgia,serif">per dollar returned</text>
+        <text x="52" y="148" font-size="8" fill="#888" text-anchor="middle">0</text>
+        <text x="228" y="148" font-size="8" fill="#888" text-anchor="middle">100%</text>
+      </svg>
+      <div class="cc-prompt"><b>Prompt:</b> "half-circle gauge (editorial) — beige bg, red fill arc, Georgia serif counter"</div>
+    </div>
+
+    <!-- L05 Proportional Bars (light) -->
+    <div class="chart-card lm">
+      <div class="cc-num" style="color:#bbb">L05</div>
+      <div class="cc-label">Proportional Bars</div>
+      <div class="cc-title">Scale Contrast</div>
+      <div class="cc-desc">Blue primary. Orange secondary. Never more than two data colours.</div>
+      <svg width="100%" viewBox="0 0 280 140" style="display:block">
+        <rect class="anim-barh" x="10" y="16" width="256" height="26" rx="4" fill="#4a90ba" style="animation-delay:.1s"/>
+        <text x="260" y="33" text-anchor="end" font-size="9" fill="#1A1A1A" font-weight="700">$695B spent</text>
+        <rect class="anim-barh" x="10" y="50" width="184" height="20" rx="3" fill="rgba(218,123,50,0.85)" style="animation-delay:.3s"/>
+        <text x="14" y="64" font-size="8" fill="white" font-weight="700">$500B promised</text>
+        <rect class="anim-barh" x="10" y="78" width="38" height="18" rx="3" fill="#4a90ba" opacity=".55" style="animation-delay:.5s"/>
+        <text x="54" y="91" font-size="8" fill="#4a90ba">$100B financing</text>
+        <rect class="anim-barh" x="10" y="104" width="14" height="14" rx="2" fill="#6BBF6B" style="animation-delay:.7s"/>
+        <text x="30" y="115" font-size="8" fill="#6BBF6B">$37B earned</text>
+        <text x="270" y="135" text-anchor="end" font-size="7" fill="#8b7355" font-family="Georgia,serif">Source: Public filings, 2024</text>
+      </svg>
+      <div class="cc-prompt"><b>Prompt:</b> "proportional bars (editorial) — blue primary, orange secondary, source note, beige bg"</div>
+    </div>
+
+    <!-- L06 Network Graph (light) -->
+    <div class="chart-card lm">
+      <div class="cc-num" style="color:#bbb">L06</div>
+      <div class="cc-label">Network Graph</div>
+      <div class="cc-title">Hub &amp; Nodes (Light)</div>
+      <div class="cc-desc">Same structure, editorial palette. Charcoal nodes, red accent hub.</div>
+      <svg width="100%" viewBox="0 0 280 150" style="display:block">
+        <path d="M 140 65 Q 100 50 55 40" fill="none" stroke="#E3120B" stroke-width="1.5"/>
+        <path d="M 140 65 Q 180 50 225 40" fill="none" stroke="#E3120B" stroke-width="1.5"/>
+        <path d="M 140 65 Q 110 95 75 115" fill="none" stroke="#C8C0B4" stroke-width="1" stroke-dasharray="4,3"/>
+        <path d="M 140 65 Q 170 95 205 115" fill="none" stroke="#C8C0B4" stroke-width="1" stroke-dasharray="4,3"/>
+        <circle cx="140" cy="65" r="24" fill="#E3120B"/>
+        <text x="140" y="70" text-anchor="middle" font-size="9" fill="white" font-weight="700">NVDA</text>
+        <circle cx="55" cy="40" r="18" fill="#2c2c2c"/>
+        <text x="55" y="44" text-anchor="middle" font-size="8" fill="white">OAI</text>
+        <circle cx="225" cy="40" r="18" fill="#2c2c2c"/>
+        <text x="225" y="44" text-anchor="middle" font-size="8" fill="white">CW</text>
+        <circle cx="75" cy="115" r="14" fill="#8b7355"/>
+        <text x="75" y="119" text-anchor="middle" font-size="7" fill="white">META</text>
+        <circle cx="205" cy="115" r="14" fill="#8b7355"/>
+        <text x="205" y="119" text-anchor="middle" font-size="7" fill="white">AMZN</text>
+        <line x1="38" y1="28" x2="50" y2="40" stroke="#E3120B" stroke-width="3"/>
+        <line x1="50" y1="28" x2="38" y2="40" stroke="#E3120B" stroke-width="3"/>
+        <text x="140" y="142" text-anchor="middle" font-size="8" fill="#888" font-family="Georgia,serif">× = broken payment contract</text>
+      </svg>
+      <div class="cc-prompt"><b>Prompt:</b> "network graph (editorial) — charcoal nodes, red hub, warm beige bg, Georgia font"</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════
+     06 INFOGRAPHIC SAMPLES
+═══════════════════════════════════════════════════════ -->
+<section id="infographics">
+  <div class="sec-tag"><span class="n">06</span> Infographic Samples</div>
+  <div class="sec-title">Broadcast-ready <span class="r">infographics.</span><br>Animated. Reusable.</div>
+
+  <div class="info-grid">
+
+    <!-- LOWER THIRD -->
+    <div class="info-card">
+      <div style="font-family:'Syne Mono',monospace;font-size:9px;letter-spacing:0.2em;color:var(--muted);margin-bottom:16px;text-transform:uppercase">Lower Third</div>
+      <div style="background:#080808;padding:16px 20px;border-radius:6px;position:relative;overflow:hidden">
+        <div style="position:absolute;left:0;top:0;bottom:0;width:4px;background:#E3120B"></div>
+        <div style="padding-left:16px">
+          <div style="font-family:'Syne Mono',monospace;font-size:9px;color:#E3120B;letter-spacing:0.15em;text-transform:uppercase;margin-bottom:4px">BREAKING ANALYSIS</div>
+          <div style="font-family:'Syne',sans-serif;font-weight:700;font-size:18px;color:#F0EDE6;letter-spacing:-0.02em">AI Infrastructure Bubble: $695B Spent</div>
+          <div style="font-family:'Syne',sans-serif;font-size:12px;color:#555;margin-top:3px">Investigative Report · FY 2024 · Based on Public Filings</div>
+        </div>
+      </div>
+      <div style="margin-top:20px;background:#080808;padding:16px 20px;border-radius:6px">
+        <div style="display:flex;align-items:center;gap:12px">
+          <div style="width:3px;height:40px;background:#0033FF;flex-shrink:0"></div>
+          <div>
+            <div style="font-family:'Syne Mono',monospace;font-size:9px;color:#0033FF;letter-spacing:0.15em;text-transform:uppercase;margin-bottom:3px">DATA POINT</div>
+            <div style="font-family:'Syne',sans-serif;font-weight:700;font-size:16px;color:#F0EDE6">5.3¢ returned per dollar</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- STAT CARD -->
+    <div class="info-card">
+      <div style="font-family:'Syne Mono',monospace;font-size:9px;letter-spacing:0.2em;color:var(--muted);margin-bottom:16px;text-transform:uppercase">Stat Card (Dark)</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+        <div style="background:#111;border:1px solid rgba(255,255,255,0.07);border-top:2px solid #E3120B;padding:20px;border-radius:4px">
+          <div style="font-family:'Syne Mono',monospace;font-size:8px;color:#555;letter-spacing:0.1em;text-transform:uppercase;margin-bottom:8px">SPENT</div>
+          <div style="font-family:'Syne',sans-serif;font-weight:800;font-size:28px;color:#E3120B;letter-spacing:-0.03em;line-height:1">$695B</div>
+          <div style="font-family:'Syne',sans-serif;font-size:10px;color:#555;margin-top:4px">2022–2024</div>
+        </div>
+        <div style="background:#111;border:1px solid rgba(255,255,255,0.07);border-top:2px solid #4DFF6E;padding:20px;border-radius:4px">
+          <div style="font-family:'Syne Mono',monospace;font-size:8px;color:#555;letter-spacing:0.1em;text-transform:uppercase;margin-bottom:8px">EARNED</div>
+          <div style="font-family:'Syne',sans-serif;font-weight:800;font-size:28px;color:#4DFF6E;letter-spacing:-0.03em;line-height:1">$37B</div>
+          <div style="font-family:'Syne',sans-serif;font-size:10px;color:#555;margin-top:4px">Confirmed revenue</div>
+        </div>
+        <div style="background:#111;border:1px solid rgba(255,255,255,0.07);border-top:2px solid #D4A574;padding:20px;border-radius:4px">
+          <div style="font-family:'Syne Mono',monospace;font-size:8px;color:#555;letter-spacing:0.1em;text-transform:uppercase;margin-bottom:8px">DEFICIT</div>
+          <div style="font-family:'Syne',sans-serif;font-weight:800;font-size:28px;color:#D4A574;letter-spacing:-0.03em;line-height:1">$500B</div>
+          <div style="font-family:'Syne',sans-serif;font-size:10px;color:#555;margin-top:4px">Funding hole</div>
+        </div>
+        <div style="background:#111;border:1px solid rgba(255,255,255,0.07);border-top:2px solid #0033FF;padding:20px;border-radius:4px">
+          <div style="font-family:'Syne Mono',monospace;font-size:8px;color:#555;letter-spacing:0.1em;text-transform:uppercase;margin-bottom:8px">FORECAST</div>
+          <div style="font-family:'Syne',sans-serif;font-weight:800;font-size:28px;color:#0033FF;letter-spacing:-0.03em;line-height:1">$13T</div>
+          <div style="font-family:'Syne',sans-serif;font-size:10px;color:#555;margin-top:4px">McKinsey by 2030</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TICKER STRIP -->
+    <div class="info-card">
+      <div style="font-family:'Syne Mono',monospace;font-size:9px;letter-spacing:0.2em;color:var(--muted);margin-bottom:16px;text-transform:uppercase">News Ticker Strip</div>
+      <div style="background:#080808;padding:12px 20px;border-radius:4px;overflow:hidden;position:relative">
+        <div style="display:flex;align-items:center;gap:0">
+          <div style="background:#E3120B;padding:6px 14px;font-family:'Syne Mono',monospace;font-size:9px;font-weight:700;color:white;letter-spacing:0.15em;flex-shrink:0">LIVE</div>
+          <div style="overflow:hidden;flex:1">
+            <div id="ticker" style="font-family:'Syne Mono',monospace;font-size:10px;color:#F0EDE6;letter-spacing:0.06em;white-space:nowrap;padding:6px 16px;display:inline-block">
+              NVIDIA +2.4% &nbsp;·&nbsp; AI SPEND: $695B &nbsp;·&nbsp; ACTUAL REVENUE: $37B &nbsp;·&nbsp; RETURN RATE: 5.3¢ per dollar &nbsp;·&nbsp; OPENAI VALUATION: $157B &nbsp;·&nbsp; INFERENCE COSTS: FALLING &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+            </div>
+          </div>
+        </div>
+      </div>
+      <div style="margin-top:12px;background:#080808;padding:12px 20px;border-radius:4px">
+        <div style="display:flex;align-items:center;gap:16px">
+          <span style="font-family:'Syne Mono',monospace;font-size:10px;color:#E3120B;font-weight:700">NVDA</span>
+          <span style="font-family:'Syne',sans-serif;font-size:13px;color:#F0EDE6">$1,247.80</span>
+          <span style="font-family:'Syne Mono',monospace;font-size:10px;color:#4DFF6E">▲ +2.4%</span>
+          <span style="font-family:'Syne Mono',monospace;font-size:10px;color:#555;margin-left:auto">NYSE · 16:04 EST</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- EDITORIAL PULL QUOTE -->
+    <div class="info-card lm">
+      <div style="font-family:'Syne Mono',monospace;font-size:9px;letter-spacing:0.2em;color:#888;margin-bottom:16px;text-transform:uppercase">Editorial Pull Quote (Light)</div>
+      <div style="border-left:4px solid #E3120B;padding-left:24px;margin-bottom:20px">
+        <div style="font-family:'DM Serif Display',serif;font-size:22px;color:#1A1A1A;font-style:italic;line-height:1.5;margin-bottom:12px">"For every dollar poured into AI infrastructure, five cents came back. The rest is waiting."</div>
+        <div style="font-family:'Syne Mono',monospace;font-size:9px;color:#888;letter-spacing:0.1em;text-transform:uppercase">Investigative Finding · FY 2024</div>
+      </div>
+      <div style="border-top:1px solid #C8C0B4;padding-top:16px">
+        <div style="font-family:'Syne Mono',monospace;font-size:9px;color:#888;text-transform:uppercase;letter-spacing:0.1em;margin-bottom:8px">Key Numbers</div>
+        <div style="display:flex;gap:24px">
+          <div><div style="font-family:'Georgia',serif;font-size:24px;color:#E3120B;font-weight:700">$695B</div><div style="font-family:'Georgia',serif;font-size:11px;color:#888">spent</div></div>
+          <div><div style="font-family:'Georgia',serif;font-size:24px;color:#4a90ba;font-weight:700">$13T</div><div style="font-family:'Georgia',serif;font-size:11px;color:#888">promised</div></div>
+          <div><div style="font-family:'Georgia',serif;font-size:24px;color:#6BBF6B;font-weight:700">$37B</div><div style="font-family:'Georgia',serif;font-size:11px;color:#888">earned</div></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════
+     07 MOTION SYSTEM
+═══════════════════════════════════════════════════════ -->
+<section id="motion">
+  <div class="sec-tag"><span class="n">07</span> Motion System</div>
+  <div class="sec-title">Animation rules.<br><span class="b">Purposeful only.</span></div>
+
+  <div class="grid-1px" style="grid-template-columns:repeat(4,1fr);margin-bottom:32px">
+    <div class="cell" style="padding:24px 20px">
+      <div style="font-family:'Syne Mono',monospace;font-size:9px;color:var(--muted);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:12px">Entry Timing</div>
+      <div style="font-weight:700;font-size:22px;color:var(--red);letter-spacing:-0.02em">600–1200ms</div>
+      <div style="font-size:11px;color:var(--muted);margin-top:6px;line-height:1.5">Core reveal animations. Never under 400ms.</div>
+    </div>
+    <div class="cell" style="padding:24px 20px">
+      <div style="font-family:'Syne Mono',monospace;font-size:9px;color:var(--muted);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:12px">Easing</div>
+      <div style="font-weight:700;font-size:16px;color:var(--off-white);letter-spacing:-0.01em">ease-out</div>
+      <div style="font-size:11px;color:var(--muted);margin-top:6px;line-height:1.5">Fast arrival, soft settle. Never bounce. Never spring in screen-recorded outputs.</div>
+    </div>
+    <div class="cell" style="padding:24px 20px">
+      <div style="font-family:'Syne Mono',monospace;font-size:9px;color:var(--muted);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:12px">Stagger</div>
+      <div style="font-weight:700;font-size:22px;color:var(--off-white)">80–120ms</div>
+      <div style="font-size:11px;color:var(--muted);margin-top:6px;line-height:1.5">Between sequential items. Mirrors editorial pacing.</div>
+    </div>
+    <div class="cell" style="padding:24px 20px">
+      <div style="font-family:'Syne Mono',monospace;font-size:9px;color:var(--muted);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:12px">Method</div>
+      <div style="font-weight:700;font-size:14px;color:var(--off-white)">stroke-dashoffset<br>scaleY / scaleX<br>opacity</div>
+      <div style="font-size:11px;color:var(--muted);margin-top:6px;line-height:1.5">CSS only. No JS physics for OBS recording.</div>
+    </div>
+  </div>
+
+  <div style="background:var(--surface);border:1px solid var(--border);border-left:3px solid var(--red);padding:24px 28px">
+    <div style="font-family:'Syne Mono',monospace;font-size:9px;color:var(--red);letter-spacing:0.2em;text-transform:uppercase;margin-bottom:12px">Prompt Template</div>
+    <div style="font-family:'DM Serif Display',serif;font-size:17px;color:var(--off-white);font-style:italic;line-height:1.6">"Make a slide using [chart type] showing [data]. Use the beige #F2E8D5 / dark #080808 theme, 1080×1080px, Georgia serif, red #E3120B accent, animated SVG with stroke-dashoffset reveals."</div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════
+     08 PRINCIPLES
+═══════════════════════════════════════════════════════ -->
+<section id="principles">
+  <div class="sec-tag"><span class="n">08</span> Design Principles</div>
+  <div class="sec-title">Six rules.<br><span class="r">Non-negotiable.</span></div>
+
+  <div class="prin-grid">
+    <div class="prin-card"><div class="pc-num">01</div><div class="pc-title">Data is the hero</div><p class="pc-body">Every visual element exists to support the data, not compete with it. Decorative gradients, unnecessary icons, and stock-image aesthetics are disqualifying.</p></div>
+    <div class="prin-card"><div class="pc-num">02</div><div class="pc-title">Max two data colours</div><p class="pc-body">In any single chart: one primary series colour, one comparison. Never three. The constraint forces clearer thinking about what is actually being compared.</p></div>
+    <div class="prin-card"><div class="pc-num">03</div><div class="pc-title">Red means something</div><p class="pc-body">#E3120B is never decorative. It marks danger, a critical stat, a regulatory violation, a price collapse, or the brand accent. Scarcity = authority.</p></div>
+    <div class="prin-card"><div class="pc-num">04</div><div class="pc-title">Mono for metadata</div><p class="pc-body">Syne Mono carries all system-level information: section numbers, timestamps, data sources, labels, version strings. It signals "reference, not opinion."</p></div>
+    <div class="prin-card"><div class="pc-num">05</div><div class="pc-title">Breathing room is editorial</div><p class="pc-body">Generous negative space signals confidence. Cramped layouts signal anxiety. Margins should be uncomfortable — wider than feels necessary.</p></div>
+    <div class="prin-card"><div class="pc-num">06</div><div class="pc-title">System fonts for recordings</div><p class="pc-body">All animated chart sequences use system font stacks. Web fonts cause timing artifacts in OBS captures. Reliability over refinement when output is video.</p></div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════
+     09 DO / DON'T
+═══════════════════════════════════════════════════════ -->
+<section id="dodont">
+  <div class="sec-tag"><span class="n">09</span> Do / Don't</div>
+
+  <div class="dd-grid">
+    <div class="do-p">
+      <div class="dh">Do</div>
+      <ul class="dd-list">
+        <li>Use Syne Mono for all section numbers, timestamps, and source labels</li>
+        <li>Keep chart data colours to max 2 per visualisation</li>
+        <li>Use red sparingly — one strong application per frame, maximum</li>
+        <li>Apply stroke-dashoffset for line animations; scaleY for bar animations</li>
+        <li>Use system fonts (Georgia, Segoe UI) for all screen-recorded animations</li>
+        <li>Use DM Serif Display italic for pull quotes and thesis statements</li>
+        <li>Apply dark mode palette for all broadcast and video graphics</li>
+        <li>Apply light editorial palette for all chart and article graphics</li>
+        <li>Use 80–120ms stagger between sequential elements in reveals</li>
+        <li>Keep font weights 300–400 in editorial mode; 700–800 in broadcast mode</li>
+        <li>Include source attribution in every chart (bottom-right, 7–9px, muted)</li>
+      </ul>
+    </div>
+    <div class="dont-p">
+      <div class="dh">Don't</div>
+      <ul class="dd-list">
+        <li>Use purple gradients, neon glows, or generative-AI visual clichés</li>
+        <li>Mix broadcast-dark and editorial-light elements in the same frame</li>
+        <li>Use Inter, Roboto, or Arial outside of chart fallback stack</li>
+        <li>Apply red decoratively — it must carry specific meaning</li>
+        <li>Use more than two data series colours in a single chart</li>
+        <li>Use bold weights (700+) in editorial / chart mode</li>
+        <li>Add drop shadows, box-shadows, glows, or blur effects to any element</li>
+        <li>Centre brand marks — always top-right or bottom-right</li>
+        <li>Use Signal Green (#4DFF6E) outside of broadcast dark-mode contexts</li>
+        <li>Load Google Fonts in any animation that will be screen-recorded</li>
+        <li>Animate with spring physics — CSS cubic-bezier only for OBS output</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="fl">Brand Master Sheet · V2 · April 2026 · 18 chart types · 2 mode system</div>
+  <div class="fr">The journalist is the moat. The network is the multiplier.</div>
+</footer>
+
+<script>
+/* ── Ticker scroll ── */
+(function(){
+  var el = document.getElementById('ticker');
+  if(!el) return;
+  var pos = 0;
+  function tick(){
+    pos -= 0.6;
+    var w = el.offsetWidth / 2;
+    if(Math.abs(pos) >= w) pos = 0;
+    el.style.transform = 'translateX(' + pos + 'px)';
+    requestAnimationFrame(tick);
+  }
+  el.innerHTML = el.innerHTML + el.innerHTML;
+  tick();
+})();
+
+/* ── Waffle grid ── */
+(function(){
+  var svg = document.getElementById('waffle-dark');
+  if(!svg) return;
+  var cells = [];
+  var cols = 10, cw = 18, gap = 4, ox = 50, oy = 15;
+  for(var r=0;r<3;r++){
+    for(var c=0;c<10;c++){
+      var i = r*10+c;
+      var x = ox + c*(cw+gap);
+      var y = oy + r*(cw+gap);
+      var color = i < 5 ? '#4DFF6E' : '#E3120B';
+      var rect = document.createElementNS('http://www.w3.org/2000/svg','rect');
+      rect.setAttribute('x',x);
+      rect.setAttribute('y',y);
+      rect.setAttribute('width',cw);
+      rect.setAttribute('height',cw);
+      rect.setAttribute('rx',3);
+      rect.setAttribute('fill',color);
+      rect.style.opacity = 0;
+      rect.style.animation = 'waffleIn 0.3s '+(i*0.04+0.2)+'s ease forwards';
+      svg.appendChild(rect);
+    }
+  }
+  var t1 = document.createElementNS('http://www.w3.org/2000/svg','text');
+  t1.setAttribute('x','50'); t1.setAttribute('y','85');
+  t1.setAttribute('font-size','9'); t1.setAttribute('fill','#555');
+  t1.textContent = '■ returned (5)';
+  var t2 = document.createElementNS('http://www.w3.org/2000/svg','text');
+  t2.setAttribute('x','140'); t2.setAttribute('y','85');
+  t2.setAttribute('font-size','9'); t2.setAttribute('fill','#E3120B');
+  t2.textContent = '■ no return (25)';
+  var t3 = document.createElementNS('http://www.w3.org/2000/svg','text');
+  t3.setAttribute('x','140'); t3.setAttribute('y','100');
+  t3.setAttribute('text-anchor','middle');
+  t3.setAttribute('font-size','8'); t3.setAttribute('fill','#555');
+  t3.textContent = '(showing 3×10 sample of 100 cells)';
+  svg.appendChild(t1); svg.appendChild(t2); svg.appendChild(t3);
+})();
+</script>
+
+</body>
+</html>

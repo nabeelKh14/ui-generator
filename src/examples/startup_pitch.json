@@ -1,0 +1,126 @@
+{
+  "global_metadata": {
+    "title": "Series A Vision",
+    "objective": "Show how the startup disrupts legacy supply chains",
+    "audience": "VCs and angel investors",
+    "tone": "Bold, visionary, fast-paced",
+    "pacing_profile": "High energy, rapid cuts",
+    "aspect_ratio": "16:9",
+    "duration_target": 30,
+    "visual_density": "high",
+    "complexity_score": 6,
+    "brand_style_preset": "startup_launch",
+    "narration_strategy": "Confident and punchy",
+    "sound_design_strategy": "Heavy bass impacts, fast risers",
+    "color_system": "Dark background with vibrant pink and purple gradients",
+    "typography_system": "Clash Display for massive impact"
+  },
+  "story_structure": {
+    "hook": "Legacy supply chains are broken.",
+    "context": "Companies lose 20% of their margin to middlemen.",
+    "problem": "Visibility is zero.",
+    "explanation": "We bypass the middlemen with a direct-to-manufacturer network.",
+    "evidence": "Show the 20% margin recovery via a massive stat burst.",
+    "takeaway": "We are rebuilding global trade.",
+    "cta_end_beat": "Join the revolution."
+  },
+  "scenes": [
+    {
+      "scene_id": "scene_01_hook",
+      "start_time": 0,
+      "end_time": 4,
+      "duration": 4,
+      "purpose": "Establish the enemy (legacy systems)",
+      "narration_text": "Legacy supply chains are fundamentally broken.",
+      "on_screen_text": "BROKEN.",
+      "visual_summary": "Massive text drops on screen, accompanied by physics objects (boxes) falling and stacking chaotically.",
+      "emotional_function": "Frustration and disruption",
+      "information_priority": 9,
+      "transition_in": "hard_cut",
+      "transition_out": "wipe_up",
+      "camera_language": "Static",
+      "motion_language": "Chaotic physics",
+      "component_stack": ["physics_falling_objects", "kinetic_headline_01"],
+      "success_criteria": "Feels heavy, cluttered, and broken.",
+      "blocks": [
+        {
+          "type": "physics_moment",
+          "intent": {
+            "chosen_component": "physics_falling_objects",
+            "reasoning": "Physics engine perfectly visualizes chaos and inefficiency.",
+            "entrance_choreography": "100 3D boxes drop from the top of the screen.",
+            "active_animation_behavior": "Boxes bounce and settle untidily.",
+            "exit_choreography": "All boxes explode outward.",
+            "emphasis_timing": "2",
+            "fallback_component": "kinetic_headline_01"
+          },
+          "directives": {
+            "background_system": "dark_gradient",
+            "spring_profile": "stiff",
+            "easing": "bounce",
+            "reduced_motion_fallback": "static_illustration",
+            "performance_risk_score": 8
+          }
+        }
+      ]
+    },
+    {
+      "scene_id": "scene_02_solution",
+      "start_time": 4,
+      "end_time": 8,
+      "duration": 4,
+      "purpose": "Show the value proposition",
+      "narration_text": "We return 20% of the margin straight to the bottom line.",
+      "visual_summary": "A massive '+20%' pops on screen with a particle explosion.",
+      "emotional_function": "Excitement, greed",
+      "information_priority": 10,
+      "transition_in": "zoom_blur",
+      "transition_out": "hard_cut",
+      "camera_language": "Static, slight scale up",
+      "motion_language": "Explosive spring bounce",
+      "component_stack": ["stat_burst_01"],
+      "data_requirements": "Margin recovery metric",
+      "success_criteria": "The number must feel like a massive win.",
+      "blocks": [
+        {
+          "type": "stat_burst",
+          "intent": {
+            "chosen_component": "stat_burst_01",
+            "reasoning": "Best way to make a single metric feel monumental.",
+            "entrance_choreography": "Scales up from 0 to 120%, then settles to 100% with a particle blast.",
+            "active_animation_behavior": "Number counts from 0 to 20.",
+            "exit_choreography": "Fades and scales down.",
+            "emphasis_timing": "1",
+            "fallback_component": "kinetic_headline_01"
+          },
+          "directives": {
+            "background_system": "dark_gradient",
+            "spring_profile": "bouncy",
+            "easing": "ease_out_back",
+            "reduced_motion_fallback": "simple_fade",
+            "performance_risk_score": 4
+          },
+          "data": {
+            "raw_values": [20],
+            "labels": ["Margin Recovered"],
+            "units": "%",
+            "source_confidence": 100,
+            "chart_type": "stat",
+            "chart_reasoning": "Single crucial number.",
+            "animation_strategy": "count_up_rapidly"
+          }
+        }
+      ]
+    }
+  ],
+  "quality_gates": {
+    "readability_check": true,
+    "information_overload_check": true,
+    "contrast_check": true,
+    "timing_check": true,
+    "component_duplication_check": true,
+    "boredom_check": true,
+    "generic_visual_check": true,
+    "premium_polish_check": true
+  }
+}

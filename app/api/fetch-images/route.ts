@@ -1,0 +1,91 @@
+import { NextResponse } from 'next/server';
+import fs from 'fs';
+import path from 'path';
+
+export async function POST(req: Request) {
+  try {
+    const { query, imageCount = 3, aspectRatio = '16:9' } = await req.json();
+
+    if (!query) {
+      return NextResponse.json({ error: 'Query is required' }, { status: 400 });
+    }
+
+    const publicDir = path.join(process.cwd(), 'public');
+    const imageDir = path.join(publicDir, 'images');
+    
+    if (!fs.existsSync(imageDir)) {
+      fs.mkdirSync(imageDir, { recursive: true });
+    }
+
+    const timestamp = Date.now();
+    const unsplashUrl = `https://api.unsplash.com/search/photos?query=${encodeURIComponent(query)}&per_page=${imageCount}&orientation=landscape`;
+    
+    const results: any[] = [];
+    
+    try {
+      const response = await fetch(unsplashUrl, {
+        headers: {
+          'Authorization': `Client-ID ${process.env.UNSPLASH_ACCESS_KEY}`,
+        }
+      });
+
+      if (response.ok) {
+        const data = await response.json();
+        
+        if (data.results && data.results.length > 0) {
+          for (const photo of data.results.slice(0, imageCount)) {
+            const imgUrl = photo.urls.regular;
+            const thumbUrl = photo.urls.thumb;
+            
+            try {
+              const imgResponse = await fetch(imgUrl);
+              if (imgResponse.ok) {
+                const buffer = Buffer.from(await imgResponse.arrayBuffer());
+                const filename = `image-${timestamp}-${results.length}.jpg`;
+                const filepath = path.join(imageDir, filename);
+                
+                fs.writeFileSync(filepath, buffer);
+                
+                results.push({
+                  query,
+                  url: imgUrl,
+                  thumbnail: thumbUrl,
+                  localPath: `images/${filename}`,
+                  alt: photo.alt_description || query,
+                  photographer: photo.user.name,
+                  photographerUrl: photo.user.links.html,
+                  unsplashId: photo.id,
+                  width: photo.width,
+                  height: photo.height
+                });
+              }
+            } catch (e) {
+              console.warn('Failed to download:', imgUrl);
+            }
+          }
+        }
+      }
+    } catch (e) {
+      console.warn('Unsplash API error or no API key:', e);
+    }
+
+    if (results.length === 0) {
+      return NextResponse.json({ 
+        success: true, 
+        images: [],
+        query,
+        note: 'No images found. Add UNSPLASH_ACCESS_KEY to .env for image search.'
+      });
+    }
+
+    return NextResponse.json({ 
+      success: true, 
+      images: results,
+      query
+    });
+
+  } catch (error: any) {
+    console.error('Error fetching images:', error);
+    return NextResponse.json({ error: error.message }, { status: 500 });
+  }
+}

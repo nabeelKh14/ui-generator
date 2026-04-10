@@ -1,0 +1,116 @@
+{
+  "global_metadata": {
+    "title": "mRNA Delivery",
+    "objective": "Explain how lipid nanoparticles protect and deliver mRNA into cells",
+    "audience": "Medical students and science enthusiasts",
+    "tone": "Educational, clean, fascinating",
+    "pacing_profile": "Measured and exploratory",
+    "aspect_ratio": "16:9",
+    "duration_target": 60,
+    "visual_density": "medium",
+    "complexity_score": 9,
+    "brand_style_preset": "vox_editorial",
+    "narration_strategy": "Clear, documentary style",
+    "sound_design_strategy": "Ambient organic pads, soft swooshes for cell entry",
+    "color_system": "Warm paper tones, bright teal and orange for biology",
+    "typography_system": "Balto for headers, Georgia for body"
+  },
+  "story_structure": {
+    "hook": "mRNA is a miracle molecule, but it has a fatal flaw.",
+    "context": "Our bodies destroy naked mRNA instantly.",
+    "problem": "How do you get it inside a cell before it degrades?",
+    "explanation": "You wrap it in a microscopic fat bubble: the Lipid Nanoparticle.",
+    "evidence": "Show the structural layers of the LNP protecting the mRNA payload.",
+    "takeaway": "The delivery mechanism is just as important as the medicine.",
+    "cta_end_beat": "Subscribe for more biology breakdowns."
+  },
+  "scenes": [
+    {
+      "scene_id": "scene_01_hook",
+      "start_time": 0,
+      "end_time": 6,
+      "duration": 6,
+      "purpose": "Introduce the fragility of mRNA",
+      "narration_text": "mRNA is a miracle molecule, but it has a fatal flaw. Our bodies destroy it instantly.",
+      "on_screen_text": "THE FATAL FLAW",
+      "visual_summary": "A glowing strand of mRNA is drawn on screen, then shatters into pieces.",
+      "emotional_function": "Intrigue and conflict",
+      "information_priority": 8,
+      "transition_in": "fade_in",
+      "transition_out": "paper_tear",
+      "camera_language": "Slow push in",
+      "motion_language": "Organic, fluid path drawing, followed by sudden scatter",
+      "component_stack": ["skia_path_draw", "kinetic_headline_01"],
+      "success_criteria": "Viewer understands mRNA is fragile.",
+      "blocks": [
+        {
+          "type": "skia_draw_sequence",
+          "intent": {
+            "chosen_component": "skia_path_draw",
+            "reasoning": "Best for drawing complex organic vector shapes like RNA strands.",
+            "entrance_choreography": "Line draws itself from left to right.",
+            "active_animation_behavior": "Gentle wave motion.",
+            "exit_choreography": "Path breaks into multiple small fading segments.",
+            "emphasis_timing": "4",
+            "fallback_component": "animated_svg_shape"
+          },
+          "directives": {
+            "background_system": "warm_paper",
+            "spring_profile": "smooth",
+            "easing": "ease_out",
+            "reduced_motion_fallback": "static_illustration",
+            "performance_risk_score": 5
+          }
+        }
+      ]
+    },
+    {
+      "scene_id": "scene_02_solution",
+      "start_time": 6,
+      "end_time": 15,
+      "duration": 9,
+      "purpose": "Reveal the Lipid Nanoparticle",
+      "narration_text": "The solution? Wrap it in a microscopic fat bubble: the Lipid Nanoparticle.",
+      "visual_summary": "A 3D sphere forms around the RNA strand, rendering a protective shell.",
+      "emotional_function": "Awe and resolution",
+      "information_priority": 10,
+      "transition_in": "zoom_blur",
+      "transition_out": "fade_out",
+      "camera_language": "Orbit 360 degrees around the nanoparticle",
+      "motion_language": "Smooth 3D assembly",
+      "component_stack": ["hero_3d_object"],
+      "success_criteria": "The LNP structure looks sophisticated and protective.",
+      "blocks": [
+        {
+          "type": "hero_3d_object",
+          "intent": {
+            "chosen_component": "hero_3d_object",
+            "reasoning": "3D visualization is essential to understand the spatial encapsulation.",
+            "entrance_choreography": "Lipid molecules attract and assemble into a sphere.",
+            "active_animation_behavior": "Slow rotation with translucent material showing RNA inside.",
+            "exit_choreography": "Scale up until camera passes through the lipid wall.",
+            "emphasis_timing": "4",
+            "fallback_component": "skia_path_draw"
+          },
+          "directives": {
+            "background_system": "warm_paper",
+            "spring_profile": "smooth",
+            "easing": "ease_in_out",
+            "reduced_motion_fallback": "static_cross_section",
+            "performance_risk_score": 9
+          }
+        }
+      ]
+    }
+  ],
+  "quality_gates": {
+    "readability_check": true,
+    "information_overload_check": true,
+    "contrast_check": true,
+    "timing_check": true,
+    "component_duplication_check": true,
+    "boredom_check": true,
+    "generic_visual_check": true,
+    "premium_polish_check": true
+  }
+}

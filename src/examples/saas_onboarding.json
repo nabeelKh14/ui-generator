@@ -1,0 +1,77 @@
+{
+  "global_metadata": {
+    "title": "Welcome to the Platform",
+    "objective": "Show users the core features quickly",
+    "audience": "New SaaS users",
+    "tone": "Friendly, UI-focused, modern",
+    "pacing_profile": "Breezy and light",
+    "aspect_ratio": "16:9",
+    "duration_target": 45,
+    "visual_density": "medium",
+    "complexity_score": 4,
+    "brand_style_preset": "figma_modern",
+    "narration_strategy": "Upbeat and guiding",
+    "sound_design_strategy": "Light pop sounds, cheerful ambient music",
+    "color_system": "White background, vibrant primary accents",
+    "typography_system": "Whyte headers, Inter body"
+  },
+  "story_structure": {
+    "hook": "Welcome aboard. Let's get you set up in 30 seconds.",
+    "context": "You have a lot of data to manage.",
+    "problem": "Traditional tools are clunky.",
+    "explanation": "Our interface brings everything into one view.",
+    "evidence": "Show the dashboard UI assembling itself.",
+    "takeaway": "It's that simple.",
+    "cta_end_beat": "Click next to start your first project."
+  },
+  "scenes": [
+    {
+      "scene_id": "scene_01_ui",
+      "start_time": 0,
+      "end_time": 8,
+      "duration": 8,
+      "purpose": "Show the simplicity of the UI",
+      "narration_text": "Our interface brings everything into one beautiful view.",
+      "visual_summary": "Abstract UI elements slide into place, building a clean dashboard.",
+      "emotional_function": "Relief and clarity",
+      "information_priority": 7,
+      "transition_in": "slide_up",
+      "transition_out": "fade_out",
+      "camera_language": "Static, slight zoom in on a specific feature",
+      "motion_language": "Bouncy spring assemblies",
+      "component_stack": ["animated_svg_shape", "chat_ui_sequence"],
+      "success_criteria": "The UI must look incredibly easy to use.",
+      "blocks": [
+        {
+          "type": "animated_svg_shape",
+          "intent": {
+            "chosen_component": "skia_path_draw",
+            "reasoning": "Vector drawing is great for abstracting UI wireframes.",
+            "entrance_choreography": "Sidebar slides in, main content area expands.",
+            "active_animation_behavior": "Cards pop up sequentially.",
+            "exit_choreography": "UI blurs out.",
+            "emphasis_timing": "4",
+            "fallback_component": "static_image"
+          },
+          "directives": {
+            "background_system": "solid_white",
+            "spring_profile": "bouncy",
+            "easing": "ease_out_elastic",
+            "reduced_motion_fallback": "static_ui",
+            "performance_risk_score": 3
+          }
+        }
+      ]
+    }
+  ],
+  "quality_gates": {
+    "readability_check": true,
+    "information_overload_check": true,
+    "contrast_check": true,
+    "timing_check": true,
+    "component_duplication_check": true,
+    "boredom_check": true,
+    "generic_visual_check": true,
+    "premium_polish_check": true
+  }
+}
