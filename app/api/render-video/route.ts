@@ -19,7 +19,7 @@ export async function POST(req: Request) {
       );
     }
 
-    const rootDir = path.join(process.cwd(), "..");
+    const rootDir = process.cwd();
     const publicDir = path.join(process.cwd(), "public");
     const tPath = path.join(publicDir, transcriptFile);
 
@@ -42,35 +42,36 @@ export async function POST(req: Request) {
     }
 
     // durationInFrames is the single source of truth
+    // Use the actual audio duration from the transcript
     let durationInFrames = 300;
     if (Array.isArray(transcriptData) && transcriptData.length > 0) {
-      const lastPhrase = transcriptData[transcriptData.length - 1];
-      durationInFrames = Math.ceil(lastPhrase.end * 30) + 30;
+      const lastWord = transcriptData[transcriptData.length - 1];
+      const audioDuration = lastWord.end;
+      durationInFrames = Math.ceil(audioDuration * 30) + 30; // Add 1 second buffer
+      
+      console.log("Audio duration:", audioDuration, "seconds");
+      console.log("Calculated frames:", durationInFrames);
     }
 
-    const outputFileName = `render-${Date.now()}.mp4`;
-    const outputPath = path.join(
-      rootDir,
-      "ui-generator",
-      "public",
-      outputFileName,
-    );
+    // Log for debugging
+    console.log("Transcript file:", transcriptFile);
+    console.log("Transcript entries:", transcriptData?.length || 0);
+    console.log("Last word end time:", transcriptData?.[transcriptData.length - 1]?.end);
 
-    // Write props to a file to avoid Windows escaping issues
+    const outputFileName = `render-${Date.now()}.mp4`;
+    const outputPath = path.join(publicDir, outputFileName);
+
+    // Write props to a file - include transcriptData directly so no fetching needed
     const propsFile = path.join(publicDir, "render-props.json");
     fs.writeFileSync(
       propsFile,
-      JSON.stringify({ audioFile, transcriptFile, durationInFrames }),
+      JSON.stringify({ audioFile, transcriptFile, transcriptData, durationInFrames }),
     );
 
     // Props path relative to rootDir (where command runs)
-    const propsRelativePath = path.join(
-      "ui-generator",
-      "public",
-      "render-props.json",
-    );
+    const propsRelativePath = path.join("public", "render-props.json");
 
-    const command = `cd "${rootDir}" && npx remotion render src/GeneratedRoot.tsx GeneratedVideo "${outputPath}" --props="${propsRelativePath}" --public-dir=ui-generator/public --duration-in-frames=${durationInFrames}`;
+    const command = `npx remotion render app/preview/RenderRoot.tsx GeneratedVideo --props="${propsRelativePath}" --public-dir=public --duration-in-frames=${durationInFrames} "${outputPath}"`;
 
     console.log("Running command:", command);
     console.log("Working directory:", rootDir);

@@ -3,7 +3,7 @@ import { GoogleGenAI } from '@google/genai';
 
 export async function POST(req: Request) {
   try {
-    const { systemInstruction, prompt, apiKey, model = 'gemini-2.5-pro' } = await req.json();
+    const { systemInstruction, prompt, apiKey, model = 'gemini-3.1-pro-preview' } = await req.json();
 
     if (!prompt) {
       return NextResponse.json({ error: 'Prompt is required' }, { status: 400 });
@@ -34,7 +34,7 @@ export async function POST(req: Request) {
     else if (process.env.GEMINI_API_KEY) {
       const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY });
       const response = await ai.models.generateContent({
-        model: 'gemini-2.5-pro',
+        model: 'gemini-3.1-pro-preview',
         contents: prompt,
         config: {
           systemInstruction: systemInstruction,

@@ -1,0 +1,209 @@
+{
+  "metadata": {
+    "title": "US-Iran Peace Talks: The $2 Trillion Question",
+    "style": "taste",
+    "duration": 60,
+    "fps": 30,
+    "resolution": "1920x1080",
+    "topic": "Geopolitics / Energy",
+    "target_platform": "YouTube",
+    "created": "2026-04-12"
+  },
+  "script": [
+    {
+      "id": 1,
+      "time_start": 0,
+      "time_end": 5,
+      "archetype": "kinetic_typography",
+      "headline": "THE $2 TRILLION",
+      "subheadline": "question",
+      "transcript_text": "Six weeks ago, the world's most important waterway became a battlefield. Today, peace is on the table. But at what cost?",
+      "visual_description": "Dark screen. Text animates in with glitch effect. Then splits to reveal Strait of Hormuz on world map. Oil tanker silhouettes moving through the strait.",
+      "design_tokens": {
+        "background": "#0C0C0F",
+        "accent": "#3B82F6",
+        "typography": "Geist Sans"
+      },
+      "animation": {
+        "type": "text_scramble_reveal",
+        "duration": 1.5
+      }
+    },
+    {
+      "id": 2,
+      "time_start": 5,
+      "time_end": 12,
+      "archetype": "bento_grid",
+      "headline": "THE STAKES",
+      "data_points": [
+        { "label": "Global Oil Supply", "value": "20%", "trend": 0, "description": "of world oil passes through" },
+        { "label": "War Duration", "value": "42", "trend": 0, "description": "days of conflict" },
+        { "label": "Oil Price Spike", "value": "+47%", "trend": 47, "description": "since conflict began" },
+        { "label": "Vessels Affected", "value": "200+", "trend": 0, "description": "ships stranded" }
+      ],
+      "transcript_text": "The Straight of Hormuz moves twenty percent of the world's oil. Six weeks of war have driven prices up forty-seven percent and left over two hundred vessels stranded in the Gulf.",
+      "visual_description": "4-tile bento grid. Each tile has icon + large number + label. Tiles animate in with stagger.",
+      "design_tokens": {
+        "border_radius": 24,
+        "gap": 24,
+        "columns": 2
+      },
+      "animation": {
+        "type": "stagger_in",
+        "delay_each": 0.3
+      }
+    },
+    {
+      "id": 3,
+      "time_start": 12,
+      "time_end": 22,
+      "archetype": "editorial_timeline",
+      "headline": "THE TIMELINE",
+      "events": [
+        { "date": "Feb 28", "event": "War begins", "description": "US-Iran tensions escalate" },
+        { "date": "Mar 15", "event": "Strait closes", "description": "Iran blocks shipping" },
+        { "date": "Apr 8", "event": "Ceasefire announced", "description": "Deal struck in Islamabad" },
+        { "date": "Apr 9", "event": "Reopened briefly", "description": "Then Iran closes again" },
+        { "date": "Today", "event": "Live talks", "description": "Highest-level in 50 years" }
+      ],
+      "transcript_text": "It started on February twenty-eighth. By mid-March, Iran had blocked the strait entirely. Last week, a ceasefire was announced with great fanfare—then Iran reopened fire less than twenty-four hours later. The highest-level talks in fifty years are happening right now in Pakistan.",
+      "visual_description": "Horizontal timeline with nodes. Each node pulses when reached. Connecting line draws progressively.",
+      "design_tokens": {
+        "node_size": 16,
+        "line_color": "#3B82F6"
+      },
+      "animation": {
+        "type": "draw_line",
+        "typewriter_dates": true
+      }
+    },
+    {
+      "id": 4,
+      "time_start": 22,
+      "time_end": 32,
+      "archetype": "quote_pull",
+      "quote": "\"We will negotiate with our finger on the trigger.\"",
+      "attribution": "Fatemeh Mohajerani, Iranian Government Spokesperson",
+      "transcript_text": "The distrust is absolute. Iran's government spokesperson put it plainly: we will negotiate with our finger on the trigger. The Trump administration is demanding permanent nuclear guarantees. Iran wants war reparations, control of the strait, and asset releases worth an estimated two hundred billion dollars.",
+      "visual_description": "Large quote in center. Attribution below in lighter weight. Subtle pulsing glow around quote. Background has grain texture.",
+      "design_tokens": {
+        "font_size": 64,
+        "font_family": "Geist Sans"
+      },
+      "animation": {
+        "type": "reveal_word_by_word",
+        "pace": 80
+      }
+    },
+    {
+      "id": 5,
+      "time_start": 32,
+      "time_end": 42,
+      "archetype": "chart_sparkline",
+      "headline": "OIL PRICE CHAOS",
+      "data_source": "historical",
+      "chart_type": "area",
+      "transcript_text": "The economic toll has been brutal. Oil spiked forty-seven percent in weeks. Global inflation expectations have surged. Even if the strait reopens today, experts say the disruption will ripple for months.",
+      "visual_description": "Area chart showing price spike. Current price prominently displayed. 24h change indicator.",
+      "design_tokens": {
+        "chart_fill": "#3B82F630",
+        "chart_line": "#3B82F6",
+        "price_font": "JetBrains Mono"
+      },
+      "data_values": {
+        "pre_war": 72,
+        "peak": 106,
+        "current": 88,
+        "change_24h": -2.3
+      },
+      "animation": {
+        "type": "fill_area",
+        "duration": 3
+      }
+    },
+    {
+      "id": 6,
+      "time_start": 42,
+      "time_end": 52,
+      "archetype": "editorial_news",
+      "headline": "THE UKRAINE FACTOR",
+      "news_cards": [
+        { "title": "Britain: Ukraine can help secure Strait", "source": "Reuters", "date": "April 11" },
+        { "title": "200+ Ukrainian experts deployed to Middle East", "source": "British Minister", "date": "April 11" },
+        { "title": "Ukrainian drones downed Iran's Shaheds", "source": "Defense Official", "date": "April 10" }
+      ],
+      "transcript_text": "Here's an unexpected twist: Britain says Ukraine can help. Their drone technology—battle-tested against Russian attacks—could secure the strait. More than two hundred Ukrainian experts are already in the region after successfully downing Iran's long-range drones.",
+      "visual_description": "3-column news cards. Each card shows headline + source + date. Cards slide in sequentially.",
+      "design_tokens": {
+        "card_background": "#141418",
+        "card_border": "1px solid rgba(255,255,255,0.08)"
+      },
+      "animation": {
+        "type": "slide_in",
+        "direction": "up",
+        "stagger": 0.4
+      }
+    },
+    {
+      "id": 7,
+      "time_start": 52,
+      "time_end": 60,
+      "archetype": "kinetic_typography",
+      "headline": "THE WAIT CONTINUES",
+      "subheadline": "April 2026",
+      "transcript_text": "Vice President JD Vance and Iran's Foreign Minister Araghchi are meeting in Islamabad right now. Israel continues strikes on Lebanon. And the Strait remains closed. For World Brief, this is David Cohen tracking the latest. Subscribe for live updates.",
+      "visual_description": "Bold final statement. Date stamp in corner. Subscribe prompt with subtle animation.",
+      "design_tokens": {
+        "text_glow": true,
+        "glow_color": "#3B82F6"
+      },
+      "animation": {
+        "type": "text_reveal",
+        "subtitle_fade_in": 3
+      }
+    }
+  ],
+  "scene_summary": [
+    { "scene_id": 1, "duration_frames": 150, "main_visual": "Kinetic text + Map" },
+    { "scene_id": 2, "duration_frames": 210, "main_visual": "Data Bento Grid" },
+    { "scene_id": 3, "duration_frames": 300, "main_visual": "Timeline" },
+    { "scene_id": 4, "duration_frames": 300, "main_visual": "Quote Card" },
+    { "scene_id": 5, "duration_frames": 300, "main_visual": "Sparkline Chart" },
+    { "scene_id": 6, "duration_frames": 300, "main_visual": "News Cards" },
+    { "scene_id": 7, "duration_frames": 240, "main_visual": "Final Frame" }
+  ],
+  "total_duration_frames": 1800,
+  "design_system": {
+    "name": "Taste",
+    "settings": {
+      "DESIGN_VARIANCE": 7,
+      "MOTION_INTENSITY": 5,
+      "VISUAL_DENSITY": 5
+    },
+    "palette": {
+      "background": "#0C0C0F",
+      "surface": "#141418",
+      "primary": "#FAFAFA",
+      "secondary": "#A1A1AA",
+      "accent": "#3B82F6",
+      "accents": ["#3B82F6", "#10B981", "#F59E0B", "#EF4444"]
+    },
+    "typography": {
+      "headings": "Geist Sans, Outfit, sans-serif",
+      "body": "Geist Sans, Outfit, sans-serif",
+      "mono": "Geist Mono, JetBrains Mono, monospace"
+    }
+  },
+  "caption_settings": {
+    "show_captions": true,
+    "sticky_duration": "full",
+    "bottom_margin": 80,
+    "font_size": 32
+  },
+  "factual_sources": [
+    "Reuters: April 11, 2026 - UK Minister statement on Ukraine's role",
+    "Reuters: April 11, 2026 - Oil price data",
+    "Foreign Policy: April 10, 2026 - Ceasefire analysis",
+    "RTE News: April 11, 2026 - Pakistan talks coverage"
+  ]
+}

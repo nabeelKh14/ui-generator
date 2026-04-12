@@ -7,7 +7,8 @@ import { useEffect, useState } from "react";
 export const PlayerWrapper: React.FC<{
   audioFile: string;
   transcriptFile: string;
-}> = ({ audioFile, transcriptFile }) => {
+  style?: string;
+}> = ({ audioFile, transcriptFile, style = "taste" }) => {
   const [durationInFrames, setDurationInFrames] = useState<number | null>(null);
   const [transcriptData, setTranscriptData] = useState<any[] | null>(null);
 
@@ -43,7 +44,7 @@ export const PlayerWrapper: React.FC<{
     <div className="w-full aspect-video rounded-xl overflow-hidden mb-8 border border-gray-200 shadow-sm bg-black relative">
       <Player
         component={GeneratedVideo}
-        inputProps={{ audioFile, transcriptFile, transcriptData }}
+        inputProps={{ audioFile, transcriptFile, transcriptData, style }}
         durationInFrames={durationInFrames}
         fps={30}
         compositionWidth={1920}

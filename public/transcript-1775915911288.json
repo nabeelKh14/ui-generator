@@ -1,0 +1,884 @@
+[
+  {
+    "type": "word",
+    "text": "AI",
+    "start": 0.33,
+    "end": 0.58
+  },
+  {
+    "type": "word",
+    "text": "drama",
+    "start": 0.58,
+    "end": 0.91
+  },
+  {
+    "type": "word",
+    "text": "just",
+    "start": 0.91,
+    "end": 1.14
+  },
+  {
+    "type": "word",
+    "text": "got",
+    "start": 1.14,
+    "end": 1.35
+  },
+  {
+    "type": "word",
+    "text": "messy.",
+    "start": 1.35,
+    "end": 1.74
+  },
+  {
+    "type": "word",
+    "text": "Anthropic",
+    "start": 2.05,
+    "end": 2.6
+  },
+  {
+    "type": "word",
+    "text": "is",
+    "start": 2.6,
+    "end": 2.7
+  },
+  {
+    "type": "word",
+    "text": "reportedly",
+    "start": 2.7,
+    "end": 3.23
+  },
+  {
+    "type": "word",
+    "text": "accusing",
+    "start": 3.23,
+    "end": 3.63
+  },
+  {
+    "type": "word",
+    "text": "Minimax",
+    "start": 3.63,
+    "end": 4.11
+  },
+  {
+    "type": "word",
+    "text": "of",
+    "start": 4.11,
+    "end": 4.21
+  },
+  {
+    "type": "word",
+    "text": "improperly",
+    "start": 4.21,
+    "end": 4.7
+  },
+  {
+    "type": "word",
+    "text": "accessing",
+    "start": 4.7,
+    "end": 5.11
+  },
+  {
+    "type": "word",
+    "text": "its",
+    "start": 5.11,
+    "end": 5.27
+  },
+  {
+    "type": "word",
+    "text": "data",
+    "start": 5.27,
+    "end": 5.57
+  },
+  {
+    "type": "word",
+    "text": "using",
+    "start": 5.57,
+    "end": 5.86
+  },
+  {
+    "type": "word",
+    "text": "around",
+    "start": 5.86,
+    "end": 6.13
+  },
+  {
+    "type": "word",
+    "text": "24,000",
+    "start": 6.13,
+    "end": 6.78
+  },
+  {
+    "type": "word",
+    "text": "accounts.",
+    "start": 6.78,
+    "end": 7.35
+  },
+  {
+    "type": "word",
+    "text": "According",
+    "start": 8.08,
+    "end": 8.44
+  },
+  {
+    "type": "word",
+    "text": "to",
+    "start": 8.44,
+    "end": 8.56
+  },
+  {
+    "type": "word",
+    "text": "the",
+    "start": 8.56,
+    "end": 8.68
+  },
+  {
+    "type": "word",
+    "text": "claim,",
+    "start": 8.68,
+    "end": 9.1
+  },
+  {
+    "type": "word",
+    "text": "Anthropic",
+    "start": 9.29,
+    "end": 9.71
+  },
+  {
+    "type": "word",
+    "text": "says",
+    "start": 9.71,
+    "end": 9.98
+  },
+  {
+    "type": "word",
+    "text": "this",
+    "start": 9.98,
+    "end": 10.15
+  },
+  {
+    "type": "word",
+    "text": "wasn't",
+    "start": 10.15,
+    "end": 10.45
+  },
+  {
+    "type": "word",
+    "text": "normal",
+    "start": 10.45,
+    "end": 10.74
+  },
+  {
+    "type": "word",
+    "text": "usage.",
+    "start": 10.74,
+    "end": 11.23
+  },
+  {
+    "type": "word",
+    "text": "The",
+    "start": 11.45,
+    "end": 11.6
+  },
+  {
+    "type": "word",
+    "text": "allegation",
+    "start": 11.6,
+    "end": 12.18
+  },
+  {
+    "type": "word",
+    "text": "is",
+    "start": 12.18,
+    "end": 12.31
+  },
+  {
+    "type": "word",
+    "text": "that",
+    "start": 12.31,
+    "end": 12.49
+  },
+  {
+    "type": "word",
+    "text": "a",
+    "start": 12.49,
+    "end": 12.55
+  },
+  {
+    "type": "word",
+    "text": "huge",
+    "start": 12.55,
+    "end": 12.8
+  },
+  {
+    "type": "word",
+    "text": "number",
+    "start": 12.8,
+    "end": 13.04
+  },
+  {
+    "type": "word",
+    "text": "of",
+    "start": 13.04,
+    "end": 13.12
+  },
+  {
+    "type": "word",
+    "text": "accounts",
+    "start": 13.12,
+    "end": 13.51
+  },
+  {
+    "type": "word",
+    "text": "may",
+    "start": 13.51,
+    "end": 13.68
+  },
+  {
+    "type": "word",
+    "text": "have",
+    "start": 13.68,
+    "end": 13.82
+  },
+  {
+    "type": "word",
+    "text": "been",
+    "start": 13.82,
+    "end": 13.97
+  },
+  {
+    "type": "word",
+    "text": "used",
+    "start": 13.97,
+    "end": 14.19
+  },
+  {
+    "type": "word",
+    "text": "to",
+    "start": 14.19,
+    "end": 14.28
+  },
+  {
+    "type": "word",
+    "text": "pull",
+    "start": 14.28,
+    "end": 14.52
+  },
+  {
+    "type": "word",
+    "text": "large",
+    "start": 14.52,
+    "end": 14.77
+  },
+  {
+    "type": "word",
+    "text": "amounts",
+    "start": 14.77,
+    "end": 15.08
+  },
+  {
+    "type": "word",
+    "text": "of",
+    "start": 15.08,
+    "end": 15.17
+  },
+  {
+    "type": "word",
+    "text": "data",
+    "start": 15.17,
+    "end": 15.43
+  },
+  {
+    "type": "word",
+    "text": "at",
+    "start": 15.43,
+    "end": 15.58
+  },
+  {
+    "type": "word",
+    "text": "scale,",
+    "start": 15.58,
+    "end": 16.03
+  },
+  {
+    "type": "word",
+    "text": "possibly",
+    "start": 16.19,
+    "end": 16.57
+  },
+  {
+    "type": "word",
+    "text": "to",
+    "start": 16.57,
+    "end": 16.65
+  },
+  {
+    "type": "word",
+    "text": "study",
+    "start": 16.65,
+    "end": 16.96
+  },
+  {
+    "type": "word",
+    "text": "or",
+    "start": 16.96,
+    "end": 17.06
+  },
+  {
+    "type": "word",
+    "text": "replicate",
+    "start": 17.06,
+    "end": 17.52
+  },
+  {
+    "type": "word",
+    "text": "model",
+    "start": 17.52,
+    "end": 17.85
+  },
+  {
+    "type": "word",
+    "text": "behavior.",
+    "start": 17.85,
+    "end": 18.4
+  },
+  {
+    "type": "word",
+    "text": "Anthropic's",
+    "start": 18.84,
+    "end": 19.38
+  },
+  {
+    "type": "word",
+    "text": "core",
+    "start": 19.38,
+    "end": 19.64
+  },
+  {
+    "type": "word",
+    "text": "argument",
+    "start": 19.64,
+    "end": 20.08
+  },
+  {
+    "type": "word",
+    "text": "is",
+    "start": 20.08,
+    "end": 20.21
+  },
+  {
+    "type": "word",
+    "text": "simple.",
+    "start": 20.21,
+    "end": 20.67
+  },
+  {
+    "type": "word",
+    "text": "If",
+    "start": 20.84,
+    "end": 20.97
+  },
+  {
+    "type": "word",
+    "text": "a",
+    "start": 20.97,
+    "end": 21.03
+  },
+  {
+    "type": "word",
+    "text": "company",
+    "start": 21.03,
+    "end": 21.41
+  },
+  {
+    "type": "word",
+    "text": "used",
+    "start": 21.41,
+    "end": 21.62
+  },
+  {
+    "type": "word",
+    "text": "thousands",
+    "start": 21.62,
+    "end": 21.99
+  },
+  {
+    "type": "word",
+    "text": "of",
+    "start": 21.99,
+    "end": 22.09
+  },
+  {
+    "type": "word",
+    "text": "accounts",
+    "start": 22.09,
+    "end": 22.5
+  },
+  {
+    "type": "word",
+    "text": "to",
+    "start": 22.5,
+    "end": 22.61
+  },
+  {
+    "type": "word",
+    "text": "get",
+    "start": 22.61,
+    "end": 22.79
+  },
+  {
+    "type": "word",
+    "text": "around",
+    "start": 22.79,
+    "end": 23.03
+  },
+  {
+    "type": "word",
+    "text": "limits,",
+    "start": 23.03,
+    "end": 23.4
+  },
+  {
+    "type": "word",
+    "text": "that",
+    "start": 23.59,
+    "end": 23.77
+  },
+  {
+    "type": "word",
+    "text": "could",
+    "start": 23.77,
+    "end": 23.94
+  },
+  {
+    "type": "word",
+    "text": "look",
+    "start": 23.94,
+    "end": 24.12
+  },
+  {
+    "type": "word",
+    "text": "less",
+    "start": 24.12,
+    "end": 24.39
+  },
+  {
+    "type": "word",
+    "text": "like",
+    "start": 24.39,
+    "end": 24.58
+  },
+  {
+    "type": "word",
+    "text": "regular",
+    "start": 24.58,
+    "end": 24.93
+  },
+  {
+    "type": "word",
+    "text": "customer",
+    "start": 24.93,
+    "end": 25.32
+  },
+  {
+    "type": "word",
+    "text": "activity",
+    "start": 25.32,
+    "end": 25.86
+  },
+  {
+    "type": "word",
+    "text": "and",
+    "start": 25.96,
+    "end": 26.1
+  },
+  {
+    "type": "word",
+    "text": "more",
+    "start": 26.1,
+    "end": 26.31
+  },
+  {
+    "type": "word",
+    "text": "like",
+    "start": 26.31,
+    "end": 26.47
+  },
+  {
+    "type": "word",
+    "text": "systematic",
+    "start": 26.47,
+    "end": 27.06
+  },
+  {
+    "type": "word",
+    "text": "extraction.",
+    "start": 27.06,
+    "end": 27.68
+  },
+  {
+    "type": "word",
+    "text": "But",
+    "start": 28.09,
+    "end": 28.25
+  },
+  {
+    "type": "word",
+    "text": "here's",
+    "start": 28.25,
+    "end": 28.42
+  },
+  {
+    "type": "word",
+    "text": "the",
+    "start": 28.42,
+    "end": 28.53
+  },
+  {
+    "type": "word",
+    "text": "important",
+    "start": 28.53,
+    "end": 28.97
+  },
+  {
+    "type": "word",
+    "text": "part.",
+    "start": 28.97,
+    "end": 29.31
+  },
+  {
+    "type": "word",
+    "text": "These",
+    "start": 29.56,
+    "end": 29.77
+  },
+  {
+    "type": "word",
+    "text": "are",
+    "start": 29.77,
+    "end": 29.93
+  },
+  {
+    "type": "word",
+    "text": "allegations,",
+    "start": 29.93,
+    "end": 30.68
+  },
+  {
+    "type": "word",
+    "text": "not",
+    "start": 30.87,
+    "end": 31.08
+  },
+  {
+    "type": "word",
+    "text": "proven",
+    "start": 31.08,
+    "end": 31.43
+  },
+  {
+    "type": "word",
+    "text": "facts.",
+    "start": 31.43,
+    "end": 31.95
+  },
+  {
+    "type": "word",
+    "text": "Unless",
+    "start": 32.61,
+    "end": 32.96
+  },
+  {
+    "type": "word",
+    "text": "evidence",
+    "start": 32.96,
+    "end": 33.35
+  },
+  {
+    "type": "word",
+    "text": "is",
+    "start": 33.35,
+    "end": 33.45
+  },
+  {
+    "type": "word",
+    "text": "made",
+    "start": 33.45,
+    "end": 33.68
+  },
+  {
+    "type": "word",
+    "text": "public",
+    "start": 33.68,
+    "end": 34.05
+  },
+  {
+    "type": "word",
+    "text": "or",
+    "start": 34.05,
+    "end": 34.19
+  },
+  {
+    "type": "word",
+    "text": "a",
+    "start": 34.19,
+    "end": 34.25
+  },
+  {
+    "type": "word",
+    "text": "court",
+    "start": 34.25,
+    "end": 34.55
+  },
+  {
+    "type": "word",
+    "text": "confirms",
+    "start": 34.55,
+    "end": 35.04
+  },
+  {
+    "type": "word",
+    "text": "it,",
+    "start": 35.04,
+    "end": 35.18
+  },
+  {
+    "type": "word",
+    "text": "we",
+    "start": 35.43,
+    "end": 35.59
+  },
+  {
+    "type": "word",
+    "text": "should",
+    "start": 35.59,
+    "end": 35.79
+  },
+  {
+    "type": "word",
+    "text": "treat",
+    "start": 35.79,
+    "end": 36.03
+  },
+  {
+    "type": "word",
+    "text": "the",
+    "start": 36.03,
+    "end": 36.12
+  },
+  {
+    "type": "word",
+    "text": "story",
+    "start": 36.12,
+    "end": 36.46
+  },
+  {
+    "type": "word",
+    "text": "as",
+    "start": 36.46,
+    "end": 36.63
+  },
+  {
+    "type": "word",
+    "text": "an",
+    "start": 36.63,
+    "end": 36.73
+  },
+  {
+    "type": "word",
+    "text": "ongoing",
+    "start": 36.73,
+    "end": 37.16
+  },
+  {
+    "type": "word",
+    "text": "dispute,",
+    "start": 37.16,
+    "end": 37.7
+  },
+  {
+    "type": "word",
+    "text": "not",
+    "start": 37.9,
+    "end": 38.07
+  },
+  {
+    "type": "word",
+    "text": "a",
+    "start": 38.07,
+    "end": 38.13
+  },
+  {
+    "type": "word",
+    "text": "settled",
+    "start": 38.13,
+    "end": 38.48
+  },
+  {
+    "type": "word",
+    "text": "case.",
+    "start": 38.48,
+    "end": 38.86
+  },
+  {
+    "type": "word",
+    "text": "If",
+    "start": 39.88,
+    "end": 40.06
+  },
+  {
+    "type": "word",
+    "text": "true,",
+    "start": 40.06,
+    "end": 40.4
+  },
+  {
+    "type": "word",
+    "text": "this",
+    "start": 40.58,
+    "end": 40.79
+  },
+  {
+    "type": "word",
+    "text": "could",
+    "start": 40.79,
+    "end": 40.96
+  },
+  {
+    "type": "word",
+    "text": "become",
+    "start": 40.96,
+    "end": 41.25
+  },
+  {
+    "type": "word",
+    "text": "a",
+    "start": 41.25,
+    "end": 41.31
+  },
+  {
+    "type": "word",
+    "text": "major",
+    "start": 41.31,
+    "end": 41.6
+  },
+  {
+    "type": "word",
+    "text": "test",
+    "start": 41.6,
+    "end": 41.9
+  },
+  {
+    "type": "word",
+    "text": "for",
+    "start": 41.9,
+    "end": 42.04
+  },
+  {
+    "type": "word",
+    "text": "how",
+    "start": 42.04,
+    "end": 42.23
+  },
+  {
+    "type": "word",
+    "text": "AI",
+    "start": 42.23,
+    "end": 42.48
+  },
+  {
+    "type": "word",
+    "text": "companies",
+    "start": 42.48,
+    "end": 42.92
+  },
+  {
+    "type": "word",
+    "text": "protect",
+    "start": 42.92,
+    "end": 43.31
+  },
+  {
+    "type": "word",
+    "text": "model",
+    "start": 43.31,
+    "end": 43.6
+  },
+  {
+    "type": "word",
+    "text": "outputs,",
+    "start": 43.6,
+    "end": 44.17
+  },
+  {
+    "type": "word",
+    "text": "enforce",
+    "start": 44.37,
+    "end": 44.71
+  },
+  {
+    "type": "word",
+    "text": "terms",
+    "start": 44.71,
+    "end": 44.97
+  },
+  {
+    "type": "word",
+    "text": "of",
+    "start": 44.97,
+    "end": 45.08
+  },
+  {
+    "type": "word",
+    "text": "service",
+    "start": 45.08,
+    "end": 45.5
+  },
+  {
+    "type": "word",
+    "text": "and",
+    "start": 45.5,
+    "end": 45.65
+  },
+  {
+    "type": "word",
+    "text": "define",
+    "start": 45.65,
+    "end": 46.01
+  },
+  {
+    "type": "word",
+    "text": "data",
+    "start": 46.01,
+    "end": 46.29
+  },
+  {
+    "type": "word",
+    "text": "theft",
+    "start": 46.29,
+    "end": 46.59
+  },
+  {
+    "type": "word",
+    "text": "in",
+    "start": 46.59,
+    "end": 46.7
+  },
+  {
+    "type": "word",
+    "text": "the",
+    "start": 46.7,
+    "end": 46.81
+  },
+  {
+    "type": "word",
+    "text": "AI",
+    "start": 46.81,
+    "end": 47.05
+  },
+  {
+    "type": "word",
+    "text": "era.",
+    "start": 47.05,
+    "end": 47.45
+  }
+]

@@ -196,7 +196,7 @@ Return ONLY valid JSON matching this schema. Do not include any markdown formatt
 `;
 
     const response = await ai.models.generateContent({
-      model: "gemini-2.5-pro",
+      model: "gemini-3.1-pro-preview",
       contents: userPrompt,
       config: {
         temperature: 0.3,

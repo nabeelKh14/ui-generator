@@ -38,7 +38,7 @@ CRITICAL REQUIREMENT 2: VISUALS
 - DO NOT use @remotion/skia, @remotion/transitions, or @react-three/fiber. They are not installed.
 - Use standard React components, CSS, and basic Remotion primitives (Sequence, AbsoluteFill, Img, interpolate).
 - Implement stylized captioning similar to \`remotion-subtitles\` by parsing the transcript data and rendering text dynamically using \`Sequence\` and \`interpolate\`.
-- \`transcriptFile\` is a URL to the JSON file (e.g. "transcript-123.json"). You MUST fetch it inside \`GeneratedVideo\` using \`useEffect\` (and use \`delayRender\`/\`continueRender\` from \`remotion\` so it waits for the data). 
+- \`transcriptFile\` is a URL to the JSON file (e.g. "transcript-123.json"). The component MUST accept \`transcriptData?: any[]\` in its props. If \`transcriptData\` is passed via props, use it directly (with \`useState\` and \`continueRender\`). ONLY fetch \`transcriptFile\` if \`transcriptData\` is not provided.
 - The JSON transcript is an array of objects: \`[{ start: number, end: number, text: string }]\`.
 - VERY IMPORTANT: Remotion's \`interpolate()\` ONLY accepts numbers! NEVER pass arrays of color strings (e.g. \`['#FFF', '#000']\`) to \`interpolate\`. If you need to interpolate colors, interpolate between 0 and 1, then conditionally select the color (e.g. \`const c = val > 0.5 ? '#FFF' : '#000'\`).
 - Ensure each scene is broken down modularly inside the main component so we can edit it later scene-by-scene.
@@ -65,14 +65,14 @@ CRITICAL REQUIREMENT 4: SCENE-BY-SCENE AUTONOMY
 Also import Audio, useCurrentFrame, useVideoConfig, interpolate, staticFile, Sequence from 'remotion'.
 
 Export your component as:
-export const GeneratedVideo: React.FC<{ audioFile: string; transcriptFile: string }> = ({ audioFile, transcriptFile }) => { ... }
+export const GeneratedVideo: React.FC<{ audioFile: string; transcriptFile: string; transcriptData?: any[] }> = ({ audioFile, transcriptFile, transcriptData }) => { ... }
 
 VERY IMPORTANT: You MUST include "use client"; at the very top of the generated code!
 Return ONLY the raw React code. DO NOT wrap it in markdown code blocks (\`\`\`). Do NOT include any conversational text like "Here is the code".
     `;
 
     const response = await ai.models.generateContent({
-      model: 'gemini-2.5-pro',
+      model: 'gemini-3.1-pro-preview',
       contents: userPrompt,
       config: {
         systemInstruction: systemPrompt,

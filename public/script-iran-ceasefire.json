@@ -1,0 +1,101 @@
+{
+  "title": "The Iran Ceasefire: Inside the谈判",
+  "style": "taste",
+  "duration": 60,
+  "topic": "US-Iran Peace Talks",
+  "script": [
+    {
+      "time": "0-3s",
+      "scene": "intro",
+      "archetype": "kinetic_typography",
+      "headline": "THE STRAIT OF HORIZON",
+      "visual": "Map of Middle East with Strait of Hormuz highlighted"
+    },
+    {
+      "time": "3-12s",
+      "scene": "context",
+      "archetype": "bento_grid",
+      "data": [
+        { "label": "Oil Through Strait", "value": "20%", "subtext": "World's oil supply" },
+        { "label": "War Duration", "value": "6 WEEKS", "subtext": "Conflict timeline" },
+        { "label": "Ceasefire", "value": "AGREED", "subtext": "April 2026" }
+      ]
+    },
+    {
+      "time": "12-24s",
+      "scene": "negotiations",
+      "archetype": "data_card",
+      "headline": "PAKISTAN MEDIATION",
+      "key_facts": "Highest-level US-Iran talks in 50 years. Vice President JD Vance, envoy Steve Witkoff, and Jared Kushner in Islamabad.",
+      "visual": "Diplomatic meeting graphic"
+    },
+    {
+      "time": "24-36s",
+      "scene": "ukraine_connection",
+      "archetype": "chart_sparkline",
+      "topic": "Ukraine's Role",
+      "data_context": "Britain says Ukraine can use drone tech to help secure Strait. 200+ experts deployed to Middle East.",
+      "visual": "Drone technology iconography"
+    },
+    {
+      "time": "36-48s",
+      "scene": "obstacles",
+      "archetype": "kinetic_typography",
+      "headlines": [
+        "ISRAEL STRIKES HEZBOLLAH",
+        "IRAN DEMANDS WAR REPARATIONS",
+        "STRAIT CLOSED—AGAIN"
+      ],
+      "visual": "Breaking news wire aesthetic"
+    },
+    {
+      "time": "48-60s",
+      "scene": "outro",
+      "archetype": "kinetic_typography",
+      "headline": "THE WAIT CONTINUES",
+      "visual": "Countdown timer graphic"
+    }
+  ],
+  "transcript": [
+    { "text": "In the highest stakes diplomacy in half a century", "start": 0.5, "end": 2.5 },
+    { "text": "America and Iran meet face to face", "start": 2.7, "end": 4.5 },
+    { "text": "Not in Geneva, not in Vienna, but in Islamabad", "start": 4.7, "end": 7.0 },
+    { "text": "The prize? Control of the Strait of Hormuz", "start": 7.2, "end": 9.5 },
+    { "text": "A waterway movin twenty percent of the world's oil", "start": 9.7, "end": 12.0 },
+    { "text": "Six weeks of war have sent prices soaring", "start": 12.5, "end": 14.5 },
+    { "text": "Now a ceasefire is on the table", "start": 14.7, "end": 16.5 },
+    { "text": "But Israel keeps bombing Lebanon", "start": 17.0, "end": 19.0 },
+    { "text": "And Iran says the deal is already broken", "start": 19.5, "end": 22.0 },
+    { "text": "Here's what's at stake", "start": 22.5, "end": 24.0 },
+    { "text": "Ukrainian drone experts could help secure the Strait", "start": 24.5, "end": 27.0 },
+    { "text": "Britain says their technology is among the best", "start": 27.5, "end": 30.0 },
+    { "text": "The Gulf states want shipping lanes reopened", "start": 30.5, "end": 33.0 },
+    { "text": "Iran wants war reparations and control of the waterway", "start": 33.5, "end": 36.5 },
+    { "text": "America wants nuclear guarantees", "start": 37.0, "end": 39.0 },
+    { "text": "And Trump has threatened to bomb Iranian infrastructure", "start": 39.5, "end": 42.5 },
+    { "text": "Less than twenty-four hours after the ceasefire", "start": 43.0, "end": 45.5 },
+    { "text": "Iran reportedly closed the Strait again", "start": 45.7, "end": 48.0 },
+    { "text": "We will negotiate with our finger on the trigger", "start": 48.5, "end": 51.0 },
+    { "text": "says Iran's government spokesperson", "start": 51.2, "end": 53.0 },
+    { "text": "The world's watching", "start": 53.5, "end": 55.0 },
+    { "text": "This story is far from over", "start": 55.2, "end": 57.5 },
+    { "text": "For World Brief, I'm tracking the latest", "start": 57.7, "end": 60.0 }
+  ],
+  "data_sources": [
+    { "type": "news", "query": "US Iran Pakistan peace talks", "fetched": true },
+    { "type": "news", "query": "Strait of Hormuz oil", "fetched": true }
+  ],
+  "visual_elements": {
+    "map_data": {
+      "highlight": "strait_of_hormuz",
+      "countries": ["Iran", "Pakistan", "Saudi Arabia", "UAE", "Oman"]
+    },
+    "timeline": {
+      "feb_28": "War begins",
+      "mar_1": "US strikes Iran",
+      "apr_8": "Ceasefire announced",
+      "apr_9": "Strait reopens briefly",
+      "apr_11": "Peace talks in Pakistan"
+    }
+  }
+}

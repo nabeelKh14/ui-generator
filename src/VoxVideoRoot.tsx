@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState, useMemo } from "react";
 import {
   AbsoluteFill,
   Audio,
@@ -10,6 +10,7 @@ import {
   interpolate,
   useCurrentFrame,
   useVideoConfig,
+  registerRoot,
 } from "remotion";
 import {
   VoxAnimatedBackground,
@@ -74,27 +75,68 @@ const Scene: React.FC<{
 
 export const VoxVideo: React.FC<{
   audioFile?: string;
-  transcriptFile?: string;
+  transcriptData?: Array<{ text: string; start: number; end: number }>;
   fps?: number;
 }> = (props) => {
-  const { audioFile, transcriptFile } = props;
+  const { audioFile, transcriptData } = props;
   const [handle] = useState(() => delayRender());
 
   useEffect(() => {
-    if (transcriptFile) {
-      fetch(transcriptFile)
-        .then((res) => res.json())
-        .then(() => continueRender(handle))
-        .catch((err) => {
-          console.error("Error loading transcript:", err);
-          continueRender(handle);
-        });
-    } else {
-      continueRender(handle);
-    }
-  }, [transcriptFile, handle]);
+    if (transcriptData) continueRender(handle);
+  }, [transcriptData, handle]);
 
-  const scenes = [
+  const scenes = useMemo(() => {
+    if (!transcriptData || transcriptData.length === 0) return [];
+
+    const words = transcriptData.filter((w: any) => w.text);
+    const totalDuration = words[words.length - 1]?.end || 10;
+
+    const groupedScenes: Array<{
+      start: number;
+      duration: number;
+      component: React.FC<any>;
+      props: Record<string, any>;
+    }> = [];
+
+    let currentWordIndex = 0;
+    let sceneStartTime = 0;
+
+    while (currentWordIndex < words.length) {
+      const cluster: typeof words = [];
+      const clusterStart = words[currentWordIndex].start;
+
+      for (let i = currentWordIndex; i < Math.min(currentWordIndex + 8, words.length); i++) {
+        const w = words[i];
+        if (w.start - clusterStart < 3) {
+          cluster.push(w);
+        } else break;
+      }
+
+      if (cluster.length === 0) break;
+
+      const text = cluster.map(w => w.text).join(" ");
+      const endTime = cluster[cluster.length - 1].end;
+
+      groupedScenes.push({
+        start: sceneStartTime,
+        duration: endTime - sceneStartTime,
+        component: VoxTitleWithAnimation,
+        props: { mainText: text.toUpperCase(), from: sceneStartTime, bgVariant: "aurora" as const },
+      });
+
+      currentWordIndex += cluster.length;
+      sceneStartTime = endTime + 0.5;
+      if (currentWordIndex >= words.length) break;
+    }
+
+    if (groupedScenes.length > 0) {
+      groupedScenes[groupedScenes.length - 1].props.subText = " continues...";
+    }
+
+    return groupedScenes;
+  }, [transcriptData]);
+
+  const fallbackScenes = [
     {
       start: 2,
       duration: 5,
@@ -179,10 +221,12 @@ export const VoxVideo: React.FC<{
     },
   ];
 
+  const finalScenes = scenes.length > 0 ? scenes : fallbackScenes;
+
   return (
     <AbsoluteFill style={{ backgroundColor: VOX_COLORS.background }}>
       {audioFile && <Audio src={staticFile(audioFile)} />}
-      {scenes.map((scene, index) => (
+      {finalScenes.map((scene, index) => (
         <Scene key={index} {...scene} />
       ))}
     </AbsoluteFill>
@@ -203,5 +247,7 @@ export const VoxVideoRoot: React.FC = () => {
     </>
   );
 };
+
+registerRoot(() => <VoxVideoRoot />);
 
 export default VoxVideoRoot;

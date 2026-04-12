@@ -3,6 +3,7 @@ import React, { useEffect, useState, useRef } from "react";
 import {
   AbsoluteFill,
   Audio,
+  Composition,
   continueRender,
   delayRender,
   useCurrentFrame,
@@ -10,6 +11,7 @@ import {
   Sequence,
   staticFile,
   interpolate,
+  registerRoot,
 } from "remotion";
 import {
   VoxAnimatedBackground,
@@ -619,3 +621,20 @@ export const GeneratedVideo: React.FC<{
     </AbsoluteFill>
   );
 };
+
+export const VoxVideoRoot: React.FC = () => {
+  return (
+    <>
+      <Composition
+        id="GeneratedVideo"
+        component={GeneratedVideo}
+        durationInFrames={1800}
+        fps={30}
+        width={1920}
+        height={1080}
+      />
+    </>
+  );
+};
+
+registerRoot(() => <VoxVideoRoot />);

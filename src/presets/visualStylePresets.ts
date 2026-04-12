@@ -161,17 +161,17 @@ export const visualStylePresets: Record<string, StylePreset> = {
     caption_style: "minimal_bottom",
     emphasis_style: "color_highlight"
   },
-  startup_launch: {
-    palette: { background: "#111111", primary: "#ffffff", secondary: "#a1a1aa", accents: ["#f43f5e", "#8b5cf6"] },
-    typography: { heading: "Clash Display", body: "Satoshi", style: "bold_display" },
-    motion_style: "spring_bouncy",
-    transition_style: "harsh_cut",
-    chart_style: "glassmorphism_3d",
-    shape_language: "heavy_rounded",
-    texture_usage: "subtle_noise",
-    ui_treatment: "abstract_wireframe",
-    policy_3d: "hero_moments",
-    caption_style: "bold_center",
-    emphasis_style: "scale_pop"
+  gay_ishaan: {
+    palette: { background: "#080808", primary: "#F0EDE6", secondary: "#555555", accents: ["#E3120B", "#0033FF", "#4DFF6E"] },
+    typography: { heading: "Syne", body: "Syne", style: "high_contrast_broadcast" },
+    motion_style: "dash_and_grow",
+    transition_style: "staggered_fade",
+    chart_style: "terminal_dark_high_contrast",
+    shape_language: "sharp_edges_with_stroke",
+    texture_usage: "none",
+    ui_treatment: "broadcast_documentary",
+    policy_3d: "avoid",
+    caption_style: "minimal_bottom",
+    emphasis_style: "color_highlight"
   }
 };

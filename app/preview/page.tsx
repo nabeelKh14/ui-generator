@@ -1,12 +1,14 @@
-import Link from 'next/link';
-import { PlayerWrapper } from './PlayerWrapper';
-import { RenderButton } from './RenderButton';
-import { VideoDropdown } from './VideoDropdown';
+import Link from "next/link";
+import { PlayerWrapper } from "./PlayerWrapper";
+import { RenderButton } from "./RenderButton";
+import { VideoDropdown } from "./VideoDropdown";
+import { StyleSelector } from "./StyleSelector";
 
-export default async function Preview({ searchParams }: { searchParams: Promise<{ audio?: string; transcript?: string }> }) {
+export default async function Preview({ searchParams }: { searchParams: Promise<{ audio?: string; transcript?: string; style?: string }> }) {
   const params = await searchParams;
   const audio = params.audio;
   const transcript = params.transcript;
+  const style = params.style || "taste";
 
   return (
     <div className="min-h-screen bg-[#08080a] text-[#eae8e0] font-mono flex flex-col items-center">
@@ -19,7 +21,7 @@ export default async function Preview({ searchParams }: { searchParams: Promise<
             </button>
           </Link>
           {audio && transcript && (
-             <RenderButton audioFile={audio} transcriptFile={transcript} />
+            <RenderButton audioFile={audio} transcriptFile={transcript} />
           )}
         </div>
       </div>
@@ -35,7 +37,7 @@ export default async function Preview({ searchParams }: { searchParams: Promise<
               <div className="flex flex-col gap-3">
                 <div className="p-3 border border-[#35353f] bg-[#15151a] rounded">
                   <div className="text-[10px] text-[#58565e] uppercase mb-1">Global Style</div>
-                  <div className="text-xs">Theme: Dark Mode (Broadcast)</div>
+                  <div className="text-xs">Theme: {style.charAt(0).toUpperCase() + style.slice(1)}</div>
                 </div>
                 <div className="p-3 border border-[#35353f] bg-[#15151a] rounded">
                   <div className="text-[10px] text-[#58565e] uppercase mb-1">Active Assets</div>
@@ -59,7 +61,7 @@ export default async function Preview({ searchParams }: { searchParams: Promise<
         <div className="flex-1 p-8 flex flex-col items-center justify-center bg-[#08080a]">
           {audio && transcript ? (
             <div className="w-full max-w-4xl shadow-2xl shadow-[#f2c441]/5 border border-[#35353f] rounded overflow-hidden">
-               <PlayerWrapper audioFile={audio} transcriptFile={transcript} />
+               <PlayerWrapper audioFile={audio} transcriptFile={transcript} style={style} />
             </div>
           ) : (
             <div className="aspect-video w-full max-w-3xl border border-dashed border-[#35353f] rounded-xl mb-8 flex items-center justify-center text-[#58565e]">

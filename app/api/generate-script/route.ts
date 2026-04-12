@@ -48,7 +48,7 @@ The script should be plain text, natural, engaging, and ready to be read by a te
     }
 
     const response = await ai.models.generateContent({
-      model: 'gemini-2.5-pro',
+      model: 'gemini-3.1-pro-preview',
       contents: [{ role: 'user', parts }],
     });
 

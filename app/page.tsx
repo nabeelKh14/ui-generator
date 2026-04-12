@@ -51,6 +51,7 @@ export default function Page() {
     { id: "futuristic_ai", name: "Futuristic AI" },
     { id: "consulting_infographic", name: "Consulting Clean" },
     { id: "startup_launch", name: "Startup Launch" },
+    { id: "gay_ishaan", name: "gay ishaan" },
   ];
 
   // Pipeline Agents
