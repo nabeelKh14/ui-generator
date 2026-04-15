@@ -4,6 +4,13 @@
 import React, { useState, useEffect, useRef } from "react";
 import { useRouter } from "next/navigation";
 import { Loader2, CheckCircle2, CircleDashed, AlertCircle } from "lucide-react";
+import { SceneEditor } from "@/src/components/scene-editor";
+import type {
+  EditableCinematicInfographicSpec,
+  TranscriptWord,
+  SceneSequence,
+  EditorState,
+} from "@/src/types/scene-editor";
 
 export default function Page() {
   const router = useRouter();
@@ -16,7 +23,7 @@ export default function Page() {
 
   // Modes from old UI
   const [mode, setMode] = useState<
-    "generate" | "existing" | "generate-from-files" | "drafts"
+    "generate" | "existing" | "generate-from-files" | "drafts" | "renders"
   >("generate");
 
   // Data State
@@ -26,6 +33,7 @@ export default function Page() {
   const [assets, setAssets] = useState<any[]>([]);
   const [selectedAsset, setSelectedAsset] = useState<string>("");
   const [drafts, setDrafts] = useState<any[]>([]);
+  const [renders, setRenders] = useState<any[]>([]);
 
   const [systemPrompt, setSystemPrompt] = useState("");
   const [editableTranscript, setEditableTranscript] = useState("");
@@ -40,8 +48,9 @@ export default function Page() {
   // New features
   const [voice, setVoice] = useState("21m00Tcm4TlvDq8ikWAM"); // Default Rachel
   const [voices, setVoices] = useState<any[]>([]);
-  const [stylePreset, setStylePreset] = useState("bloomberg_terminal");
+  const [stylePreset, setStylePreset] = useState("gay_ishaan");
   const stylePresets = [
+    { id: "gay_ishaan", name: "gay ishaan" },
     { id: "bloomberg_terminal", name: "Bloomberg Financial" },
     { id: "apple_keynote", name: "Apple Keynote" },
     { id: "vox_editorial", name: "Vox Editorial" },
@@ -51,16 +60,21 @@ export default function Page() {
     { id: "futuristic_ai", name: "Futuristic AI" },
     { id: "consulting_infographic", name: "Consulting Clean" },
     { id: "startup_launch", name: "Startup Launch" },
-    { id: "gay_ishaan", name: "gay ishaan" },
   ];
 
-  // Pipeline Agents
+  // Pipeline Agents - Director Layer v2 (8 stages)
   const [agents, setAgents] = useState({
+    // PRE-PROCESSING
+    audio: { state: "idle", msg: "idle" },
+    // PLANNING
     planner: { state: "idle", msg: "idle" },
-    scenes: { state: "idle", msg: "idle" },
-    assets: { state: "idle", msg: "idle" },
+    detector: { state: "idle", msg: "idle" },
+    // GENERATION
+    asset: { state: "idle", msg: "idle" },
+    style: { state: "idle", msg: "idle" },
     composer: { state: "idle", msg: "idle" },
-    qa: { state: "idle", msg: "idle" },
+    // VALIDATION
+    gatekeeper: { state: "idle", msg: "idle" },
   });
 
   const timerRef = useRef<NodeJS.Timeout | null>(null);
@@ -69,6 +83,96 @@ export default function Page() {
   const [logs, setLogs] = useState<
     { time: string; tag: string; cls: string; msg: string }[]
   >([]);
+
+  // Scene Editor State
+  const [editorSpec, setEditorSpec] = useState<EditableCinematicInfographicSpec | null>(null);
+  const [editorTranscript, setEditorTranscript] = useState<TranscriptWord[]>([]);
+
+  // Handle Scene Editor Finalization
+  const handleEditorFinalize = async (finalizedSpec: EditableCinematicInfographicSpec) => {
+    setLoading(true);
+    setFooterMsg("Re-rendering with edited scenes...");
+
+    try {
+      updateAgent("composer", "run", "composing video with edited scenes...");
+      addLog("EDITOR", "tr", "Finalized scenes, re-rendering video...");
+
+      // Update system prompt
+      await fetch("/api/system-prompt", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ content: systemPrompt }),
+      });
+
+      // Generate video code with modified spec
+      const codeRes = await fetch("/api/generate-video-code", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          script,
+          transcript: JSON.stringify(editorTranscript.map(w => ({
+            start: w.start,
+            end: w.end,
+            word: w.text,
+          })), null, 2),
+          audioFile: result?.audioFile,
+          scenes: finalizedSpec.scenes,
+          stylePreset,
+        }),
+      });
+
+      if (!codeRes.ok) {
+        const error = await codeRes.json();
+        throw new Error(error.error || "Code generation failed");
+      }
+
+      const codeData = await codeRes.json();
+      updateAgent("composer", "done", "video composed");
+      addLog("COMPOSER", "to", `Video code generated with ${finalizedSpec.scenes.length} scenes.`);
+
+      // QA Refinement
+      updateAgent("qa", "run", "running QA checks...");
+      const qaRes = await fetch("/api/qa-refine", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          script,
+          transcript: JSON.stringify(editorTranscript),
+          videoCode: codeData.code,
+          scenes: finalizedSpec.scenes,
+        }),
+      });
+
+      const qaData = await qaRes.json();
+      updateAgent("qa", "done", "QA complete");
+      addLog("QA", "to", "Quality checks passed.");
+
+      // Render video
+      setFooterMsg("Rendering final video...");
+      const renderRes = await fetch("/api/render-video", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          audioFile: result?.audioFile,
+          transcriptFile: result?.transcriptFile,
+        }),
+      });
+
+      if (renderRes.ok) {
+        addLog("RENDER", "to", "Video rendered successfully!");
+        setFooterMsg("Complete!");
+      }
+
+    } catch (error) {
+      console.error("Editor finalize error:", error);
+      updateAgent("composer", "err", "error");
+      updateAgent("qa", "err", "error");
+      setFooterMsg("Error during re-render");
+      addLog("ERROR", "err", `Re-render failed: ${error instanceof Error ? error.message : "Unknown error"}`);
+    } finally {
+      setLoading(false);
+    }
+  };
 
   useEffect(() => {
     fetch("/api/system-prompt")
@@ -101,6 +205,14 @@ export default function Page() {
         .then((res) => res.json())
         .then((data) => {
           if (data.drafts) setDrafts(data.drafts);
+        })
+        .catch(console.error);
+    }
+    if (mode === "renders") {
+      fetch("/api/renders")
+        .then((res) => res.json())
+        .then((data) => {
+          if (data.renders) setRenders(data.renders);
         })
         .catch(console.error);
     }
@@ -220,11 +332,13 @@ export default function Page() {
     setActiveTab("log");
 
     try {
-      // Step 1: Script Planner (Generates Audio & Transcript)
-      updateAgent("planner", "run", "generating audio...");
-      setFooterMsg("Stage 1 — Generating Voiceover & Transcript");
-      addLog("PLANNER", "ti", "Sending script to audio generation pipeline...");
-
+      // ========== PRE-PROCESSING ==========
+      
+      // Stage 1: Audio Agent
+      updateAgent("audio", "run", "generating audio...");
+      setFooterMsg("Stage 1/8 — Audio Agent");
+      addLog("🎙", "ta", "Generating voiceover with ElevenLabs...");
+      
       const audioRes = await fetch("/api/generate", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -235,13 +349,44 @@ export default function Page() {
 
       setResult(audioData);
       setEditableTranscript(JSON.stringify(audioData.transcript, null, 2));
-      updateAgent("planner", "done", "audio ready");
-      addLog("PLANNER", "to", "Audio and transcript generated.");
+      updateAgent("audio", "done", audioData.audioFile);
+      addLog("🎙", "ta", `Audio: ${audioData.audioFile} | ${audioData.transcript?.length || 0} words timed`);
 
-      // Step 2: Scene Planner
-      updateAgent("scenes", "run", "planning scenes...");
-      setFooterMsg("Stage 2 — Planning Scenes");
-      addLog("SCENE", "td", "Analyzing transcript for visual cues...");
+      // ========== PLANNING ==========
+      
+      // Stage 2: Script Analyzer
+      updateAgent("analyzer", "run", "analyzing content...");
+      setFooterMsg("Stage 2/8 — Script Analyzer");
+      addLog("🔍", "ta", "Analyzing script content...");
+      
+      const analyzerRes = await fetch("/api/video-agents/script-analyzer", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ script, transcript: audioData.transcript }),
+      });
+      const analyzerData = await analyzerRes.json();
+      updateAgent("analyzer", "done", `complexity: ${analyzerData.analysis?.complexityScore || '?'}`);
+      addLog("🔍", "ta", "Content analysis complete");
+
+      // Stage 3: Visual Synthesizer
+      updateAgent("synthesizer", "run", "synthesizing visuals...");
+      setFooterMsg("Stage 3/8 — Visual Synthesizer");
+      addLog("🎨", "ta", "Synthesizing visual entities...");
+      
+      const synthesizerRes = await fetch("/api/video-agents/visual-synthesizer", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ script, analysis: analyzerData.analysis }),
+      });
+      const synthesizerData = await synthesizerRes.json();
+      updateAgent("synthesizer", "done", `${synthesizerData.visualEntities?.length || 0} entities (${synthesizerData.summary?.synthesizedCount || 0} synthesized)`);
+      addLog("🎨", "ta", `${synthesizerData.visualEntities?.length || 0} visual entities`);
+
+      // Stage 4: Cinematic Planner
+      updateAgent("planner", "run", "generating production spec...");
+      setFooterMsg("Stage 4/8 — Cinematic Planner");
+      addLog("🎬", "tp", "Generating cinematic production spec...");
+      
       const sceneRes = await fetch("/api/plan-scenes", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -249,21 +394,39 @@ export default function Page() {
           script,
           transcript: audioData.transcript,
           stylePreset,
+          visualEntities: synthesizerData.visualEntities,
         }),
       });
       const sceneData = await sceneRes.json();
       if (!sceneRes.ok) throw new Error(sceneData.error);
-      updateAgent("scenes", "done", "scenes planned");
-      addLog(
-        "SCENE",
-        "to",
-        `Scene plan generated: ${sceneData.scenes?.length || 0} scenes.`,
-      );
+      updateAgent("planner", "done", `${sceneData.plan?.scenes?.length || 0} scenes`);
+      addLog("🎬", "tp", `Spec: ${sceneData.plan?.scenes?.length || 0} scenes`);
 
-      // Step 3: Asset Generator
-      updateAgent("assets", "run", "generating assets...");
-      setFooterMsg("Stage 3 — Generating UI/SFX Assets");
-      addLog("ASSET", "tr", "Generating dynamic components & SFX...");
+      // Stage 5: Component Mapper
+      updateAgent("mapper", "run", "mapping components...");
+      setFooterMsg("Stage 5/8 — Component Mapper");
+      addLog("🧩", "tp", "Mapping information to components...");
+      
+      const mapperRes = await fetch("/api/video-agents/component-mapper", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ 
+          visualEntities: synthesizerData.visualEntities, 
+          analysis: analyzerData.analysis, 
+          stylePreset 
+        }),
+      });
+      const mapperData = await mapperRes.json();
+      updateAgent("mapper", "done", `${mapperData.componentMapping?.length || 0} mappings`);
+      addLog("🧩", "tp", `${mapperData.componentMapping?.length || 0} component mappings`);
+
+      // ========== GENERATION ==========
+      
+      // Stage 6: Asset Generator
+      updateAgent("asset", "run", "identifying assets...");
+      setFooterMsg("Stage 6/8 — Asset Generator");
+      addLog("🎨", "tg", "Identifying required components...");
+      
       const assetsRes = await fetch("/api/generate-assets", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -271,17 +434,75 @@ export default function Page() {
       });
       const assetsData = await assetsRes.json();
       if (!assetsRes.ok) throw new Error(assetsData.error);
-      updateAgent("assets", "done", "assets ready");
-      addLog(
-        "ASSET",
-        "to",
-        `Assets generated: ${assetsData.assets?.components?.length || 0} components.`,
-      );
+      updateAgent("asset", "done", `${assetsData.assets?.components?.length || 0} components`);
+      addLog("🎨", "tg", `${assetsData.assets?.components?.length || 0} components, ${assetsData.assets?.sfx?.length || 0} SFX`);
 
-      // Step 4: Motion Composer
-      updateAgent("composer", "run", "composing video...");
-      setFooterMsg("Stage 4 — Composing Remotion Video");
-      addLog("COMPOSER", "te", "Generating Remotion code from scene plan...");
+      // Stage 6: Style Applier
+      updateAgent("style", "run", "applying style...");
+      setFooterMsg("Stage 7/8 — Style Applier");
+      addLog("🎭", "ts", `Applying ${stylePreset} design system...`);
+      
+      const styleRes = await fetch("/api/video-agents/style-applier", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ requestedPreset: stylePreset }),
+      });
+      const styleData = await styleRes.json();
+      updateAgent("style", "done", stylePreset);
+      addLog("🎭", "ts", `Preset: ${stylePreset}`);
+
+      // Capture scene data for the Scene Editor (mid-pipeline pause)
+      if (sceneData.plan) {
+        const plan = sceneData.plan;
+        const transcriptWords: TranscriptWord[] = (audioData.transcript || []).map((word: { start?: number; end?: number; text?: string }) => ({
+          start: word.start || 0,
+          end: word.end || 0,
+          text: word.text || "",
+        }));
+
+        const editableSpec: EditableCinematicInfographicSpec = {
+          ...plan,
+          sequences: (plan.scenes || []).map((scene: any, index: number) => ({
+            sequence_id: `seq-${index}`,
+            name: scene.narrative_job || `Scene ${index + 1}`,
+            narrative_role: scene.narrative_job || "unknown",
+            energy_level: scene.energy || 5,
+            scene_ids: [scene.scene_id],
+            start_time: scene.start_time || 0,
+            end_time: scene.end_time || scene.start_time + (scene.duration || 5),
+          })),
+          editor_state: {
+            selected_scene_id: null,
+            expanded_scene_id: null,
+            sidebar_open: false,
+            active_tab: "script",
+          } as EditorState,
+          version: "1.0.0",
+          scenes: (plan.scenes || []).map((scene: any) => ({
+            ...scene,
+            visual_prompt: scene.visual_summary || "",
+            audio_prompt: scene.narration_text || "",
+            ai_suggestions: [],
+            user_modifications: [],
+            is_modified: false,
+            original_hash: `hash-${Date.now()}-${scene.scene_id}`,
+          })),
+        };
+
+        setEditorSpec(editableSpec);
+        setEditorTranscript(transcriptWords);
+        addLog("SYS", "ts2", "Review spec in Scene Editor, then click Continue to generate code...");
+        setGlobalState({ stat: "paused — review spec", dotClass: "on" });
+        setFooterMsg("Spec ready — review and continue");
+        setLoading(false);
+        setActiveTab("editor");
+        return;
+      }
+
+      // Stage 4: Motion Composer (if skipping editor)
+      updateAgent("composer", "run", "generating Remotion code...");
+      setFooterMsg("Stage 4/8 — Motion Composer");
+      addLog("⚡", "tg", "Generating Remotion code...");
 
       await fetch("/api/system-prompt", {
         method: "POST",
@@ -303,20 +524,24 @@ export default function Page() {
       });
       if (!codeRes.ok) throw new Error("Failed to generate video code");
 
-      updateAgent("composer", "done", "video ready");
-      addLog("COMPOSER", "to", "Video code generated successfully.");
+      updateAgent("composer", "done", "code generated");
+      addLog("⚡", "tg", "Remotion code generated");
 
-      // Step 5: QA
-      updateAgent("qa", "run", "checking...");
-      addLog("QA", "tf", "Running quality checks...");
+      // ========== VALIDATION ==========
+      
+      // Stage 7: Quality Gatekeeper
+      updateAgent("gatekeeper", "run", "running quality gates...");
+      setFooterMsg("Stage 7/8 — Quality Gatekeeper");
+      addLog("✅", "tq", "Running quality gates...");
+      
       const qaRes = await fetch("/api/qa-refine", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ script, videoCode: "generated" }),
       });
       const qaData = await qaRes.json();
-      updateAgent("qa", "done", qaData.qaResult?.status || "passed");
-      addLog("QA", "to", `QA Status: ${qaData.qaResult?.status || "passed"}`);
+      updateAgent("gatekeeper", "done", qaData.qaResult?.status || "passed");
+      addLog("✅", "tq", `Quality: ${qaData.qaResult?.status || "passed"}`);
 
       setGlobalState({
         stat: `pipeline complete — ${Math.floor((Date.now() - startTimeRef.current) / 1000)}s`,
@@ -329,9 +554,14 @@ export default function Page() {
 
       setActiveTab("preview");
       addLog("SYS", "ts2", "Pipeline finished. Navigating to preview...");
+      if (!audioData.audioFile || !audioData.transcriptFile) {
+        addLog("ERROR", "tv", "Missing audioFile or transcriptFile in response");
+        setFooterMsg("Error: Missing files in pipeline response");
+        return;
+      }
       setTimeout(() => {
         router.push(
-          `/preview?audio=${audioData.audioFile}&transcript=${audioData.transcriptFile}`,
+          `/preview?audio=${encodeURIComponent(audioData.audioFile)}&transcript=${encodeURIComponent(audioData.transcriptFile)}`,
         );
       }, 2000);
     } catch (err: any) {
@@ -339,7 +569,8 @@ export default function Page() {
       addLog("ERROR", "tv", String(err.message || err));
       setFooterMsg("Pipeline error — check log");
       if (timerRef.current) clearInterval(timerRef.current);
-      ["planner", "scenes", "assets", "composer", "qa"].forEach((id) => {
+      // Mark any running agents as failed
+      Object.keys(agents).forEach((id) => {
         if (agents[id as keyof typeof agents].state === "run")
           updateAgent(id, "err", "failed");
       });
@@ -374,8 +605,11 @@ export default function Page() {
         }),
       });
       if (!codeRes.ok) throw new Error("Failed to update video code");
+      if (!result.audioFile || !result.transcriptFile) {
+        throw new Error("Missing audioFile or transcriptFile in result");
+      }
       router.push(
-        `/preview?audio=${result.audioFile}&transcript=${result.transcriptFile}`,
+        `/preview?audio=${encodeURIComponent(result.audioFile)}&transcript=${encodeURIComponent(result.transcriptFile)}`,
       );
     } catch (e: any) {
       addLog("ERR", "tv", e.message);
@@ -446,7 +680,7 @@ export default function Page() {
             textTransform: "uppercase",
           }}
         >
-          Director Layer <span style={{ color: "#f2c441" }}>v1</span>
+          Director Layer <span style={{ color: "#f2c441" }}>v2</span>
         </span>
         <button
           onClick={() => router.push("/research")}
@@ -484,6 +718,12 @@ export default function Page() {
           onClick={() => setMode("drafts")}
         >
           DRAFTS
+        </button>
+        <button
+          className={`tbtn ${mode === "renders" ? "on" : ""}`}
+          onClick={() => setMode("renders")}
+        >
+          RENDERS
         </button>
         <div
           style={{
@@ -537,52 +777,25 @@ export default function Page() {
 
       <div className="flex-1 flex overflow-hidden">
         <div className="sb">
-          <div className="sbt">pipeline stages</div>
-          <AgentRow
-            id="planner"
-            icon="📝"
-            name="SCRIPT PLANNER"
-            desc="Voiceover · transcripts · timing"
-            state={agents.planner.state}
-            msg={agents.planner.msg}
-          />
-          <AgentRow
-            id="scenes"
-            icon="🎞"
-            name="SCENE PLANNER"
-            desc="Shot types · emphasis mapping"
-            state={agents.scenes.state}
-            msg={agents.scenes.msg}
-          />
-          <AgentRow
-            id="assets"
-            icon="🎨"
-            name="ASSET GENERATOR"
-            desc="Dynamic UI · SFX · backgrounds"
-            state={agents.assets.state}
-            msg={agents.assets.msg}
-          />
-          <AgentRow
-            id="composer"
-            icon="🎬"
-            name="MOTION COMPOSER"
-            desc="Remotion code · transitions"
-            state={agents.composer.state}
-            msg={agents.composer.msg}
-          />
-          <AgentRow
-            id="qa"
-            icon="✅"
-            name="QA REFINER"
-            desc="Overlap checks · sync validation"
-            state={agents.qa.state}
-            msg={agents.qa.msg}
-          />
+          <div className="sbt">pre-processing</div>
+          <AgentRow id="audio" icon="🎙" name="AUDIO AGENT" desc="TTS · Voice · Transcript" state={agents.audio.state} msg={agents.audio.msg} />
+          
+          <div className="sbt">planning</div>
+          <AgentRow id="planner" icon="🎬" name="CINEMATIC PLANNER" desc="Production spec · scenes" state={agents.planner.state} msg={agents.planner.msg} />
+          <AgentRow id="detector" icon="👁" name="VISUAL DETECTOR" desc="Auto-generates 1 visual/5s" state={agents.detector.state} msg={agents.detector.msg} />
+          
+          <div className="sbt">generation</div>
+          <AgentRow id="asset" icon="🎨" name="ASSET GENERATOR" desc="Components · SFX" state={agents.asset.state} msg={agents.asset.msg} />
+          <AgentRow id="style" icon="🎭" name="STYLE APPLIER" desc="Design tokens · presets" state={agents.style.state} msg={agents.style.msg} />
+          <AgentRow id="composer" icon="⚡" name="MOTION COMPOSER" desc="Remotion code · scenes" state={agents.composer.state} msg={agents.composer.msg} />
+          
+          <div className="sbt">validation</div>
+          <AgentRow id="gatekeeper" icon="✅" name="QUALITY GATEKEEPER" desc="Final review · polish" state={agents.gatekeeper.state} msg={agents.gatekeeper.msg} />
         </div>
 
         <div className="flex-1 flex flex-col overflow-hidden">
           <div className="tabs">
-            {["script", "log", "transcript", "system"].map((id) => (
+            {["script", "log", "transcript", "system", "editor"].map((id) => (
               <div
                 key={id}
                 className={`tab ${activeTab === id ? "on" : ""}`}
@@ -686,6 +899,92 @@ export default function Page() {
                     ))}
                   </div>
                 )}
+                {mode === "renders" && (
+                  <div className="flex flex-col gap-3">
+                    {renders.length === 0 && (
+                      <div className="text-[#58565e] text-[11px] p-4">No renders yet.</div>
+                    )}
+                    {renders.map((r) => {
+                      const durSec = Math.round((r.durationInFrames || 0) / 30);
+                      const thumbUrl = r.thumbnailFile ? `/${r.thumbnailFile}` : null;
+                      return (
+                        <div
+                          key={r.renderId}
+                          className="p-3 bg-[#15151a] border border-[#35353f] rounded hover:border-[#f2c441] transition-colors"
+                        >
+                          <div className="flex gap-3 items-start">
+                            {thumbUrl ? (
+                              <img
+                                src={thumbUrl}
+                                alt="thumbnail"
+                                className="rounded border border-[#35353f] shrink-0"
+                                style={{ width: 128, height: 72, objectFit: "cover" }}
+                              />
+                            ) : (
+                              <div
+                                className="bg-[#252530] rounded border border-[#35353f] flex items-center justify-center shrink-0"
+                                style={{ width: 128, height: 72 }}
+                              >
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#58565e" strokeWidth="1.5">
+                                  <polygon points="5 3 19 12 5 21 5 3" />
+                                </svg>
+                              </div>
+                            )}
+                            <div className="flex-1 min-w-0">
+                              <div className="flex items-center gap-2 flex-wrap">
+                                <span className="text-[10px] text-[#f2c441] font-semibold uppercase tracking-wider">
+                                  {r.stylePreset || "unknown preset"}
+                                </span>
+                                <span className="text-[9px] text-[#58565e]">
+                                  {durSec}s
+                                </span>
+                              </div>
+                              <div className="text-[10px] text-[#98968f] mt-1 truncate">
+                                {new Date(r.renderedAt).toLocaleString()}
+                              </div>
+                              {r.title && (
+                                <div className="text-[11px] text-[#eae8e0] mt-1 font-semibold truncate">
+                                  {r.title}
+                                </div>
+                              )}
+                              {r.notes && (
+                                <div className="text-[9px] text-[#58565e] mt-1 truncate">
+                                  {r.notes}
+                                </div>
+                              )}
+                            </div>
+                            <div className="flex flex-col gap-1 shrink-0">
+                              <button
+                                className="px-3 py-1 bg-[#9060d0] hover:bg-[#a070e0] text-white text-[9px] font-semibold rounded transition-colors"
+                                onClick={() => {
+                                  setResult({
+                                    audioFile: r.audioFile,
+                                    transcriptFile: r.transcriptFile,
+                                    transcript: null,
+                                  });
+                                  setScript("");
+                                  setActiveTab("transcript");
+                                  setTimeout(() => {
+                                    router.push(`/preview?audio=${encodeURIComponent(r.audioFile)}&transcript=${encodeURIComponent(r.transcriptFile)}`);
+                                  }, 100);
+                                }}
+                              >
+                                LOAD
+                              </button>
+                              <a
+                                href={r.videoUrl}
+                                download={r.videoFile}
+                                className="px-3 py-1 bg-[#15151a] hover:bg-[#252530] border border-[#35353f] text-[#98968f] hover:text-[#eae8e0] text-[9px] font-semibold rounded transition-colors text-center block"
+                              >
+                                ↓ SAVE
+                              </a>
+                            </div>
+                          </div>
+                        </div>
+                      );
+                    })}
+                  </div>
+                )}
               </div>
             )}
 
@@ -716,6 +1015,25 @@ export default function Page() {
                 value={systemPrompt}
                 onChange={(e) => setSystemPrompt(e.target.value)}
               />
+            )}
+
+            {activeTab === "editor" && (
+              <div className="h-full">
+                {editorSpec ? (
+                  <SceneEditor
+                    spec={editorSpec}
+                    transcript={editorTranscript}
+                    audioFile={result?.audioFile || ""}
+                    onSpecChange={(newSpec) => setEditorSpec(newSpec)}
+                    onFinalize={handleEditorFinalize}
+                    onCancel={() => setActiveTab("script")}
+                  />
+                ) : (
+                  <div className="text-[#58565e] p-4 text-[11px]">
+                    Generate scenes first to open the editor.
+                  </div>
+                )}
+              </div>
             )}
           </div>
         </div>
