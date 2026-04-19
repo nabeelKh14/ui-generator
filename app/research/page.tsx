@@ -230,7 +230,9 @@ export default function ResearchAgent() {
       addLog('EDITOR', 'te', 'Launching editor and script writer in parallel...');
 
       const artPromise = callAgent(`You are the editorial agent for an investigative technology journalist. VOICE: Direct, analytical, first-person, data-obsessed. HARD RULES:\n- NEVER use em dashes. Use commas, colons, or new sentences.\n- Open with a sharp QUESTION.\n- ~900 words\n- Every major claim needs a date reference or [Source] placeholder\n- Zero promotional adjectives\n- Structure: Question hook -> What is happening (with dates) -> The data -> What it actually means -> What to watch\n- End with a forward-looking question\n- Top: TITLE: [your title]\n- Bottom: TAGS: [3 tags] | READING TIME: ~X min\n\nBias notes to consider: ${S.biasNotes}`, `Lead story: "${S.lead.title}"\nAngle: ${S.lead.angle}\n\nVerified synthesis:\n${S.synthesis}\n\nFull research:\nAI: ${S.research.ai}\nCrypto: ${S.research.crypto}\nGeo: ${S.research.geo}\n\nHeadlines: ${S.headlines.slice(0, 500)}\nMarket: ${S.cmcStr}`).then(r => { addLog('EDITOR', 'te', 'Article draft complete'); return r; });
-      const scrPromise = callAgent(`You are a YouTube script writer for an investigative tech journalism channel. Write a script for a 6-MINUTE video (~900 words).\n\nVOICE: Conversational but sharp. Asks rhetorical questions. Sounds like a smart friend who did the research. NEVER sounds like an AI.\n\nRETENTION RULES:\n- First 30s must be the strongest hook possible\n- Pattern interrupt every 60s\n- Use "but here's what nobody is talking about..."\n- Progressive reveals\n\nELEVENLABS MARKERS:\n- [PAUSE] = 1 second pause\n- [EMPHASIS] before a word = stress it\n- [SLOW] before phrase = slow deliberate delivery\n- [BEAT] = short dramatic beat\n- [FAST] = speed up slightly\n\nSTRUCTURE: INTRO, CONTEXT, DATA, TURN, IMPLICATIONS, OUTRO (Forward-looking question + Subscribe CTA).\n\nBANNED WORDS: revolutionary, groundbreaking, game-changing, in this video, as we can see, in conclusion, em dashes.\n\nBias notes: ${S.biasNotes}`, `Lead story: "${S.lead.title}"\nAngle: ${S.lead.angle}\n\nVerified synthesis:\n${S.synthesis}\n\nMarket data: ${S.cmcStr}`).then(r => { addLog('EDITOR', 'te', 'Script draft complete'); return r; });
+      const scrPromise = callAgent(`You are a YouTube script writer for an investigative tech journalism channel. Write a script for a 6-MINUTE video (~900 words).\n\nOUTPUT: Plain text script ready for text-to-speech. NO MARKERS, NO BRACKETS. Just natural spoken words.\n\nVOICE: Conversational but sharp. Asks rhetorical questions. Sounds like a smart friend who did the research. NEVER sounds like an AI.\n\nRETENTION RULES:\n- First 30s must be the strongest hook possible\n- Pattern interrupt every 60s\n- Use "but here's what nobody is talking about..."\n- Progressive reveals\n\nDATA DENSITY (CRITICAL):\n- Include specific numbers inline (just write them in the script):\n  [CHART type="line" data="BTC:24h:67000-62000" label="Bitcoin Price 24h"]\n  [CHART type="bar" data="AAPL,GOOGL,MSFT:5.2,3.8,4.1" label="Q1 Returns %"]\n  [CHART type="area" data="ETH:7d:2800-3200" label="Ethereum Trend"]\n  [STAT value="$1.32T" label="Bitcoin Market Cap" change="+2.1%"]\n  [STAT value="67,420" label="BTC Price USD" change="-3.2%"]\n  [STAT value="15%" label="Ethereum fees" change="-40%"]\n  [TIMELINE events="Mar-2020:Crypto-boom,Mar-2023:Bank-crisis,Apr-2025:Tariffs"]\n  [COMPARE A="Bull-case" B="Bear-case" data="+15% vs -8%"]\n  [MAP regions="US,EU,Asia" highlight="Asia crypto adoption"]\n\n 10 visual data markers per 6-minute script (was 6)\n- Statistics MUST include: exact numbers, percentages, time periods\n- No vague claims like "recently" or "a lot" - always specific data\n- Pull data from the synthesis and market data provided\n\nSTRUCTURE: INTRO, CONTEXT, DATA, TURN, IMPLICATIONS, OUTRO (Forward-looking question + Subscribe CTA).\n\nBANNED WORDS: revolutionary, groundbreaking, game-changing, in this video, as we can see, in conclusion, em dashes, "recently", "a lot", placeholder data like "Actual Data", "Analysis", "Value".
+
+\n\nBias notes: ${S.biasNotes}`, `Lead story: "${S.lead.title}"\nAngle: ${S.lead.angle}\n\nVerified synthesis (use specific numbers and dates from here):\n${S.synthesis}\n\nMarket data (use specific prices and percentages):\n${S.cmcStr}`).then(r => { addLog('EDITOR', 'te', 'Script draft complete'); return r; });
 
       const [artDraft, scrDraft] = await Promise.all([artPromise, scrPromise]);
       updateAgent('edit', 'done', 'draft done'); updateAgent('scr', 'done', 'draft done');
@@ -242,7 +244,7 @@ export default function ResearchAgent() {
       addLog('REVIEW', 'trv', 'Launching article and script reviewers in parallel...');
 
       const rev1Promise = callAgent(`You are a senior editorial reviewer. Review this article draft critically.\nCheck: HOOK STRENGTH, DATA DENSITY, VOICE ACCURACY, STRUCTURE, EM DASH CHECK, SEO.\nThen provide:\nVERDICT: [Approve / Revise]\nCRITICAL FIXES: [list specific changes needed]\nAPPROVED SECTIONS: [what works well]`, `Article draft:\n${artDraft}`).then(r => { updateAgent('rev1', 'done', 'reviewed'); addLog('REVIEW', 'trv', 'Article review complete'); return r; });
-      const rev2Promise = callAgent(`You are a YouTube script retention specialist. Review this script critically.\nCheck: HOOK, PATTERN INTERRUPTS, RETENTION ARCHITECTURE, VOICE AUTHENTICITY, ELEVENLABS MARKERS, TIMING, AI-DETECTION RISK.\nThen provide:\nVERDICT: [Approve / Revise]\nCRITICAL FIXES: [specific line-by-line changes]\nRETENTION RISK POINTS: [moments where viewers drop off]`, `Script draft:\n${scrDraft}`).then(r => { updateAgent('rev2', 'done', 'reviewed'); addLog('REVIEW', 'trv', 'Script review complete'); return r; });
+      const rev2Promise = callAgent(`You are a YouTube script retention specialist. Review this script critically.\nCheck: HOOK, PATTERN INTERRUPTS, RETENTION ARCHITECTURE, VOICE AUTHENTICITY, DATA DENSITY (specific numbers, percentages inline), NO BRACKETS (script should have no markers like [CHART], [STAT], etc.), TIMING, AI-DETECTION RISK.\n\nDATA VALIDATION:\n- Include specific numbers inline (not markers)\n- No brackets at all in the script\n- Check: Is every numerical claim backed by a source or date?\n\nThen provide:\nVERDICT: [Approve / Revise]\nDATA DENSITY: [Pass/Fail]\nNO BRACKETS: [Pass/Fail - script should have no brackets]\nMISSING SOURCES: [numerical claims without dates or [Source] tags]\nCRITICAL FIXES: [specific line-by-line changes]\nRETENTION RISK POINTS: [moments where viewers drop off]`, `Script draft:\n${scrDraft}`).then(r => { updateAgent('rev2', 'done', 'reviewed'); addLog('REVIEW', 'trv', 'Script review complete'); return r; });
 
       const [artReview, scrReview] = await Promise.all([rev1Promise, rev2Promise]);
       setReviews({ artRev: artReview, scrRev: scrReview });
@@ -255,7 +257,7 @@ export default function ResearchAgent() {
       addLog('EDITOR', 'te', 'Final editor applying review notes...');
 
       const finalArtPromise = callAgent(`You are the final editor. Apply ALL critical fixes from the review. Produce the final, publish-ready version.\nRules:\n- Fix everything flagged\n- Keep what worked\n- Maintain investigative journalist voice\n- No em dashes\n- Keep ~900 words\n- Preserve dates\n- Output ONLY the final article, no meta-commentary`, `ORIGINAL DRAFT:\n${artDraft}\n\nREVIEW NOTES:\n${artReview}`);
-      const finalScrPromise = callAgent(`You are the final script editor. Apply ALL critical fixes. Produce the final, record-ready 6-minute script.\nRules:\n- Fix everything in CRITICAL FIXES\n- Address RETENTION RISK POINTS\n- Strengthen the hook\n- Remove AI-sounding phrases\n- Keep all markers\n- Ensure approx 900 words\n- Output ONLY the final script, no meta-commentary`, `ORIGINAL SCRIPT:\n${scrDraft}\n\nREVIEW NOTES:\n${scrReview}`);
+      const finalScrPromise = callAgent(`You are the final script editor. Apply ALL critical fixes. Produce the final, record-ready 6-minute script.\nRules:\n- Fix everything in CRITICAL FIXES\n- Address RETENTION RISK POINTS\n- Strengthen the hook\n- Remove AI-sounding phrases\n- NO MARKERS - output plain text only\n- Ensure approx 900 words\n- Output ONLY the final script, no meta-commentary`, `ORIGINAL SCRIPT:\n${scrDraft}\n\nREVIEW NOTES:\n${scrReview}`);
 
       const [artFinal, scrFinal] = await Promise.all([finalArtPromise, finalScrPromise]);
       updateAgent('final', 'done', 'outputs ready');
@@ -264,17 +266,26 @@ export default function ResearchAgent() {
       setFinalScript(scrFinal);
       addLog('EDITOR', 'to', 'Final article and script ready');
 
-      // Auto-save the script as a draft
+      // Auto-save the script as a draft with full metadata
       try {
         const saveRes = await fetch('/api/drafts', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ script: scrFinal }),
+          body: JSON.stringify({ 
+            script: scrFinal,
+            article: artFinal,
+            metadata: {
+              topic: T.label,
+              leadStory: S.lead.title,
+              confidence: S.confidence,
+              stylePreset: 'taste'
+            }
+          }),
         });
         if (saveRes.ok) {
           const data = await saveRes.json();
           setCurrentDraftId(data.draftId);
-          // Refresh saved scripts
+          // Refresh saved scripts with full data
           fetch('/api/drafts')
             .then(r => r.json())
             .then(d => {
@@ -394,23 +405,30 @@ export default function ResearchAgent() {
           ← Back to UI Generator
         </button>
         <select 
-          className="ml-4 mr-auto bg-[#15151a] border border-[#35353f] text-[#eae8e0] text-[10px] p-1 rounded outline-none"
+          className="ml-4 mr-auto bg-[#15151a] border border-[#35353f] text-[#eae8e0] text-[10px] p-1 rounded outline-none min-w-[280px]"
           value={currentDraftId || ''}
           onChange={(e) => {
             const draft = savedScripts.find(d => d.timestamp === e.target.value);
             if (draft) {
-              setFinalScript(draft.script);
+              setFinalScript(draft.script || '');
+              setFinalArticle(draft.article || '');
               setCurrentDraftId(draft.timestamp);
               setActiveTab('script');
             }
           }}
         >
           <option value="" disabled>Load Saved Script...</option>
-          {savedScripts.map(s => (
-            <option key={s.timestamp} value={s.timestamp}>
-              {new Date(Number(s.timestamp)).toLocaleString()}
-            </option>
-          ))}
+          {savedScripts.map(s => {
+            const meta = s.metadata;
+            const label = meta 
+              ? `${meta.topic} — ${meta.leadStory?.slice(0, 30)}${meta.leadStory?.length > 30 ? '...' : ''} (${meta.confidence}%)`
+              : new Date(Number(s.timestamp)).toLocaleString();
+            return (
+              <option key={s.timestamp} value={s.timestamp}>
+                {label}
+              </option>
+            );
+          })}
         </select>
         <div className="pill"><span className={`dot ${globalState.dotClass}`}></span><span>{globalState.stat}</span></div>
       </div>

@@ -9,15 +9,27 @@ import {
   staticFile,
   interpolate,
   useCurrentFrame,
-  useVideoConfig,
   registerRoot,
 } from "remotion";
 import {
-  VoxAnimatedBackground,
   VoxTitleWithAnimation,
   VoxDataCardWithAnimation,
   VoxChartWithAnimation,
 } from "./VoxAnimatedElements";
+
+interface SceneProps {
+  mainText?: string;
+  subText?: string;
+  title?: string;
+  value?: string;
+  change?: string;
+  changeType?: 'up' | 'down';
+  data?: number[];
+  labels?: string[];
+  highlightIndex?: number;
+  from?: number;
+  bgVariant?: 'aurora' | 'gradient' | 'grid' | 'particles';
+}
 
 const VOX_COLORS = {
   background: "#0a0a0a",
@@ -36,8 +48,8 @@ const timeToFrames = (time: number, fps: number) => Math.floor(time * fps);
 const Scene: React.FC<{
   start: number;
   duration: number;
-  component: React.FC<any>;
-  props: Record<string, any>;
+  component: React.FC<SceneProps>;
+  props: SceneProps;
   transitionDuration?: number;
 }> = ({ start, duration, component: Component, props, transitionDuration = 15 }) => {
   const frame = useCurrentFrame() ?? 0;
@@ -88,14 +100,14 @@ export const VoxVideo: React.FC<{
   const scenes = useMemo(() => {
     if (!transcriptData || transcriptData.length === 0) return [];
 
-    const words = transcriptData.filter((w: any) => w.text);
-    const totalDuration = words[words.length - 1]?.end || 10;
+    const words = transcriptData.filter((w) => w.text);
+    const _totalDuration = words[words.length - 1]?.end || 10;
 
     const groupedScenes: Array<{
       start: number;
       duration: number;
-      component: React.FC<any>;
-      props: Record<string, any>;
+      component: React.FC<SceneProps>;
+      props: SceneProps;
     }> = [];
 
     let currentWordIndex = 0;

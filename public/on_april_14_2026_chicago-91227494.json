@@ -1,0 +1,1256 @@
+[
+  {
+    "type": "word",
+    "text": "On",
+    "start": 0,
+    "end": 0.19
+  },
+  {
+    "type": "word",
+    "text": "April",
+    "start": 0.19,
+    "end": 0.58
+  },
+  {
+    "type": "word",
+    "text": "14,",
+    "start": 0.58,
+    "end": 0.96
+  },
+  {
+    "type": "word",
+    "text": "2026,",
+    "start": 0.96,
+    "end": 1.44
+  },
+  {
+    "type": "word",
+    "text": "Chicago",
+    "start": 1.44,
+    "end": 2.01
+  },
+  {
+    "type": "word",
+    "text": "Fed",
+    "start": 2.01,
+    "end": 2.3
+  },
+  {
+    "type": "word",
+    "text": "President",
+    "start": 2.3,
+    "end": 2.97
+  },
+  {
+    "type": "word",
+    "text": "Austan",
+    "start": 2.97,
+    "end": 3.55
+  },
+  {
+    "type": "word",
+    "text": "Goolsbee",
+    "start": 3.55,
+    "end": 4.22
+  },
+  {
+    "type": "word",
+    "text": "reinforced",
+    "start": 4.22,
+    "end": 4.89
+  },
+  {
+    "type": "word",
+    "text": "this",
+    "start": 4.89,
+    "end": 5.17
+  },
+  {
+    "type": "word",
+    "text": "massive",
+    "start": 5.17,
+    "end": 5.75
+  },
+  {
+    "type": "word",
+    "text": "shift,",
+    "start": 5.75,
+    "end": 6.23
+  },
+  {
+    "type": "word",
+    "text": "floating",
+    "start": 6.23,
+    "end": 6.8
+  },
+  {
+    "type": "word",
+    "text": "the",
+    "start": 6.8,
+    "end": 6.99
+  },
+  {
+    "type": "word",
+    "text": "idea",
+    "start": 6.99,
+    "end": 7.38
+  },
+  {
+    "type": "word",
+    "text": "that",
+    "start": 7.38,
+    "end": 7.57
+  },
+  {
+    "type": "word",
+    "text": "borrowing",
+    "start": 7.57,
+    "end": 8.24
+  },
+  {
+    "type": "word",
+    "text": "costs",
+    "start": 8.24,
+    "end": 8.72
+  },
+  {
+    "type": "word",
+    "text": "are",
+    "start": 8.72,
+    "end": 8.91
+  },
+  {
+    "type": "word",
+    "text": "staying",
+    "start": 8.91,
+    "end": 9.39
+  },
+  {
+    "type": "word",
+    "text": "elevated",
+    "start": 9.39,
+    "end": 10.06
+  },
+  {
+    "type": "word",
+    "text": "much",
+    "start": 10.06,
+    "end": 10.35
+  },
+  {
+    "type": "word",
+    "text": "longer",
+    "start": 10.35,
+    "end": 10.83
+  },
+  {
+    "type": "word",
+    "text": "than",
+    "start": 10.83,
+    "end": 11.11
+  },
+  {
+    "type": "word",
+    "text": "anyone",
+    "start": 11.11,
+    "end": 11.59
+  },
+  {
+    "type": "word",
+    "text": "priced",
+    "start": 11.59,
+    "end": 12.07
+  },
+  {
+    "type": "word",
+    "text": "in.",
+    "start": 12.07,
+    "end": 12.36
+  },
+  {
+    "type": "visual",
+    "text": "[STAT value=\"2027\" label=\"Potential Fed Rate Cut Delay\" change=\"Hawkish Shift\"]",
+    "start": 12.46,
+    "end": 12.46
+  },
+  {
+    "type": "word",
+    "text": "Mainstream",
+    "start": 12.55,
+    "end": 13.32
+  },
+  {
+    "type": "word",
+    "text": "economists",
+    "start": 13.32,
+    "end": 13.99
+  },
+  {
+    "type": "word",
+    "text": "immediately",
+    "start": 13.99,
+    "end": 14.75
+  },
+  {
+    "type": "word",
+    "text": "pushed",
+    "start": 14.75,
+    "end": 15.23
+  },
+  {
+    "type": "word",
+    "text": "the",
+    "start": 15.23,
+    "end": 15.42
+  },
+  {
+    "type": "word",
+    "text": "standard",
+    "start": 15.42,
+    "end": 16
+  },
+  {
+    "type": "word",
+    "text": "narrative.",
+    "start": 16,
+    "end": 16.77
+  },
+  {
+    "type": "word",
+    "text": "They",
+    "start": 16.77,
+    "end": 16.96
+  },
+  {
+    "type": "word",
+    "text": "argue",
+    "start": 16.96,
+    "end": 17.44
+  },
+  {
+    "type": "word",
+    "text": "this",
+    "start": 17.44,
+    "end": 17.72
+  },
+  {
+    "type": "word",
+    "text": "delayed",
+    "start": 17.72,
+    "end": 18.3
+  },
+  {
+    "type": "word",
+    "text": "timeline",
+    "start": 18.3,
+    "end": 18.97
+  },
+  {
+    "type": "word",
+    "text": "simply",
+    "start": 18.97,
+    "end": 19.45
+  },
+  {
+    "type": "word",
+    "text": "reflects",
+    "start": 19.45,
+    "end": 20.12
+  },
+  {
+    "type": "word",
+    "text": "underlying",
+    "start": 20.12,
+    "end": 20.89
+  },
+  {
+    "type": "word",
+    "text": "economic",
+    "start": 20.89,
+    "end": 21.56
+  },
+  {
+    "type": "word",
+    "text": "resilience.",
+    "start": 21.56,
+    "end": 22.42
+  },
+  {
+    "type": "word",
+    "text": "The",
+    "start": 22.42,
+    "end": 22.61
+  },
+  {
+    "type": "word",
+    "text": "labor",
+    "start": 22.61,
+    "end": 23.09
+  },
+  {
+    "type": "word",
+    "text": "market",
+    "start": 23.09,
+    "end": 23.57
+  },
+  {
+    "type": "word",
+    "text": "is",
+    "start": 23.57,
+    "end": 23.76
+  },
+  {
+    "type": "word",
+    "text": "holding",
+    "start": 23.76,
+    "end": 24.24
+  },
+  {
+    "type": "word",
+    "text": "up,",
+    "start": 24.24,
+    "end": 24.62
+  },
+  {
+    "type": "word",
+    "text": "consumers",
+    "start": 24.62,
+    "end": 25.39
+  },
+  {
+    "type": "word",
+    "text": "are",
+    "start": 25.39,
+    "end": 25.68
+  },
+  {
+    "type": "word",
+    "text": "spending,",
+    "start": 25.68,
+    "end": 26.35
+  },
+  {
+    "type": "word",
+    "text": "and",
+    "start": 26.35,
+    "end": 26.54
+  },
+  {
+    "type": "word",
+    "text": "the",
+    "start": 26.54,
+    "end": 26.73
+  },
+  {
+    "type": "word",
+    "text": "Federal",
+    "start": 26.73,
+    "end": 27.31
+  },
+  {
+    "type": "word",
+    "text": "Reserve",
+    "start": 27.31,
+    "end": 27.88
+  },
+  {
+    "type": "word",
+    "text": "is",
+    "start": 27.88,
+    "end": 28.07
+  },
+  {
+    "type": "word",
+    "text": "just",
+    "start": 28.07,
+    "end": 28.36
+  },
+  {
+    "type": "word",
+    "text": "doing",
+    "start": 28.36,
+    "end": 28.84
+  },
+  {
+    "type": "word",
+    "text": "its",
+    "start": 28.84,
+    "end": 29.13
+  },
+  {
+    "type": "word",
+    "text": "job",
+    "start": 29.13,
+    "end": 29.42
+  },
+  {
+    "type": "word",
+    "text": "by",
+    "start": 29.42,
+    "end": 29.7
+  },
+  {
+    "type": "word",
+    "text": "keeping",
+    "start": 29.7,
+    "end": 30.18
+  },
+  {
+    "type": "word",
+    "text": "rates",
+    "start": 30.18,
+    "end": 30.57
+  },
+  {
+    "type": "word",
+    "text": "high,",
+    "start": 30.57,
+    "end": 31.05
+  },
+  {
+    "type": "word",
+    "text": "exactly",
+    "start": 31.05,
+    "end": 31.72
+  },
+  {
+    "type": "word",
+    "text": "as",
+    "start": 31.72,
+    "end": 32
+  },
+  {
+    "type": "word",
+    "text": "they",
+    "start": 32,
+    "end": 32.29
+  },
+  {
+    "type": "word",
+    "text": "did",
+    "start": 32.29,
+    "end": 32.58
+  },
+  {
+    "type": "word",
+    "text": "on",
+    "start": 32.58,
+    "end": 32.87
+  },
+  {
+    "type": "word",
+    "text": "March",
+    "start": 32.87,
+    "end": 33.35
+  },
+  {
+    "type": "word",
+    "text": "18.",
+    "start": 33.35,
+    "end": 33.92
+  },
+  {
+    "type": "marker",
+    "text": "[PAUSE]",
+    "start": 34.02,
+    "end": 34.98
+  },
+  {
+    "type": "word",
+    "text": "But",
+    "start": 35.07,
+    "end": 35.45
+  },
+  {
+    "type": "word",
+    "text": "the",
+    "start": 35.45,
+    "end": 35.65
+  },
+  {
+    "type": "word",
+    "text": "raw",
+    "start": 35.65,
+    "end": 36.03
+  },
+  {
+    "type": "word",
+    "text": "fiscal",
+    "start": 36.03,
+    "end": 36.6
+  },
+  {
+    "type": "word",
+    "text": "data",
+    "start": 36.6,
+    "end": 36.99
+  },
+  {
+    "type": "word",
+    "text": "exposes",
+    "start": 36.99,
+    "end": 37.66
+  },
+  {
+    "type": "word",
+    "text": "a",
+    "start": 37.66,
+    "end": 37.85
+  },
+  {
+    "type": "word",
+    "text": "different",
+    "start": 37.85,
+    "end": 38.42
+  },
+  {
+    "type": "word",
+    "text": "reality.",
+    "start": 38.42,
+    "end": 39.19
+  },
+  {
+    "type": "marker",
+    "text": "[EMPHASIS]",
+    "start": 39.29,
+    "end": 39.29
+  },
+  {
+    "type": "word",
+    "text": "Some",
+    "start": 39.38,
+    "end": 39.76
+  },
+  {
+    "type": "marker",
+    "text": "[/EMPHASIS]",
+    "start": 39.86,
+    "end": 39.86
+  },
+  {
+    "type": "word",
+    "text": "analysts",
+    "start": 39.96,
+    "end": 40.63
+  },
+  {
+    "type": "word",
+    "text": "suggest",
+    "start": 40.63,
+    "end": 41.2
+  },
+  {
+    "type": "word",
+    "text": "political",
+    "start": 41.2,
+    "end": 41.87
+  },
+  {
+    "type": "word",
+    "text": "pressure",
+    "start": 41.87,
+    "end": 42.45
+  },
+  {
+    "type": "word",
+    "text": "exists",
+    "start": 42.45,
+    "end": 43.02
+  },
+  {
+    "type": "word",
+    "text": "right",
+    "start": 43.02,
+    "end": 43.41
+  },
+  {
+    "type": "word",
+    "text": "now",
+    "start": 43.41,
+    "end": 43.69
+  },
+  {
+    "type": "word",
+    "text": "between",
+    "start": 43.69,
+    "end": 44.17
+  },
+  {
+    "type": "word",
+    "text": "the",
+    "start": 44.17,
+    "end": 44.46
+  },
+  {
+    "type": "word",
+    "text": "Federal",
+    "start": 44.46,
+    "end": 44.94
+  },
+  {
+    "type": "word",
+    "text": "Reserve",
+    "start": 44.94,
+    "end": 45.51
+  },
+  {
+    "type": "word",
+    "text": "and",
+    "start": 45.51,
+    "end": 45.8
+  },
+  {
+    "type": "word",
+    "text": "the",
+    "start": 45.8,
+    "end": 45.99
+  },
+  {
+    "type": "word",
+    "text": "United",
+    "start": 45.99,
+    "end": 46.47
+  },
+  {
+    "type": "word",
+    "text": "States",
+    "start": 46.47,
+    "end": 46.95
+  },
+  {
+    "type": "word",
+    "text": "Treasury.",
+    "start": 46.95,
+    "end": 47.72
+  },
+  {
+    "type": "word",
+    "text": "Are",
+    "start": 47.81,
+    "end": 48.1
+  },
+  {
+    "type": "word",
+    "text": "policymakers",
+    "start": 48.1,
+    "end": 48.96
+  },
+  {
+    "type": "word",
+    "text": "fighting",
+    "start": 48.96,
+    "end": 49.54
+  },
+  {
+    "type": "word",
+    "text": "inflation",
+    "start": 49.54,
+    "end": 50.21
+  },
+  {
+    "type": "word",
+    "text": "because",
+    "start": 50.21,
+    "end": 50.69
+  },
+  {
+    "type": "word",
+    "text": "the",
+    "start": 50.69,
+    "end": 50.88
+  },
+  {
+    "type": "word",
+    "text": "economy",
+    "start": 50.88,
+    "end": 51.55
+  },
+  {
+    "type": "word",
+    "text": "is",
+    "start": 51.55,
+    "end": 51.74
+  },
+  {
+    "type": "word",
+    "text": "bulletproof,",
+    "start": 51.74,
+    "end": 52.51
+  },
+  {
+    "type": "word",
+    "text": "or",
+    "start": 52.51,
+    "end": 52.8
+  },
+  {
+    "type": "word",
+    "text": "are",
+    "start": 52.8,
+    "end": 52.99
+  },
+  {
+    "type": "word",
+    "text": "they",
+    "start": 52.99,
+    "end": 53.28
+  },
+  {
+    "type": "word",
+    "text": "quietly",
+    "start": 53.28,
+    "end": 53.85
+  },
+  {
+    "type": "word",
+    "text": "trying",
+    "start": 53.85,
+    "end": 54.23
+  },
+  {
+    "type": "word",
+    "text": "to",
+    "start": 54.23,
+    "end": 54.52
+  },
+  {
+    "type": "word",
+    "text": "manage",
+    "start": 54.52,
+    "end": 55
+  },
+  {
+    "type": "word",
+    "text": "a",
+    "start": 55,
+    "end": 55.19
+  },
+  {
+    "type": "word",
+    "text": "massive",
+    "start": 55.19,
+    "end": 55.77
+  },
+  {
+    "type": "word",
+    "text": "tug-of-war",
+    "start": 55.77,
+    "end": 56.44
+  },
+  {
+    "type": "word",
+    "text": "over",
+    "start": 56.44,
+    "end": 56.82
+  },
+  {
+    "type": "word",
+    "text": "the",
+    "start": 56.82,
+    "end": 57.01
+  },
+  {
+    "type": "word",
+    "text": "national",
+    "start": 57.01,
+    "end": 57.68
+  },
+  {
+    "type": "word",
+    "text": "balance",
+    "start": 57.68,
+    "end": 58.26
+  },
+  {
+    "type": "word",
+    "text": "sheet?",
+    "start": 58.26,
+    "end": 58.83
+  },
+  {
+    "type": "word",
+    "text": "The",
+    "start": 58.93,
+    "end": 59.22
+  },
+  {
+    "type": "word",
+    "text": "truth",
+    "start": 59.22,
+    "end": 59.7
+  },
+  {
+    "type": "word",
+    "text": "lies",
+    "start": 59.7,
+    "end": 60.08
+  },
+  {
+    "type": "word",
+    "text": "in",
+    "start": 60.08,
+    "end": 60.27
+  },
+  {
+    "type": "word",
+    "text": "the",
+    "start": 60.27,
+    "end": 60.46
+  },
+  {
+    "type": "word",
+    "text": "math,",
+    "start": 60.46,
+    "end": 60.94
+  },
+  {
+    "type": "word",
+    "text": "and",
+    "start": 60.94,
+    "end": 61.23
+  },
+  {
+    "type": "word",
+    "text": "the",
+    "start": 61.23,
+    "end": 61.42
+  },
+  {
+    "type": "word",
+    "text": "math",
+    "start": 61.42,
+    "end": 61.81
+  },
+  {
+    "type": "word",
+    "text": "is",
+    "start": 61.81,
+    "end": 62
+  },
+  {
+    "type": "word",
+    "text": "becoming",
+    "start": 62,
+    "end": 62.67
+  },
+  {
+    "type": "word",
+    "text": "increasingly",
+    "start": 62.67,
+    "end": 63.53
+  },
+  {
+    "type": "word",
+    "text": "unsustainable",
+    "start": 63.53,
+    "end": 64.58
+  },
+  {
+    "type": "word",
+    "text": "for",
+    "start": 64.58,
+    "end": 64.87
+  },
+  {
+    "type": "word",
+    "text": "the",
+    "start": 64.87,
+    "end": 65.06
+  },
+  {
+    "type": "word",
+    "text": "government",
+    "start": 65.06,
+    "end": 65.64
+  },
+  {
+    "type": "word",
+    "text": "itself.",
+    "start": 65.64,
+    "end": 66.21
+  },
+  {
+    "type": "visual",
+    "text": "[CHART type=\"bar\" data=\"Q1-2025,Q3-2025,Q1-2026:12,15,18\" label=\"Debt Servicing % of Fed Revenue\"]",
+    "start": 66.31,
+    "end": 66.31
+  },
+  {
+    "type": "word",
+    "text": "On",
+    "start": 66.4,
+    "end": 66.69
+  },
+  {
+    "type": "word",
+    "text": "March",
+    "start": 66.69,
+    "end": 67.17
+  },
+  {
+    "type": "word",
+    "text": "27,",
+    "start": 67.17,
+    "end": 67.75
+  },
+  {
+    "type": "word",
+    "text": "2026,",
+    "start": 67.75,
+    "end": 68.42
+  },
+  {
+    "type": "word",
+    "text": "Deloitte",
+    "start": 68.42,
+    "end": 69.09
+  },
+  {
+    "type": "word",
+    "text": "published",
+    "start": 69.09,
+    "end": 69.76
+  },
+  {
+    "type": "word",
+    "text": "a",
+    "start": 69.76,
+    "end": 69.95
+  },
+  {
+    "type": "word",
+    "text": "report",
+    "start": 69.95,
+    "end": 70.53
+  },
+  {
+    "type": "word",
+    "text": "revealing",
+    "start": 70.53,
+    "end": 71.2
+  },
+  {
+    "type": "word",
+    "text": "that",
+    "start": 71.2,
+    "end": 71.48
+  },
+  {
+    "type": "word",
+    "text": "debt",
+    "start": 71.48,
+    "end": 71.87
+  },
+  {
+    "type": "word",
+    "text": "servicing",
+    "start": 71.87,
+    "end": 72.63
+  },
+  {
+    "type": "word",
+    "text": "now",
+    "start": 72.63,
+    "end": 72.92
+  },
+  {
+    "type": "word",
+    "text": "consumes",
+    "start": 72.92,
+    "end": 73.59
+  },
+  {
+    "type": "word",
+    "text": "18",
+    "start": 73.59,
+    "end": 74.07
+  },
+  {
+    "type": "word",
+    "text": "percent",
+    "start": 74.07,
+    "end": 74.65
+  },
+  {
+    "type": "word",
+    "text": "of",
+    "start": 74.65,
+    "end": 74.84
+  },
+  {
+    "type": "word",
+    "text": "federal",
+    "start": 74.84,
+    "end": 75.41
+  },
+  {
+    "type": "word",
+    "text": "revenues.",
+    "start": 75.41,
+    "end": 76.08
+  },
+  {
+    "type": "marker",
+    "text": "[BEAT]",
+    "start": 76.18,
+    "end": 76.66
+  },
+  {
+    "type": "word",
+    "text": "Eighteen",
+    "start": 76.75,
+    "end": 77.42
+  },
+  {
+    "type": "word",
+    "text": "percent.",
+    "start": 77.42,
+    "end": 78.1
+  },
+  {
+    "type": "word",
+    "text": "Every",
+    "start": 78.19,
+    "end": 78.58
+  },
+  {
+    "type": "word",
+    "text": "single",
+    "start": 78.58,
+    "end": 79.06
+  },
+  {
+    "type": "word",
+    "text": "dollar",
+    "start": 79.06,
+    "end": 79.53
+  },
+  {
+    "type": "word",
+    "text": "collected",
+    "start": 79.53,
+    "end": 80.21
+  },
+  {
+    "type": "word",
+    "text": "in",
+    "start": 80.21,
+    "end": 80.4
+  },
+  {
+    "type": "word",
+    "text": "taxes",
+    "start": 80.4,
+    "end": 80.97
+  },
+  {
+    "type": "word",
+    "text": "sees",
+    "start": 80.97,
+    "end": 81.36
+  },
+  {
+    "type": "word",
+    "text": "nearly",
+    "start": 81.36,
+    "end": 81.93
+  },
+  {
+    "type": "word",
+    "text": "a",
+    "start": 81.93,
+    "end": 82.12
+  },
+  {
+    "type": "word",
+    "text": "fifth",
+    "start": 82.12,
+    "end": 82.6
+  },
+  {
+    "type": "word",
+    "text": "vanish",
+    "start": 82.6,
+    "end": 83.18
+  },
+  {
+    "type": "word",
+    "text": "instantly",
+    "start": 83.18,
+    "end": 83.85
+  },
+  {
+    "type": "word",
+    "text": "just",
+    "start": 83.85,
+    "end": 84.23
+  },
+  {
+    "type": "word",
+    "text": "to",
+    "start": 84.23,
+    "end": 84.52
+  },
+  {
+    "type": "word",
+    "text": "pay",
+    "start": 84.52,
+    "end": 84.81
+  },
+  {
+    "type": "word",
+    "text": "the",
+    "start": 84.81,
+    "end": 85
+  },
+  {
+    "type": "word",
+    "text": "interest",
+    "start": 85,
+    "end": 85.57
+  },
+  {
+    "type": "word",
+    "text": "on",
+    "start": 85.57,
+    "end": 85.86
+  },
+  {
+    "type": "word",
+    "text": "existing",
+    "start": 85.86,
+    "end": 86.53
+  },
+  {
+    "type": "word",
+    "text": "obligations.",
+    "start": 86.53,
+    "end": 87.39
+  },
+  {
+    "type": "word",
+    "text": "If",
+    "start": 87.49,
+    "end": 87.68
+  },
+  {
+    "type": "word",
+    "text": "rates",
+    "start": 87.68,
+    "end": 88.16
+  },
+  {
+    "type": "word",
+    "text": "stay",
+    "start": 88.16,
+    "end": 88.54
+  },
+  {
+    "type": "word",
+    "text": "this",
+    "start": 88.54,
+    "end": 88.93
+  },
+  {
+    "type": "word",
+    "text": "high",
+    "start": 88.93,
+    "end": 89.31
+  },
+  {
+    "type": "word",
+    "text": "through",
+    "start": 89.31,
+    "end": 89.69
+  },
+  {
+    "type": "word",
+    "text": "2027,",
+    "start": 89.69,
+    "end": 90.36
+  },
+  {
+    "type": "word",
+    "text": "that",
+    "start": 90.36,
+    "end": 90.75
+  },
+  {
+    "type": "word",
+    "text": "percentage",
+    "start": 90.75,
+    "end": 91.51
+  },
+  {
+    "type": "word",
+    "text": "is",
+    "start": 91.51,
+    "end": 91.7
+  },
+  {
+    "type": "word",
+    "text": "mathematically",
+    "start": 91.7,
+    "end": 92.57
+  },
+  {
+    "type": "word",
+    "text": "guaranteed",
+    "start": 92.57,
+    "end": 93.33
+  },
+  {
+    "type": "word",
+    "text": "to",
+    "start": 93.33,
+    "end": 93.62
+  },
+  {
+    "type": "word",
+    "text": "climb,",
+    "start": 93.62,
+    "end": 94.2
+  },
+  {
+    "type": "word",
+    "text": "threatening",
+    "start": 94.2,
+    "end": 94.87
+  },
+  {
+    "type": "word",
+    "text": "to",
+    "start": 94.87,
+    "end": 95.15
+  },
+  {
+    "type": "word",
+    "text": "crowd",
+    "start": 95.15,
+    "end": 95.54
+  },
+  {
+    "type": "word",
+    "text": "out",
+    "start": 95.54,
+    "end": 95.92
+  },
+  {
+    "type": "word",
+    "text": "standard",
+    "start": 95.92,
+    "end": 96.59
+  },
+  {
+    "type": "word",
+    "text": "government",
+    "start": 96.59,
+    "end": 97.26
+  },
+  {
+    "type": "word",
+    "text": "spending.",
+    "start": 97.26,
+    "end": 98
+  }
+]

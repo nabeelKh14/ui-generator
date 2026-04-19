@@ -127,7 +127,7 @@ export async function fetchNews(
       
       if (res.ok) {
         const data = await res.json();
-        return data.articles?.slice(0, maxResults).map((a: any) => ({
+        return data.articles?.slice(0, maxResults).map((a: { title?: string; description?: string; source?: { name?: string }; url?: string; image?: string; publishedAt?: string }) => ({
           title: a.title,
           description: a.description,
           source: a.source?.name,
@@ -146,7 +146,7 @@ export async function fetchNews(
     
     if (rssRes.ok) {
       const rssData = await rssRes.json();
-      return rssData.items?.slice(0, maxResults).map((item: any) => ({
+      return rssData.items?.slice(0, maxResults).map((item: { title?: string; description?: string; author?: string; link?: string; thumbnail?: string; enclosure?: { link?: string }; pubDate?: string }) => ({
         title: item.title,
         description: item.description?.replace(/<[^>]*>/g, "").slice(0, 200),
         source: item.author || "Google News",

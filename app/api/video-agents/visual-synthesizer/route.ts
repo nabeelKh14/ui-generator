@@ -160,7 +160,9 @@ interface VisualEntity {
   suggestedDuration: number;
   componentSpec: ComponentSpec;
   performanceHint: PerformanceHint;
-  // NEW (Phase 6):
+  targetBeats: number[];
+  complexity: 'simple' | 'moderate' | 'complex';
+  minScreenTime: number;
   timing?: TimingSpec;
   lowerThirdSpec?: LowerThirdSpec;
   captionSpec?: CaptionSpec;
@@ -177,17 +179,44 @@ interface PerBeatAnalysis {
   suggestedVisualType?: string;
 }
 
+interface EmotionalArcPoint {
+  beat: number;
+  tone: string;
+  transition?: string;
+  intensity?: number;
+}
+
+interface PacingZone {
+  start: number;
+  end: number;
+  label: string;
+}
+
+interface PacingProfile {
+  peakZones?: PacingZone[];
+  restZones?: PacingZone[];
+  averagePace?: string;
+}
+
+interface HardClaimItem {
+  claim: string;
+  beat?: number;
+  confidence?: number;
+  needsVisual?: boolean;
+}
+
 interface Analysis {
-  emotionalArc?: string;
-  pacingProfile?: string;
+  emotionalArc?: EmotionalArcPoint[];
+  pacingProfile?: PacingProfile;
   perBeatAnalysis?: PerBeatAnalysis[];
-  hardClaims?: string[];
+  hardClaims?: HardClaimItem[];
   keyConcepts?: string[];
   technicalDepthScore?: number;
   visualOpportunityScore?: number;
   complexityScore?: number;
   infoTypeDistribution?: Record<string, number>;
   estimatedDuration?: number;
+  narrativeBeats?: PerBeatAnalysis[];
   [key: string]: unknown;
 }
 
@@ -307,8 +336,20 @@ export async function POST(req: Request) {
 
     const estimatedDuration = analysis?.estimatedDuration ?? 180;
     const beats = analysis?.perBeatAnalysis || [];
-    const minVisualEntities = Math.max(1, Math.ceil(estimatedDuration / 45));
-    const minPrimaryEntities = Math.max(1, beats.length);
+    const minVisualEntities = Math.max(1, Math.ceil(estimatedDuration / 8));
+    const minPrimaryEntities = beats.reduce((sum, beat) => {
+      let base = 1;
+      if (beat.narrativeJob === 'comparison' || beat.narrativeJob === 'evidence') base = 2;
+      if (beat.dataAvailability === 'hard_numbers') base += 1;
+      return sum + base;
+    }, 0);
+
+    const emotionalArc = analysis?.emotionalArc || [];
+    const hardClaims = analysis?.hardClaims || [];
+    const keyConcepts = analysis?.keyConcepts || [];
+    const peakZones = analysis?.pacingProfile?.peakZones || [];
+    const restZones = analysis?.pacingProfile?.restZones || [];
+    const narrativeBeats = analysis?.narrativeBeats || [];
 
     const userPrompt = `
 You are the Visual Synthesis Agent for YouTube-quality videos. For each visual entity you produce, you MUST generate a complete, composable React component spec — not a description. Think in terms of editable props, animation parameters, and performance budgets.
@@ -344,8 +385,43 @@ Use analysis.perBeatAnalysis to guide synthesis:
 - For narrativeJob=takeaway → data_monument, counter_number
 - Use emotionalTone to select animation easing and duration
 
+USE COMPLETE ANALYSIS CONTEXT:
+
+### Emotional Arc → Animation Easing
+- Arc shape "rising" → use energetic animations (spring, elastic)
+- Arc shape "falling" → use contemplative animations (easeInOut)
+- Arc shape "wave" → alternate high/low intensity
+- Arc shape "mountain" → build to peak, then release
+
+### Pacing Profile → Entity Distribution
+- peakZones: Place primary entities with high-intensity animations in these time ranges
+- restZones: Use simpler, lower-intensity animations (fade_in only)
+- averagePace: fast → more entities per beat; slow → fewer, more detailed
+
+### Hard Claims → Evidence Visuals
+For each hard claim in analysis.hardClaims:
+- Create entity with priority: "primary"
+- Mark synthesis_reason: "evidence for hard claim: [claim text]"
+- Set animation_hint to "draw_path" (proof reveal style)
+
+### Key Concepts → Prioritized Placement
+- analysis.keyConcepts should appear in primary placement with high intensity
+- Ensure at least one entity per key concept
+
+### Narrative Beats
+- Use analysis.narrativeBeats to determine scene boundaries
+- Each beat should have at least one primary entity
+
 Mark each as: source: "synthesized"
 Mark synthesis_reason with specific rationale from perBeatAnalysis
+
+For each entity, ALSO determine:
+- targetBeats: which narrative beat indices this entity serves (e.g., [0, 1] for beat 0-1)
+- complexity: "simple" (1 component, 2-4s) | "moderate" (2-3 components, 4-6s) | "complex" (4+ components, 6-10s)
+- minScreenTime: minimum seconds needed for the visual to land and be readable
+
+All entities in the same beat should have their targetBeats include that beat index.
+Entities serving comparison/evidence beats should have complexity: "complex" and higher minScreenTime.
 
 ---
 
@@ -451,8 +527,11 @@ ${PERFORMANCE_COMPOSABILITY_RULES}
 ---
 
 ## MINIMUM COVERAGE RULE
-- Minimum 1 entity per 45 seconds → minimum ${minVisualEntities} entities
-- Minimum 1 primary priority per narrative beat → minimum ${minPrimaryEntities} primary entities
+- Minimum 1 entity per 8 seconds → minimum ${minVisualEntities} entities
+- Dynamic allocation based on narrative complexity:
+  - comparison/evidence beats: 2 entities
+  - hard_numbers data: +1 entity
+  - Minimum ${minPrimaryEntities} primary entities across all beats
 - If explicit references insufficient, synthesize the difference
 
 ---
@@ -492,6 +571,9 @@ Return ONLY valid JSON:
       "suggestedDuration": number,
       "componentSpec": { ... },
       "performanceHint": { "cost": "low", "gpuIntensive": false, "layerCount": 1, "suggestsLazyLoad": false },
+      "targetBeats": [0, 1],
+      "complexity": "simple" | "moderate" | "complex",
+      "minScreenTime": number,
       "timing": { "startFrame": 0, "endFrame": 180, "durationFrames": 180, "transitionIn": "fade", "transitionOut": "fade" },
       "lowerThirdSpec": { "show": false, "position": "left", "content": "", "style": "minimal" },
       "captionSpec": { "show": false, "source": "transcript", "position": "bottom", "style": "box", "maxLines": 2 },
@@ -587,6 +669,11 @@ Return ONLY valid JSON. No markdown formatting, no explanation outside the JSON.
       estimatedSceneCoverage: `${Math.min(100, Math.round((visualEntities.length / Math.max(1, minVisualEntities)) * 100))}%`,
       needsExternalImages: visualEntities.some((v: VisualEntity) => v.type === 'map' || v.type === 'globe'),
       performanceWarnings,
+      hardClaimsCovered: hardClaims.length > 0 ? 'yes' : 'no',
+      keyConceptsCount: keyConcepts.length,
+      peakZoneCount: peakZones.length,
+      restZoneCount: restZones.length,
+      narrativeBeatsCount: narrativeBeats.length,
     };
 
     return NextResponse.json({

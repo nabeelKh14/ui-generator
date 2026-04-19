@@ -1,0 +1,740 @@
+[
+  {
+    "type": "word",
+    "text": "On",
+    "start": 0,
+    "end": 0.2
+  },
+  {
+    "type": "word",
+    "text": "April",
+    "start": 0.2,
+    "end": 0.6
+  },
+  {
+    "type": "word",
+    "text": "11th,",
+    "start": 0.6,
+    "end": 1.1
+  },
+  {
+    "type": "word",
+    "text": "the",
+    "start": 1.1,
+    "end": 1.25
+  },
+  {
+    "type": "word",
+    "text": "CEOs",
+    "start": 1.25,
+    "end": 1.7
+  },
+  {
+    "type": "word",
+    "text": "of",
+    "start": 1.7,
+    "end": 1.85
+  },
+  {
+    "type": "word",
+    "text": "OpenAI,",
+    "start": 1.85,
+    "end": 2.5
+  },
+  {
+    "type": "word",
+    "text": "Google,",
+    "start": 2.5,
+    "end": 2.9
+  },
+  {
+    "type": "word",
+    "text": "Microsoft,",
+    "start": 2.9,
+    "end": 3.6
+  },
+  {
+    "type": "word",
+    "text": "and",
+    "start": 3.6,
+    "end": 3.8
+  },
+  {
+    "type": "word",
+    "text": "CrowdStrike",
+    "start": 3.8,
+    "end": 4.6
+  },
+  {
+    "type": "word",
+    "text": "walked",
+    "start": 4.6,
+    "end": 5
+  },
+  {
+    "type": "word",
+    "text": "into",
+    "start": 5,
+    "end": 5.3
+  },
+  {
+    "type": "word",
+    "text": "a",
+    "start": 5.3,
+    "end": 5.4
+  },
+  {
+    "type": "word",
+    "text": "highly",
+    "start": 5.4,
+    "end": 5.8
+  },
+  {
+    "type": "word",
+    "text": "secure",
+    "start": 5.8,
+    "end": 6.3
+  },
+  {
+    "type": "word",
+    "text": "room",
+    "start": 6.3,
+    "end": 6.6
+  },
+  {
+    "type": "word",
+    "text": "with",
+    "start": 6.6,
+    "end": 6.8
+  },
+  {
+    "type": "word",
+    "text": "top",
+    "start": 6.8,
+    "end": 7.1
+  },
+  {
+    "type": "word",
+    "text": "US",
+    "start": 7.1,
+    "end": 7.4
+  },
+  {
+    "type": "word",
+    "text": "government",
+    "start": 7.4,
+    "end": 8.1
+  },
+  {
+    "type": "word",
+    "text": "officials.",
+    "start": 8.1,
+    "end": 8.8
+  },
+  {
+    "type": "marker",
+    "text": "[PAUSE]",
+    "start": 8.8,
+    "end": 9.5
+  },
+  {
+    "type": "visual",
+    "text": "[TIMELINE event=\"Closed-Door Meeting\"]",
+    "start": 9.5,
+    "end": 9.5
+  },
+  {
+    "type": "marker",
+    "text": "[EMPHASIS]",
+    "start": 9.5,
+    "end": 9.6
+  },
+  {
+    "type": "word",
+    "text": "Think",
+    "start": 9.6,
+    "end": 10
+  },
+  {
+    "type": "word",
+    "text": "about",
+    "start": 10,
+    "end": 10.4
+  },
+  {
+    "type": "word",
+    "text": "that.",
+    "start": 10.4,
+    "end": 10.8
+  },
+  {
+    "type": "marker",
+    "text": "[PAUSE]",
+    "start": 10.8,
+    "end": 11.5
+  },
+  {
+    "type": "word",
+    "text": "These",
+    "start": 11.5,
+    "end": 11.8
+  },
+  {
+    "type": "word",
+    "text": "are",
+    "start": 11.8,
+    "end": 12
+  },
+  {
+    "type": "word",
+    "text": "bitter",
+    "start": 12,
+    "end": 12.4
+  },
+  {
+    "type": "word",
+    "text": "corporate",
+    "start": 12.4,
+    "end": 13
+  },
+  {
+    "type": "word",
+    "text": "rivals.",
+    "start": 13,
+    "end": 13.6
+  },
+  {
+    "type": "word",
+    "text": "They",
+    "start": 13.6,
+    "end": 13.8
+  },
+  {
+    "type": "word",
+    "text": "spend",
+    "start": 13.8,
+    "end": 14.2
+  },
+  {
+    "type": "word",
+    "text": "billions",
+    "start": 14.2,
+    "end": 14.8
+  },
+  {
+    "type": "word",
+    "text": "trying",
+    "start": 14.8,
+    "end": 15.3
+  },
+  {
+    "type": "word",
+    "text": "to",
+    "start": 15.3,
+    "end": 15.5
+  },
+  {
+    "type": "word",
+    "text": "destroy",
+    "start": 15.5,
+    "end": 16.1
+  },
+  {
+    "type": "word",
+    "text": "each",
+    "start": 16.1,
+    "end": 16.4
+  },
+  {
+    "type": "word",
+    "text": "other.",
+    "start": 16.4,
+    "end": 16.9
+  },
+  {
+    "type": "marker",
+    "text": "[PAUSE]",
+    "start": 16.9,
+    "end": 17.2
+  },
+  {
+    "type": "word",
+    "text": "They",
+    "start": 17.2,
+    "end": 17.4
+  },
+  {
+    "type": "word",
+    "text": "don't",
+    "start": 17.4,
+    "end": 17.8
+  },
+  {
+    "type": "word",
+    "text": "hold",
+    "start": 17.8,
+    "end": 18.2
+  },
+  {
+    "type": "word",
+    "text": "joint,",
+    "start": 18.2,
+    "end": 18.7
+  },
+  {
+    "type": "word",
+    "text": "closed-door",
+    "start": 18.7,
+    "end": 19.5
+  },
+  {
+    "type": "word",
+    "text": "meetings",
+    "start": 19.5,
+    "end": 20.1
+  },
+  {
+    "type": "word",
+    "text": "unless",
+    "start": 20.1,
+    "end": 20.6
+  },
+  {
+    "type": "word",
+    "text": "something",
+    "start": 20.6,
+    "end": 21.2
+  },
+  {
+    "type": "word",
+    "text": "massive",
+    "start": 21.2,
+    "end": 21.8
+  },
+  {
+    "type": "word",
+    "text": "forces",
+    "start": 21.8,
+    "end": 22.3
+  },
+  {
+    "type": "word",
+    "text": "their",
+    "start": 22.3,
+    "end": 22.6
+  },
+  {
+    "type": "word",
+    "text": "hand.",
+    "start": 22.6,
+    "end": 23.2
+  },
+  {
+    "type": "marker",
+    "text": "[PAUSE]",
+    "start": 23.2,
+    "end": 24
+  },
+  {
+    "type": "word",
+    "text": "So",
+    "start": 24,
+    "end": 24.3
+  },
+  {
+    "type": "word",
+    "text": "what",
+    "start": 24.3,
+    "end": 24.6
+  },
+  {
+    "type": "word",
+    "text": "brought",
+    "start": 24.6,
+    "end": 25
+  },
+  {
+    "type": "word",
+    "text": "them",
+    "start": 25,
+    "end": 25.3
+  },
+  {
+    "type": "word",
+    "text": "all",
+    "start": 25.3,
+    "end": 25.5
+  },
+  {
+    "type": "word",
+    "text": "to",
+    "start": 25.5,
+    "end": 25.6
+  },
+  {
+    "type": "word",
+    "text": "the",
+    "start": 25.6,
+    "end": 25.7
+  },
+  {
+    "type": "word",
+    "text": "same",
+    "start": 25.7,
+    "end": 26.1
+  },
+  {
+    "type": "word",
+    "text": "table?",
+    "start": 26.1,
+    "end": 26.7
+  },
+  {
+    "type": "marker",
+    "text": "[PAUSE]",
+    "start": 26.7,
+    "end": 27.5
+  },
+  {
+    "type": "word",
+    "text": "A",
+    "start": 27.5,
+    "end": 27.6
+  },
+  {
+    "type": "word",
+    "text": "single,",
+    "start": 27.6,
+    "end": 28.2
+  },
+  {
+    "type": "word",
+    "text": "unreleased",
+    "start": 28.2,
+    "end": 29
+  },
+  {
+    "type": "word",
+    "text": "AI",
+    "start": 29,
+    "end": 29.3
+  },
+  {
+    "type": "word",
+    "text": "model",
+    "start": 29.3,
+    "end": 29.8
+  },
+  {
+    "type": "word",
+    "text": "from",
+    "start": 29.8,
+    "end": 30.1
+  },
+  {
+    "type": "word",
+    "text": "Anthropic",
+    "start": 30.1,
+    "end": 30.8
+  },
+  {
+    "type": "word",
+    "text": "called",
+    "start": 30.8,
+    "end": 31.2
+  },
+  {
+    "type": "word",
+    "text": "Mythos.",
+    "start": 31.2,
+    "end": 31.9
+  },
+  {
+    "type": "visual",
+    "text": "[CHART type=\"node\" data=\"Anthropic Mythos\" label=\"AI Model\"]",
+    "start": 31.9,
+    "end": 31.9
+  },
+  {
+    "type": "marker",
+    "text": "[PAUSE]",
+    "start": 31.9,
+    "end": 32.5
+  },
+  {
+    "type": "word",
+    "text": "And",
+    "start": 32.5,
+    "end": 32.8
+  },
+  {
+    "type": "word",
+    "text": "the",
+    "start": 32.8,
+    "end": 32.9
+  },
+  {
+    "type": "word",
+    "text": "rumors",
+    "start": 32.9,
+    "end": 33.4
+  },
+  {
+    "type": "word",
+    "text": "surrounding",
+    "start": 33.4,
+    "end": 34.2
+  },
+  {
+    "type": "word",
+    "text": "its",
+    "start": 34.2,
+    "end": 34.4
+  },
+  {
+    "type": "word",
+    "text": "capabilities",
+    "start": 34.4,
+    "end": 35.3
+  },
+  {
+    "type": "word",
+    "text": "are",
+    "start": 35.3,
+    "end": 35.5
+  },
+  {
+    "type": "word",
+    "text": "tearing",
+    "start": 35.5,
+    "end": 36
+  },
+  {
+    "type": "word",
+    "text": "the",
+    "start": 36,
+    "end": 36.1
+  },
+  {
+    "type": "word",
+    "text": "tech",
+    "start": 36.1,
+    "end": 36.4
+  },
+  {
+    "type": "word",
+    "text": "world",
+    "start": 36.4,
+    "end": 36.8
+  },
+  {
+    "type": "word",
+    "text": "apart.",
+    "start": 36.8,
+    "end": 37.4
+  },
+  {
+    "type": "marker",
+    "text": "[PAUSE]",
+    "start": 37.4,
+    "end": 38
+  },
+  {
+    "type": "marker",
+    "text": "[FAST]",
+    "start": 38,
+    "end": 38.1
+  },
+  {
+    "type": "word",
+    "text": "Are",
+    "start": 38.1,
+    "end": 38.3
+  },
+  {
+    "type": "word",
+    "text": "we",
+    "start": 38.3,
+    "end": 38.4
+  },
+  {
+    "type": "word",
+    "text": "looking",
+    "start": 38.4,
+    "end": 38.8
+  },
+  {
+    "type": "word",
+    "text": "at",
+    "start": 38.8,
+    "end": 39
+  },
+  {
+    "type": "word",
+    "text": "a",
+    "start": 39,
+    "end": 39.1
+  },
+  {
+    "type": "word",
+    "text": "genuine",
+    "start": 39.1,
+    "end": 39.6
+  },
+  {
+    "type": "word",
+    "text": "leap",
+    "start": 39.6,
+    "end": 40
+  },
+  {
+    "type": "word",
+    "text": "in",
+    "start": 40,
+    "end": 40.2
+  },
+  {
+    "type": "word",
+    "text": "autonomous",
+    "start": 40.2,
+    "end": 41
+  },
+  {
+    "type": "word",
+    "text": "cyber-capabilities?",
+    "start": 41,
+    "end": 42
+  },
+  {
+    "type": "marker",
+    "text": "[PAUSE]",
+    "start": 42,
+    "end": 42.5
+  },
+  {
+    "type": "marker",
+    "text": "[SLOW]",
+    "start": 42.5,
+    "end": 42.6
+  },
+  {
+    "type": "word",
+    "text": "Or",
+    "start": 42.6,
+    "end": 42.9
+  },
+  {
+    "type": "word",
+    "text": "is",
+    "start": 42.9,
+    "end": 43.1
+  },
+  {
+    "type": "word",
+    "text": "this",
+    "start": 43.1,
+    "end": 43.4
+  },
+  {
+    "type": "word",
+    "text": "the",
+    "start": 43.4,
+    "end": 43.5
+  },
+  {
+    "type": "word",
+    "text": "most",
+    "start": 43.5,
+    "end": 43.9
+  },
+  {
+    "type": "word",
+    "text": "elaborate",
+    "start": 43.9,
+    "end": 44.7
+  },
+  {
+    "type": "word",
+    "text": "corporate",
+    "start": 44.7,
+    "end": 45.4
+  },
+  {
+    "type": "word",
+    "text": "power",
+    "start": 45.4,
+    "end": 45.8
+  },
+  {
+    "type": "word",
+    "text": "grab",
+    "start": 45.8,
+    "end": 46.2
+  },
+  {
+    "type": "word",
+    "text": "we've",
+    "start": 46.2,
+    "end": 46.6
+  },
+  {
+    "type": "word",
+    "text": "ever",
+    "start": 46.6,
+    "end": 47
+  },
+  {
+    "type": "word",
+    "text": "seen?",
+    "start": 47,
+    "end": 47.6
+  },
+  {
+    "type": "marker",
+    "text": "[PAUSE]",
+    "start": 47.6,
+    "end": 48.2
+  },
+  {
+    "type": "word",
+    "text": "Let's",
+    "start": 48.2,
+    "end": 48.6
+  },
+  {
+    "type": "word",
+    "text": "look",
+    "start": 48.6,
+    "end": 48.9
+  },
+  {
+    "type": "word",
+    "text": "at",
+    "start": 48.9,
+    "end": 49.1
+  },
+  {
+    "type": "word",
+    "text": "the",
+    "start": 49.1,
+    "end": 49.2
+  },
+  {
+    "type": "word",
+    "text": "actual",
+    "start": 49.2,
+    "end": 49.7
+  },
+  {
+    "type": "word",
+    "text": "data.",
+    "start": 49.7,
+    "end": 50.2
+  },
+  {
+    "type": "visual",
+    "text": "[CHART type=\"bar\" data=\"Actual Data\" label=\"Analysis\"]",
+    "start": 50.2,
+    "end": 50.2
+  }
+]

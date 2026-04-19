@@ -8,7 +8,8 @@
     "start": "next start",
     "lint": "eslint",
     "test": "vitest run",
-    "test:watch": "vitest"
+    "test:watch": "vitest",
+    "backfill-renders": "npx tsx scripts/backfill-renders.ts"
   },
   "dependencies": {
     "@elevenlabs/client": "^1.1.1",

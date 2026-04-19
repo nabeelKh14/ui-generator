@@ -1,0 +1,650 @@
+[
+  {
+    "type": "word",
+    "text": "On",
+    "start": 0,
+    "end": 0.2
+  },
+  {
+    "type": "word",
+    "text": "April",
+    "start": 0.2,
+    "end": 0.7
+  },
+  {
+    "type": "word",
+    "text": "11th,",
+    "start": 0.7,
+    "end": 1.2
+  },
+  {
+    "type": "word",
+    "text": "the",
+    "start": 1.2,
+    "end": 1.4
+  },
+  {
+    "type": "word",
+    "text": "CEOs",
+    "start": 1.4,
+    "end": 1.8
+  },
+  {
+    "type": "word",
+    "text": "of",
+    "start": 1.8,
+    "end": 2
+  },
+  {
+    "type": "word",
+    "text": "OpenAI,",
+    "start": 2,
+    "end": 2.7
+  },
+  {
+    "type": "word",
+    "text": "Google,",
+    "start": 2.7,
+    "end": 3.2
+  },
+  {
+    "type": "word",
+    "text": "Microsoft,",
+    "start": 3.2,
+    "end": 3.9
+  },
+  {
+    "type": "word",
+    "text": "and",
+    "start": 3.9,
+    "end": 4.1
+  },
+  {
+    "type": "word",
+    "text": "CrowdStrike",
+    "start": 4.1,
+    "end": 4.8
+  },
+  {
+    "type": "word",
+    "text": "walked",
+    "start": 4.8,
+    "end": 5.2
+  },
+  {
+    "type": "word",
+    "text": "into",
+    "start": 5.2,
+    "end": 5.5
+  },
+  {
+    "type": "word",
+    "text": "a",
+    "start": 5.5,
+    "end": 5.6
+  },
+  {
+    "type": "word",
+    "text": "highly",
+    "start": 5.6,
+    "end": 6.1
+  },
+  {
+    "type": "word",
+    "text": "secure",
+    "start": 6.1,
+    "end": 6.6
+  },
+  {
+    "type": "word",
+    "text": "room",
+    "start": 6.6,
+    "end": 6.9
+  },
+  {
+    "type": "word",
+    "text": "with",
+    "start": 6.9,
+    "end": 7.1
+  },
+  {
+    "type": "word",
+    "text": "top",
+    "start": 7.1,
+    "end": 7.4
+  },
+  {
+    "type": "word",
+    "text": "US",
+    "start": 7.4,
+    "end": 7.7
+  },
+  {
+    "type": "word",
+    "text": "government",
+    "start": 7.7,
+    "end": 8.3
+  },
+  {
+    "type": "word",
+    "text": "officials.",
+    "start": 8.3,
+    "end": 8.9
+  },
+  {
+    "type": "word",
+    "text": "Think",
+    "start": 8.9,
+    "end": 9.4
+  },
+  {
+    "type": "word",
+    "text": "about",
+    "start": 9.4,
+    "end": 9.8
+  },
+  {
+    "type": "word",
+    "text": "that.",
+    "start": 9.8,
+    "end": 10.3
+  },
+  {
+    "type": "word",
+    "text": "These",
+    "start": 10.3,
+    "end": 10.6
+  },
+  {
+    "type": "word",
+    "text": "are",
+    "start": 10.6,
+    "end": 10.8
+  },
+  {
+    "type": "word",
+    "text": "bitter",
+    "start": 10.8,
+    "end": 11.3
+  },
+  {
+    "type": "word",
+    "text": "corporate",
+    "start": 11.3,
+    "end": 11.9
+  },
+  {
+    "type": "word",
+    "text": "rivals.",
+    "start": 11.9,
+    "end": 12.5
+  },
+  {
+    "type": "word",
+    "text": "They",
+    "start": 12.5,
+    "end": 12.8
+  },
+  {
+    "type": "word",
+    "text": "spend",
+    "start": 12.8,
+    "end": 13.2
+  },
+  {
+    "type": "word",
+    "text": "billions",
+    "start": 13.2,
+    "end": 13.8
+  },
+  {
+    "type": "word",
+    "text": "trying",
+    "start": 13.8,
+    "end": 14.2
+  },
+  {
+    "type": "word",
+    "text": "to",
+    "start": 14.2,
+    "end": 14.4
+  },
+  {
+    "type": "word",
+    "text": "destroy",
+    "start": 14.4,
+    "end": 15
+  },
+  {
+    "type": "word",
+    "text": "each",
+    "start": 15,
+    "end": 15.3
+  },
+  {
+    "type": "word",
+    "text": "other.",
+    "start": 15.3,
+    "end": 15.8
+  },
+  {
+    "type": "word",
+    "text": "They",
+    "start": 15.8,
+    "end": 16
+  },
+  {
+    "type": "word",
+    "text": "don't",
+    "start": 16,
+    "end": 16.4
+  },
+  {
+    "type": "word",
+    "text": "hold",
+    "start": 16.4,
+    "end": 16.7
+  },
+  {
+    "type": "word",
+    "text": "joint,",
+    "start": 16.7,
+    "end": 17.2
+  },
+  {
+    "type": "word",
+    "text": "closed-door",
+    "start": 17.2,
+    "end": 17.9
+  },
+  {
+    "type": "word",
+    "text": "meetings",
+    "start": 17.9,
+    "end": 18.5
+  },
+  {
+    "type": "word",
+    "text": "unless",
+    "start": 18.5,
+    "end": 18.9
+  },
+  {
+    "type": "word",
+    "text": "something",
+    "start": 18.9,
+    "end": 19.4
+  },
+  {
+    "type": "word",
+    "text": "massive",
+    "start": 19.4,
+    "end": 20
+  },
+  {
+    "type": "word",
+    "text": "forces",
+    "start": 20,
+    "end": 20.5
+  },
+  {
+    "type": "word",
+    "text": "their",
+    "start": 20.5,
+    "end": 20.8
+  },
+  {
+    "type": "word",
+    "text": "hand.",
+    "start": 20.8,
+    "end": 21.3
+  },
+  {
+    "type": "word",
+    "text": "So",
+    "start": 21.3,
+    "end": 21.6
+  },
+  {
+    "type": "word",
+    "text": "what",
+    "start": 21.6,
+    "end": 21.9
+  },
+  {
+    "type": "word",
+    "text": "brought",
+    "start": 21.9,
+    "end": 22.3
+  },
+  {
+    "type": "word",
+    "text": "them",
+    "start": 22.3,
+    "end": 22.6
+  },
+  {
+    "type": "word",
+    "text": "all",
+    "start": 22.6,
+    "end": 22.8
+  },
+  {
+    "type": "word",
+    "text": "to",
+    "start": 22.8,
+    "end": 23
+  },
+  {
+    "type": "word",
+    "text": "the",
+    "start": 23,
+    "end": 23.1
+  },
+  {
+    "type": "word",
+    "text": "same",
+    "start": 23.1,
+    "end": 23.4
+  },
+  {
+    "type": "word",
+    "text": "table?",
+    "start": 23.4,
+    "end": 23.9
+  },
+  {
+    "type": "word",
+    "text": "A",
+    "start": 23.9,
+    "end": 24.1
+  },
+  {
+    "type": "word",
+    "text": "single,",
+    "start": 24.1,
+    "end": 24.7
+  },
+  {
+    "type": "word",
+    "text": "unreleased",
+    "start": 24.7,
+    "end": 25.4
+  },
+  {
+    "type": "word",
+    "text": "AI",
+    "start": 25.4,
+    "end": 25.7
+  },
+  {
+    "type": "word",
+    "text": "model",
+    "start": 25.7,
+    "end": 26.2
+  },
+  {
+    "type": "word",
+    "text": "from",
+    "start": 26.2,
+    "end": 26.5
+  },
+  {
+    "type": "word",
+    "text": "Anthropic",
+    "start": 26.5,
+    "end": 27.2
+  },
+  {
+    "type": "word",
+    "text": "called",
+    "start": 27.2,
+    "end": 27.6
+  },
+  {
+    "type": "word",
+    "text": "Mythos.",
+    "start": 27.6,
+    "end": 28.3
+  },
+  {
+    "type": "word",
+    "text": "And",
+    "start": 28.3,
+    "end": 28.6
+  },
+  {
+    "type": "word",
+    "text": "the",
+    "start": 28.6,
+    "end": 28.7
+  },
+  {
+    "type": "word",
+    "text": "rumors",
+    "start": 28.7,
+    "end": 29.2
+  },
+  {
+    "type": "word",
+    "text": "surrounding",
+    "start": 29.2,
+    "end": 29.8
+  },
+  {
+    "type": "word",
+    "text": "its",
+    "start": 29.8,
+    "end": 30.1
+  },
+  {
+    "type": "word",
+    "text": "capabilities",
+    "start": 30.1,
+    "end": 31
+  },
+  {
+    "type": "word",
+    "text": "are",
+    "start": 31,
+    "end": 31.2
+  },
+  {
+    "type": "word",
+    "text": "tearing",
+    "start": 31.2,
+    "end": 31.6
+  },
+  {
+    "type": "word",
+    "text": "the",
+    "start": 31.6,
+    "end": 31.8
+  },
+  {
+    "type": "word",
+    "text": "tech",
+    "start": 31.8,
+    "end": 32.2
+  },
+  {
+    "type": "word",
+    "text": "world",
+    "start": 32.2,
+    "end": 32.6
+  },
+  {
+    "type": "word",
+    "text": "apart.",
+    "start": 32.6,
+    "end": 33.1
+  },
+  {
+    "type": "word",
+    "text": "Are",
+    "start": 33.1,
+    "end": 33.3
+  },
+  {
+    "type": "word",
+    "text": "we",
+    "start": 33.3,
+    "end": 33.5
+  },
+  {
+    "type": "word",
+    "text": "looking",
+    "start": 33.5,
+    "end": 33.9
+  },
+  {
+    "type": "word",
+    "text": "at",
+    "start": 33.9,
+    "end": 34.1
+  },
+  {
+    "type": "word",
+    "text": "a",
+    "start": 34.1,
+    "end": 34.2
+  },
+  {
+    "type": "word",
+    "text": "genuine",
+    "start": 34.2,
+    "end": 34.8
+  },
+  {
+    "type": "word",
+    "text": "leap",
+    "start": 34.8,
+    "end": 35.1
+  },
+  {
+    "type": "word",
+    "text": "in",
+    "start": 35.1,
+    "end": 35.3
+  },
+  {
+    "type": "word",
+    "text": "autonomous",
+    "start": 35.3,
+    "end": 36.1
+  },
+  {
+    "type": "word",
+    "text": "cyber-capabilities?",
+    "start": 36.1,
+    "end": 37.3
+  },
+  {
+    "type": "word",
+    "text": "Or",
+    "start": 37.3,
+    "end": 37.5
+  },
+  {
+    "type": "word",
+    "text": "is",
+    "start": 37.5,
+    "end": 37.7
+  },
+  {
+    "type": "word",
+    "text": "this",
+    "start": 37.7,
+    "end": 37.9
+  },
+  {
+    "type": "word",
+    "text": "the",
+    "start": 37.9,
+    "end": 38.1
+  },
+  {
+    "type": "word",
+    "text": "most",
+    "start": 38.1,
+    "end": 38.5
+  },
+  {
+    "type": "word",
+    "text": "elaborate",
+    "start": 38.5,
+    "end": 39.2
+  },
+  {
+    "type": "word",
+    "text": "corporate",
+    "start": 39.2,
+    "end": 39.9
+  },
+  {
+    "type": "word",
+    "text": "power",
+    "start": 39.9,
+    "end": 40.4
+  },
+  {
+    "type": "word",
+    "text": "grab",
+    "start": 40.4,
+    "end": 40.9
+  },
+  {
+    "type": "word",
+    "text": "we've",
+    "start": 40.9,
+    "end": 41.2
+  },
+  {
+    "type": "word",
+    "text": "ever",
+    "start": 41.2,
+    "end": 41.5
+  },
+  {
+    "type": "word",
+    "text": "seen?",
+    "start": 41.5,
+    "end": 42.1
+  },
+  {
+    "type": "word",
+    "text": "Let's",
+    "start": 42.1,
+    "end": 42.5
+  },
+  {
+    "type": "word",
+    "text": "look",
+    "start": 42.5,
+    "end": 42.8
+  },
+  {
+    "type": "word",
+    "text": "at",
+    "start": 42.8,
+    "end": 43
+  },
+  {
+    "type": "word",
+    "text": "the",
+    "start": 43,
+    "end": 43.2
+  },
+  {
+    "type": "word",
+    "text": "actual",
+    "start": 43.2,
+    "end": 43.7
+  },
+  {
+    "type": "word",
+    "text": "data.",
+    "start": 43.7,
+    "end": 44.5
+  }
+]

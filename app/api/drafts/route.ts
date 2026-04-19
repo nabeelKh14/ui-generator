@@ -2,6 +2,23 @@ import { NextResponse } from 'next/server';
 import fs from 'fs';
 import path from 'path';
 
+interface DraftMetadata {
+  topic: string;
+  leadStory: string;
+  confidence: number;
+  stylePreset?: string;
+}
+
+interface Draft {
+  timestamp: string;
+  script: string;
+  article?: string;
+  audioFile?: string;
+  transcriptFile?: string;
+  metadata?: DraftMetadata;
+  createdAt: string;
+}
+
 export async function GET() {
   try {
     const draftsDir = path.join(process.cwd(), 'drafts');
@@ -22,22 +39,25 @@ export async function GET() {
           audioFile: meta.audioFile,
           transcriptFile: meta.transcriptFile,
           script: meta.script,
+          article: meta.article,
+          metadata: meta.metadata,
           createdAt: meta.createdAt,
-        };
+        } as Draft;
       } catch {
         return null;
       }
-    }).filter(Boolean).sort((a: any, b: any) => Number(b?.timestamp || 0) - Number(a?.timestamp || 0));
+    }).filter(Boolean).sort((a, b) => Number(b?.timestamp || 0) - Number(a?.timestamp || 0));
 
     return NextResponse.json({ drafts });
-  } catch (error: any) {
-    return NextResponse.json({ error: error.message }, { status: 500 });
+  } catch (error) {
+    const message = error instanceof Error ? error.message : 'Unknown error';
+    return NextResponse.json({ error: message }, { status: 500 });
   }
 }
 
 export async function POST(req: Request) {
   try {
-    const { script, audioFile, transcriptFile, transcript, systemPrompt } = await req.json();
+    const { script, article, audioFile, transcriptFile, metadata } = await req.json();
 
     const draftsDir = path.join(process.cwd(), 'drafts');
     if (!fs.existsSync(draftsDir)) {
@@ -50,16 +70,17 @@ export async function POST(req: Request) {
       audioFile: audioFile || '',
       transcriptFile: transcriptFile || '',
       script: script || '',
-      transcript: transcript || '',
-      systemPrompt: systemPrompt || '',
+      article: article || '',
+      metadata: metadata || null,
       createdAt: new Date().toISOString(),
     };
 
     fs.writeFileSync(path.join(draftsDir, `draft-${timestamp}.json`), JSON.stringify(draftMeta, null, 2));
 
     return NextResponse.json({ success: true, draftId: timestamp });
-  } catch (error: any) {
+  } catch (error) {
+    const message = error instanceof Error ? error.message : 'Unknown error';
     console.error('Error saving draft:', error);
-    return NextResponse.json({ error: error.message }, { status: 500 });
+    return NextResponse.json({ error: message }, { status: 500 });
   }
 }

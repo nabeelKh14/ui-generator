@@ -105,7 +105,7 @@ export type DesignSystemId =
   | "consulting"
   | "startup";
 
-interface DesignSystem {
+export interface DesignSystem {
   id: DesignSystemId;
   name: string;
   description: string;

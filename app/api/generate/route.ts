@@ -2,7 +2,6 @@ import { NextResponse } from "next/server";
 import { GoogleGenAI } from "@google/genai";
 import fs from "fs";
 import path from "path";
-import { stripVisualMarkers } from "../../../src/utils/visualMarkers";
 
 const MAX_CONSECUTIVE_FAILURES = 5;
 let consecutiveFailures = 0;
@@ -50,7 +49,8 @@ async function withRetry<T>(
       }
 
       const delay = options.baseDelay * Math.pow(2, attempt);
-      console.log(`Gemini retry ${attempt + 1}/${options.retries} after ${delay}ms: ${error.message}`);
+      const errMsg = (error as Error).message;
+      console.log(`Gemini retry ${attempt + 1}/${options.retries} after ${delay}ms: ${errMsg}`);
       await new Promise((resolve) => setTimeout(resolve, delay));
     }
   }
@@ -59,25 +59,9 @@ async function withRetry<T>(
   throw lastError!;
 }
 
-function scriptToSSML(script: string): string {
-  let ssml = script
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;");
-
-  ssml = ssml
-    .replace(/\[PAUSE\]/g, '<break time="1s"/>')
-    .replace(/\[BEAT\]/g, '<break time="0.5s"/>')
-    .replace(/\[EMPHASIS\]\s*(.+?)(?:\[\/EMPHASIS\]|$)/g, '<emphasis level="strong">$1</emphasis>')
-    .replace(/\[SLOW\]\s*(.+?)(?:\[\/SLOW\]|$)/g, '<prosody rate="slow">$1</prosody>')
-    .replace(/\[FAST\]\s*(.+?)(?:\[\/FAST\]|$)/g, '<prosody rate="fast">$1</prosody>');
-
-  return `<speak>${ssml}</speak>`;
-}
-
 function getTranscriptPrompt(originalScript: string): string {
   return `Listen to this audio and provide a JSON array with EXACTLY ONE WORD PER OBJECT.
-The original script is below:
+The script being spoken is:
 ---
 ${originalScript}
 ---
@@ -105,7 +89,7 @@ const MAX_SCRIPT_LENGTH = 50000;
 
 export async function POST(req: Request) {
   try {
-    const { script, voiceId, generateSSML = true } = await req.json();
+    const { script, voiceId } = await req.json();
 
     if (!script) {
       return NextResponse.json(
@@ -142,8 +126,7 @@ export async function POST(req: Request) {
       fs.mkdirSync(publicDir, { recursive: true });
     }
 
-    const plainScript = stripVisualMarkers(script);
-    const ssmlScript = generateSSML ? scriptToSSML(script) : null;
+    const plainScript = script;
 
     const firstFiveWords = plainScript
       .split(/\s+/)
@@ -154,10 +137,8 @@ export async function POST(req: Request) {
       .slice(0, 30) || "audio";
     const timestamp = Date.now().toString().slice(-8);
     const audioFileName = `${firstFiveWords}-${timestamp}.mp3`;
-    const audioSSMLFileName = `${firstFiveWords}-ssml-${timestamp}.mp3`;
     const transcriptFileName = `${firstFiveWords}-${timestamp}.json`;
     const audioPath = path.join(publicDir, audioFileName);
-    const audioSSMLPath = path.join(publicDir, audioSSMLFileName);
     const transcriptPath = path.join(publicDir, transcriptFileName);
 
     console.log("Generating audio with ElevenLabs...");
@@ -171,225 +152,101 @@ export async function POST(req: Request) {
       "Content-Type": "application/json",
     };
 
-    if (generateSSML && ssmlScript) {
-      const [ssmlResponse] = await Promise.all([
-        fetch(elevenLabsUrl, {
-          method: "POST",
-          headers,
-          body: JSON.stringify({
-            text: ssmlScript,
-            model_id: "eleven_multilingual_v2",
-            voice_settings: {
-              stability: 0.5,
-              similarity_boost: 0.5,
-            },
-          }),
-        }),
-      ]);
-
-      if (!ssmlResponse.ok) {
-        const errorText = await ssmlResponse.text();
-        throw new Error(
-          `ElevenLabs API Error: ${ssmlResponse.status} ${errorText}`,
-        );
-      }
-
-      const ssmlBuffer = Buffer.from(await ssmlResponse.arrayBuffer());
-      fs.writeFileSync(audioSSMLPath, ssmlBuffer);
-      console.log("SSML Audio saved to", audioSSMLPath);
-
-      const plainResponse = await fetch(elevenLabsUrl, {
-        method: "POST",
-        headers,
-        body: JSON.stringify({
-          text: plainScript,
-          model_id: "eleven_multilingual_v2",
-          voice_settings: {
-            stability: 0.5,
-            similarity_boost: 0.5,
-          },
-        }),
-      });
-
-      if (!plainResponse.ok) {
-        const errorText = await plainResponse.text();
-        throw new Error(
-          `ElevenLabs API Error: ${plainResponse.status} ${errorText}`,
-        );
-      }
-
-      const plainBuffer = Buffer.from(await plainResponse.arrayBuffer());
-      fs.writeFileSync(audioPath, plainBuffer);
-      console.log("Plain Audio saved to", audioPath);
-
-      console.log("Getting transcript from Gemini...");
-
-      if (consecutiveFailures >= MAX_CONSECUTIVE_FAILURES) {
-        return NextResponse.json(
-          { error: "Gemini API temporarily unavailable due to consecutive failures", code: "CIRCUIT_OPEN" },
-          { status: 503 }
-        );
-      }
-
-      const getTranscript = () => ai.models.generateContent({
-        model: "gemini-3.1-pro-preview",
-        contents: [
-          {
-            role: "user",
-            parts: [
-              {
-                inlineData: {
-                  data: plainBuffer.toString("base64"),
-                  mimeType: "audio/mp3",
-                },
-              },
-              {
-                text: getTranscriptPrompt(script),
-              },
-            ],
-          },
-        ],
-        config: {
-          responseMimeType: "application/json",
+    const ttsResponse = await fetch(elevenLabsUrl, {
+      method: "POST",
+      headers,
+      body: JSON.stringify({
+        text: plainScript,
+        model_id: "eleven_multilingual_v2",
+        voice_settings: {
+          stability: 0.5,
+          similarity_boost: 0.5,
         },
-      });
+      }),
+    });
 
-      const result = await withRetry(
-        () => withTimeout(getTranscript(), 120000),
-        { retries: 3, baseDelay: 1000 }
+    if (!ttsResponse.ok) {
+      const errorText = await ttsResponse.text();
+      throw new Error(
+        `ElevenLabs API Error: ${ttsResponse.status} ${errorText}`,
       );
+    }
 
-      let transcriptText = result.text;
-      if (transcriptText) {
-        transcriptText = transcriptText
-          .replace(/^```json\n/, "")
-          .replace(/\n```$/, "");
+    const arrayBuffer = await ttsResponse.arrayBuffer();
+    const audioBuffer = Buffer.from(arrayBuffer);
 
-        try {
-          const transcriptJson = JSON.parse(transcriptText);
-          fs.writeFileSync(
-            transcriptPath,
-            JSON.stringify(transcriptJson, null, 2),
-          );
-          console.log("Transcript saved to", transcriptPath);
+    fs.writeFileSync(audioPath, audioBuffer);
+    console.log("Audio saved to", audioPath);
 
-          return NextResponse.json({
-            success: true,
-            audioFile: audioFileName,
-            audioSSMLFile: audioSSMLFileName,
-            transcriptFile: transcriptFileName,
-            transcript: transcriptJson,
-          });
-        } catch (e) {
-          console.error("Failed to parse Gemini JSON response:", transcriptText);
-          return NextResponse.json(
-            { error: "Failed to parse transcript", rawResponse: transcriptText },
-            { status: 500 },
-          );
-        }
-      } else {
+    console.log("Getting transcript from Gemini...");
+
+    if (consecutiveFailures >= MAX_CONSECUTIVE_FAILURES) {
+      return NextResponse.json(
+        { error: "Gemini API temporarily unavailable due to consecutive failures", code: "CIRCUIT_OPEN" },
+        { status: 503 }
+      );
+    }
+
+    const getTranscript = () => ai.models.generateContent({
+      model: "gemini-3.1-pro-preview",
+      contents: [
+        {
+          role: "user",
+          parts: [
+            {
+              inlineData: {
+                data: audioBuffer.toString("base64"),
+                mimeType: "audio/mp3",
+              },
+            },
+            {
+              text: getTranscriptPrompt(plainScript),
+            },
+          ],
+        },
+      ],
+      config: {
+        responseMimeType: "application/json",
+      },
+    });
+
+    const result = await withRetry(
+      () => withTimeout(getTranscript(), 120000),
+      { retries: 3, baseDelay: 1000 }
+    );
+
+    let transcriptText = result.text;
+    if (transcriptText) {
+      transcriptText = transcriptText
+        .replace(/^```json\n/, "")
+        .replace(/\n```$/, "");
+
+      try {
+        const transcriptJson = JSON.parse(transcriptText);
+        fs.writeFileSync(
+          transcriptPath,
+          JSON.stringify(transcriptJson, null, 2),
+        );
+        console.log("Transcript saved to", transcriptPath);
+
+        return NextResponse.json({
+          success: true,
+          audioFile: audioFileName,
+          transcriptFile: transcriptFileName,
+          transcript: transcriptJson,
+        });
+      } catch {
+        console.error("Failed to parse Gemini JSON response:", transcriptText);
         return NextResponse.json(
-          { error: "No transcript returned by Gemini" },
+          { error: "Failed to parse transcript", rawResponse: transcriptText },
           { status: 500 },
         );
       }
     } else {
-      const ttsResponse = await fetch(elevenLabsUrl, {
-        method: "POST",
-        headers,
-        body: JSON.stringify({
-          text: plainScript,
-          model_id: "eleven_multilingual_v2",
-          voice_settings: {
-            stability: 0.5,
-            similarity_boost: 0.5,
-          },
-        }),
-      });
-
-      if (!ttsResponse.ok) {
-        const errorText = await ttsResponse.text();
-        throw new Error(
-          `ElevenLabs API Error: ${ttsResponse.status} ${errorText}`,
-        );
-      }
-
-      const arrayBuffer = await ttsResponse.arrayBuffer();
-      const audioBuffer = Buffer.from(arrayBuffer);
-
-      fs.writeFileSync(audioPath, audioBuffer);
-      console.log("Audio saved to", audioPath);
-
-      console.log("Getting transcript from Gemini...");
-
-      if (consecutiveFailures >= MAX_CONSECUTIVE_FAILURES) {
-        return NextResponse.json(
-          { error: "Gemini API temporarily unavailable due to consecutive failures", code: "CIRCUIT_OPEN" },
-          { status: 503 }
-        );
-      }
-
-      const getTranscript = () => ai.models.generateContent({
-        model: "gemini-3.1-pro-preview",
-        contents: [
-          {
-            role: "user",
-            parts: [
-              {
-                inlineData: {
-                  data: audioBuffer.toString("base64"),
-                  mimeType: "audio/mp3",
-                },
-              },
-              {
-                text: getTranscriptPrompt(script),
-              },
-            ],
-          },
-        ],
-        config: {
-          responseMimeType: "application/json",
-        },
-      });
-
-      const result = await withRetry(
-        () => withTimeout(getTranscript(), 120000),
-        { retries: 3, baseDelay: 1000 }
+      return NextResponse.json(
+        { error: "No transcript returned by Gemini" },
+        { status: 500 },
       );
-
-      let transcriptText = result.text;
-      if (transcriptText) {
-        transcriptText = transcriptText
-          .replace(/^```json\n/, "")
-          .replace(/\n```$/, "");
-
-        try {
-          const transcriptJson = JSON.parse(transcriptText);
-          fs.writeFileSync(
-            transcriptPath,
-            JSON.stringify(transcriptJson, null, 2),
-          );
-          console.log("Transcript saved to", transcriptPath);
-
-          return NextResponse.json({
-            success: true,
-            audioFile: audioFileName,
-            transcriptFile: transcriptFileName,
-            transcript: transcriptJson,
-          });
-        } catch {
-          console.error("Failed to parse Gemini JSON response:", transcriptText);
-          return NextResponse.json(
-            { error: "Failed to parse transcript", rawResponse: transcriptText },
-            { status: 500 },
-          );
-        }
-      } else {
-        return NextResponse.json(
-          { error: "No transcript returned by Gemini" },
-          { status: 500 },
-        );
-      }
     }
   } catch (error: unknown) {
     const message = error instanceof Error ? error.message : "Unknown error";

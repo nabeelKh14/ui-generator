@@ -50,16 +50,20 @@ describe("Utility Functions", () => {
 
   describe("validateTranscript", () => {
     it("should validate transcript structure", () => {
+      interface TranscriptItem {
+        type: string;
+        text: string;
+      }
       const validateTranscript = (data: unknown): boolean => {
         if (!Array.isArray(data)) return false;
         return data.every(
-          (item) =>
+          (item): item is TranscriptItem =>
             typeof item === "object" &&
             item !== null &&
             "type" in item &&
             "text" in item &&
-            typeof (item as any).type === "string" &&
-            typeof (item as any).text === "string",
+            typeof (item as TranscriptItem).type === "string" &&
+            typeof (item as TranscriptItem).text === "string",
         );
       };
 

@@ -1,10 +1,34 @@
-import type { EnhancedScenePlan, CinematicInfographicSpec } from '../schemas/cinematicInfographicSchema';
+import type { EnhancedScenePlan, EnhancedCinematicInfographicSpec, LayerBlock, BlockTypeSchema } from '../schemas/cinematicInfographicSchema';
+
+export type { LayerBlock, BlockTypeSchema } from '../schemas/cinematicInfographicSchema';
 
 // ============================================================================
 // EDITABLE SCENE TYPES
 // ============================================================================
 
-export interface EditableScenePlan extends EnhancedScenePlan {
+export interface EditableScenePlan {
+  scene_id: string;
+  start_time: number;
+  end_time: number;
+  duration: number;
+  purpose: string;
+  narration_text?: string;
+  on_screen_text?: string;
+  visual_summary: string;
+  narrative_job: string;
+  emotional_job: string;
+  energy: number;
+  category?: string;
+  transition_in?: { type: string; duration_ms: number };
+  transition_out?: { type: string; duration_ms: number };
+  animation_completion_required?: boolean;
+  minimum_duration_for_animation?: number;
+  audio_timestamp_start?: number;
+  audio_timestamp_end?: number;
+  blocks: LayerBlock[];
+  contrast_with_previous?: string;
+  why_not_generic?: string;
+  pacing_note?: string;
   visual_prompt: string;
   audio_prompt: string;
   ai_suggestions: AISuggestion[];
@@ -15,6 +39,25 @@ export interface EditableScenePlan extends EnhancedScenePlan {
   typography_override?: TypographyOverride;
   motion_override?: MotionOverride;
   layout_override?: LayoutOverride;
+  style_overrides?: StyleOverrides;
+}
+
+export interface StyleOverrides {
+  background: string;
+  primary: string;
+  secondary: string;
+  accent: string;
+  accent2: string;
+  accent3: string;
+  typography_heading: string;
+  typography_body: string;
+  motion_style: string;
+  motion_easing: string;
+  chart_style: string;
+  shape_radius: number;
+  ui_treatment: string;
+  emphasis_style: string;
+  caption_style: string;
 }
 
 export interface ColorOverrides {
@@ -78,6 +121,17 @@ export interface ModificationLog {
 // SCENE SEQUENCE TYPES
 // ============================================================================
 
+export interface StoryBeat {
+  beat_id: string;
+  purpose: string;
+  question_raised?: string;
+  answer_delivered?: string;
+  emotional_shift: string;
+  proof_type: 'none' | 'example' | 'mechanism' | 'data' | 'comparison' | 'testimonial';
+  novelty_source: string;
+  contrast_from_previous?: string;
+}
+
 export interface SceneSequence {
   sequence_id: string;
   name: string;
@@ -86,17 +140,63 @@ export interface SceneSequence {
   scene_ids: string[];
   start_time: number;
   end_time: number;
+  energy_curve?: string[];
+  beats?: StoryBeat[];
+  transition_logic_in?: string;
+  transition_logic_out?: string;
 }
 
 // ============================================================================
 // EDITABLE SPEC TYPE
 // ============================================================================
 
-export interface EditableCinematicInfographicSpec extends CinematicInfographicSpec {
+export interface EditableCinematicInfographicSpec extends EnhancedCinematicInfographicSpec {
   sequences: SceneSequence[];
   editor_state: EditorState;
   version: string;
   scenes: EditableScenePlan[];
+  style_tokens?: StyleTokens;
+}
+
+export interface StyleTokens {
+  colors: {
+    background: string;
+    primary: string;
+    secondary: string;
+    accent: string;
+    accent2: string;
+    accent3: string;
+  };
+  typography: {
+    heading: string;
+    body: string;
+    style: string;
+  };
+  motion: {
+    style: string;
+    easing: string;
+    staggerDelay: number;
+  };
+  chart: {
+    style: string;
+    colors: string[];
+  };
+  shape: {
+    language: string;
+    borderRadius: number;
+  };
+  texture: {
+    usage: string;
+    css: string;
+  };
+  ui: {
+    treatment: string;
+    glassmorphism: boolean;
+    blur: number;
+  };
+  policy3D: string;
+  caption: string;
+  emphasis: string;
 }
 
 export interface EditorState {
@@ -190,6 +290,21 @@ export interface PartialRenderResult {
 // SCENE EDITOR STATE
 // ============================================================================
 
+export interface LayerBlockSchema {
+  block_id: string;
+  type: string;
+  role_in_shot?: string;
+  visual_dominance?: number;
+  reason_to_exist?: string;
+  entry_behavior?: string;
+  active_behavior?: string;
+  exit_behavior?: string;
+  text_content?: string;
+  data_binding?: string;
+  visual_entity_id?: string;
+  fallback_component?: string;
+}
+
 export interface SceneEditorState {
   spec: EditableCinematicInfographicSpec | null;
   selectedSceneId: string | null;
@@ -223,36 +338,6 @@ export interface TranscriptSegment {
 // ============================================================================
 // UTILITY TYPES
 // ============================================================================
-
-export type BlockTypeSchema = 
-  | 'chart_bar'
-  | 'chart_sparkline'
-  | 'chart_line'
-  | 'chart_pie'
-  | 'counter_number'
-  | 'stat_burst'
-  | 'data_card'
-  | 'metric_card'
-  | 'kinetic_typography'
-  | 'staggered_text'
-  | 'glitch_text'
-  | 'editorial_news'
-  | 'quote_pull'
-  | 'timeline_sequence'
-  | 'process_flow'
-  | 'bento_grid'
-  | 'split_screen'
-  | 'globe_element'
-  | 'map_element'
-  | 'particle_explosion'
-  | 'silk_background'
-  | 'grainient'
-  | 'magic_rings'
-  | 'line_waves'
-  | 'aurora_blur'
-  | 'logo_loop'
-  | 'typewriter'
-  | 'custom';
 
 export type NarrativeJob = 
   | 'hook'

@@ -12,7 +12,17 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Auto-generated files:
+    "drafts/**",
+    // Node.js scripts:
+    "*.js",
   ]),
+  {
+    rules: {
+      // Allow setState in effect for hydration patterns (SSR compatibility)
+      "react-hooks/set-state-in-effect": "warn",
+    },
+  },
 ]);
 
 export default eslintConfig;

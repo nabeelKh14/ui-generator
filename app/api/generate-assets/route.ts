@@ -5,21 +5,37 @@ const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY });
 
 export async function POST(req: Request) {
   try {
-    const { scenes } = await req.json();
+    const { scenes, recommendations, creative_direction, metadata } = await req.json();
     if (!process.env.GEMINI_API_KEY) {
       return NextResponse.json({ error: 'API key is missing' }, { status: 500 });
     }
 
+    const aestheticKeywords = creative_direction?.aesthetic_keywords?.join(', ') || 'modern, clean';
+    const typographyBehavior = creative_direction?.typography_behavior || 'restrained';
+    const materialLanguage = creative_direction?.material_language || 'glass';
+    const title = metadata?.title || 'Video';
+    const tone = metadata?.tone || 'professional';
+
     const userPrompt = `
-      You are the Asset Generator Agent. 
-      Given the following planned scenes, generate a list of UI components and sound effects that need to be created or fetched.
-      
+      You are the Asset Generator Agent.
+      Given the following planned scenes and creative direction, generate a list of UI components that need to be created.
+
+      Video: ${title}
+      Tone: ${tone}
+      Aesthetic Keywords: ${aestheticKeywords}
+      Typography Behavior: ${typographyBehavior}
+      Material Language: ${materialLanguage}
+
       Scenes: ${JSON.stringify(scenes)}
-      
+
+      Consider:
+      - Use typography components for "${typographyBehavior}" text treatments
+      - Use ${materialLanguage} materials for visual effects
+      - Match components to: ${aestheticKeywords}
+
       Return a JSON object with:
       - components: string[] (names of React components needed)
-      - sfx: string[] (names of sound effect files needed)
-      
+
       Return ONLY valid JSON.
     `;
 
@@ -34,7 +50,7 @@ export async function POST(req: Request) {
     let jsonStr = response.text || "{}";
     jsonStr = jsonStr.replace(/^```json?\n/, '').replace(/\n```$/, '');
     
-    let assets = { components: [], sfx: [] };
+    let assets = { components: [] };
     try {
       assets = JSON.parse(jsonStr);
     } catch (e) {
@@ -42,7 +58,8 @@ export async function POST(req: Request) {
     }
 
     return NextResponse.json({ success: true, assets });
-  } catch (error: any) {
-    return NextResponse.json({ error: error.message }, { status: 500 });
+  } catch (error) {
+    const message = error instanceof Error ? error.message : 'Unknown error';
+    return NextResponse.json({ error: message }, { status: 500 });
   }
 }

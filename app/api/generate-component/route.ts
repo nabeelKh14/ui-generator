@@ -53,8 +53,9 @@ It should be exported as a default export or named export.
       return NextResponse.json({ error: 'No code returned by Gemini' }, { status: 500 });
     }
 
-  } catch (error: any) {
+    } catch (error) {
+    const message = error instanceof Error ? error.message : 'Unknown error';
     console.error('Error generating component:', error);
-    return NextResponse.json({ error: error.message }, { status: 500 });
+    return NextResponse.json({ error: message }, { status: 500 });
   }
 }

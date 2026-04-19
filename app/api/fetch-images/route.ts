@@ -2,9 +2,22 @@ import { NextResponse } from 'next/server';
 import fs from 'fs';
 import path from 'path';
 
+interface ImageResult {
+  query: string;
+  url: string;
+  thumbnail: string;
+  localPath: string;
+  alt: string;
+  photographer: string;
+  photographerUrl: string;
+  unsplashId: string;
+  width: number;
+  height: number;
+}
+
 export async function POST(req: Request) {
   try {
-    const { query, imageCount = 3, aspectRatio = '16:9' } = await req.json();
+    const { query, imageCount = 3 } = await req.json();
 
     if (!query) {
       return NextResponse.json({ error: 'Query is required' }, { status: 400 });
@@ -20,7 +33,7 @@ export async function POST(req: Request) {
     const timestamp = Date.now();
     const unsplashUrl = `https://api.unsplash.com/search/photos?query=${encodeURIComponent(query)}&per_page=${imageCount}&orientation=landscape`;
     
-    const results: any[] = [];
+    const results: ImageResult[] = [];
     
     try {
       const response = await fetch(unsplashUrl, {
@@ -59,14 +72,14 @@ export async function POST(req: Request) {
                   height: photo.height
                 });
               }
-            } catch (e) {
+            } catch {
               console.warn('Failed to download:', imgUrl);
             }
           }
         }
       }
-    } catch (e) {
-      console.warn('Unsplash API error or no API key:', e);
+    } catch {
+      console.warn('Unsplash API error or no API key');
     }
 
     if (results.length === 0) {
@@ -84,8 +97,9 @@ export async function POST(req: Request) {
       query
     });
 
-  } catch (error: any) {
+  } catch (error) {
+    const message = error instanceof Error ? error.message : 'Unknown error';
     console.error('Error fetching images:', error);
-    return NextResponse.json({ error: error.message }, { status: 500 });
+    return NextResponse.json({ error: message }, { status: 500 });
   }
 }

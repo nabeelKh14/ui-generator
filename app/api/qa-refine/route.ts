@@ -36,12 +36,13 @@ export async function POST(req: Request) {
     let qaResult = { status: "passed", messages: [] };
     try {
       qaResult = JSON.parse(jsonStr);
-    } catch (e) {
+    } catch {
       console.warn("Failed to parse QA JSON");
     }
 
     return NextResponse.json({ success: true, qaResult });
-  } catch (error: any) {
-    return NextResponse.json({ error: error.message }, { status: 500 });
+  } catch (error) {
+    const message = error instanceof Error ? error.message : 'Unknown error';
+    return NextResponse.json({ error: message }, { status: 500 });
   }
 }

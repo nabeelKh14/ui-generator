@@ -1,13 +1,78 @@
 import { NextResponse } from 'next/server';
-import { visualStylePresets, designSystems, getChartColors, type DesignSystemId } from "@/src/design-system";
+import { visualStylePresets, designSystems } from "@/src/design-system";
+import type { StylePreset } from "@/src/presets/visualStylePresets";
+
+function getChartColors(designSystemId: string): string[] {
+  const system = designSystems[designSystemId as keyof typeof designSystems] || designSystems.taste;
+  return system.palette.accents || [system.palette.accent, system.palette.accentMuted];
+}
+
+type DesignSystemId = string;
 
 function getStylePreset(name: string) {
   return visualStylePresets[name] || visualStylePresets['data-documentary'] || visualStylePresets['dark_premium_data'];
 }
 
+function mergeWithRecommendations(preset: ReturnType<typeof getStylePreset>, recommendations: Record<string, unknown>) {
+  const merged = { ...preset };
+
+  const motionIntensity = recommendations.motionIntensity as number | undefined;
+  const visualDensity = recommendations.visualDensity as number | undefined;
+  const animationPersonality = recommendations.animationPersonality as string | undefined;
+  const backgroundStyle = recommendations.backgroundStyle as string | undefined;
+  const pacingStrategy = recommendations.pacingStrategy as string | undefined;
+
+  if (motionIntensity !== undefined) {
+    if (motionIntensity >= 8) {
+      merged.motion_style = (preset.motion_style || "") + "_explosive";
+      merged.transition_style = (preset.transition_style || "") + "_dynamic";
+    } else if (motionIntensity <= 3) {
+      merged.motion_style = (preset.motion_style || "") + "_restrained";
+      merged.transition_style = (preset.transition_style || "") + "_subtle";
+    }
+  }
+
+  if (animationPersonality) {
+    if (animationPersonality === "explosive") {
+      merged.motion_style = (merged.motion_style || preset.motion_style || "") + "_bouncy";
+      merged.emphasis_style = "scale_pop";
+    } else if (animationPersonality === "restrained") {
+      merged.motion_style = (merged.motion_style || preset.motion_style || "") + "_smooth";
+      merged.emphasis_style = "color_highlight";
+    }
+  }
+
+  if (visualDensity !== undefined) {
+    if (visualDensity >= 7) {
+      merged.chart_style = (preset.chart_style || "") + "_dense";
+    } else if (visualDensity <= 3) {
+      merged.chart_style = (preset.chart_style || "") + "_minimal";
+    }
+  }
+
+  if (backgroundStyle) {
+    if (backgroundStyle === "dramatic") {
+      merged.texture_usage = (preset.texture_usage || "") + "_glow";
+      merged.emphasis_style = "glow_effect";
+    } else if (backgroundStyle === "minimal") {
+      merged.texture_usage = "none";
+    }
+  }
+
+  if (pacingStrategy) {
+    if (pacingStrategy === "spread_peaks") {
+      merged.transition_style = (merged.transition_style || preset.transition_style || "") + "_extended";
+    } else if (pacingStrategy === "cluster_peaks") {
+      merged.transition_style = (merged.transition_style || preset.transition_style || "") + "_quick";
+    }
+  }
+
+  return merged;
+}
+
 export async function POST(req: Request) {
   try {
-    const { requestedPreset, analysis, componentMapping, visualEntities, customOverrides } = await req.json();
+    const { requestedPreset, analysis, componentMapping, visualEntities, customOverrides, recommendations } = await req.json();
 
     if (!requestedPreset) {
       return NextResponse.json(
@@ -17,7 +82,11 @@ export async function POST(req: Request) {
     }
 
     const presetName = requestedPreset.toLowerCase().replace(/[^a-z0-9_-]/g, "_");
-    const preset = getStylePreset(presetName);
+    let preset = getStylePreset(presetName);
+
+    if (recommendations) {
+      preset = mergeWithRecommendations(preset, recommendations);
+    }
 
     const requiredProperties = [
       "palette",
@@ -33,22 +102,8 @@ export async function POST(req: Request) {
       "emphasis_style",
     ];
 
-    interface StylePreset {
-      palette?: string;
-      typography?: string;
-      motion_style?: string;
-      transition_style?: string;
-      chart_style?: string;
-      shape_language?: string;
-      texture_usage?: string;
-      ui_treatment?: string;
-      policy_3d?: string;
-      caption_style?: string;
-      emphasis_style?: string;
-    }
-
     const missingProperties = requiredProperties.filter(
-      (prop) => !(preset as StylePreset)[prop as keyof StylePreset]
+      (prop) => !(preset as unknown as StylePreset)[prop as keyof StylePreset]
     );
 
     if (missingProperties.length > 0) {
@@ -65,7 +120,7 @@ export async function POST(req: Request) {
       });
     }
 
-    const designTokens = {
+    const designTokens: Record<string, unknown> = {
       colors: {
         background: preset.palette.background,
         primary: preset.palette.primary,
@@ -117,8 +172,8 @@ export async function POST(req: Request) {
     };
 
     // Map preset name to design system ID for chart colors
-    const designSystemId = (presetName.replace(/-/g, "_") || "dark_premium_data") as DesignSystemId;
-    const chartColors = designSystems[designSystemId] 
+    const designSystemId = presetName.replace(/-/g, "_") || "dark_premium_data";
+    const chartColors = designSystems[designSystemId as keyof typeof designSystems] 
       ? getChartColors(designSystemId)
       : getChartColors("dark_premium_data");
 
@@ -151,12 +206,16 @@ export async function POST(req: Request) {
       });
     }
 
-    if (customOverrides) {
-      interface DesignTokens {
-        [key: string]: unknown;
-      }
+if (customOverrides) {
+      type DesignTokens = Record<string, unknown>;
       Object.keys(customOverrides).forEach((key) => {
-        (designTokens as DesignTokens)[key] = { ...(designTokens as DesignTokens)[key], ...customOverrides[key] };
+        const existing = (designTokens as DesignTokens)[key];
+        const newValues = customOverrides[key];
+        if (existing && typeof existing === 'object' && newValues && typeof newValues === 'object') {
+          (designTokens as DesignTokens)[key] = { ...existing as object, ...newValues as object };
+        } else if (newValues) {
+          (designTokens as DesignTokens)[key] = newValues;
+        }
       });
     }
 

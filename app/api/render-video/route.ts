@@ -8,9 +8,37 @@ const execAsync = promisify(exec);
 
 export const runtime = "nodejs";
 
-export async function POST(req: Request) {
+function readRendersIndex(): Record<string, unknown>[] {
+  const indexPath = path.join(process.cwd(), "renders", "renders.json");
+  if (!fs.existsSync(indexPath)) return [];
   try {
-    const { audioFile, transcriptFile } = await req.json();
+    return JSON.parse(fs.readFileSync(indexPath, "utf-8"));
+  } catch {
+    return [];
+  }
+}
+
+function writeRendersIndex(entries: Record<string, unknown>[]) {
+  const indexPath = path.join(process.cwd(), "renders", "renders.json");
+  fs.writeFileSync(indexPath, JSON.stringify(entries, null, 2));
+}
+
+function appendRenderEntry(entry: Record<string, unknown>) {
+  const entries = readRendersIndex();
+  const existing = entries.findIndex((e) => e.renderId === entry.renderId);
+  if (existing >= 0) {
+    entries[existing] = entry;
+  } else {
+    entries.unshift(entry); // prepend so newest is first
+  }
+  writeRendersIndex(entries);
+}
+
+export async function POST(req: Request) {
+  let propsFile = "";
+
+  try {
+    const { audioFile, transcriptFile, stylePreset } = await req.json();
 
     if (!audioFile || !transcriptFile) {
       return NextResponse.json(
@@ -41,35 +69,30 @@ export async function POST(req: Request) {
       );
     }
 
-    // durationInFrames is the single source of truth
-    // Use the actual audio duration from the transcript
     let durationInFrames = 300;
     if (Array.isArray(transcriptData) && transcriptData.length > 0) {
       const lastWord = transcriptData[transcriptData.length - 1];
       const audioDuration = lastWord.end;
-      durationInFrames = Math.ceil(audioDuration * 30) + 30; // Add 1 second buffer
-      
+      durationInFrames = Math.ceil(audioDuration * 30) + 30;
+
       console.log("Audio duration:", audioDuration, "seconds");
       console.log("Calculated frames:", durationInFrames);
     }
 
-    // Log for debugging
     console.log("Transcript file:", transcriptFile);
     console.log("Transcript entries:", transcriptData?.length || 0);
-    console.log("Last word end time:", transcriptData?.[transcriptData.length - 1]?.end);
 
+    const renderId = `${Date.now()}-${Math.random().toString(36).slice(2, 11)}`;
     const outputFileName = `render-${Date.now()}.mp4`;
     const outputPath = path.join(publicDir, outputFileName);
+    propsFile = path.join(publicDir, `render-props-${renderId}.json`);
 
-    // Write props to a file - include transcriptData directly so no fetching needed
-    const propsFile = path.join(publicDir, "render-props.json");
     fs.writeFileSync(
       propsFile,
-      JSON.stringify({ audioFile, transcriptFile, transcriptData, durationInFrames }),
+      JSON.stringify({ audioFile, transcriptFile, transcriptData, durationInFrames, stylePreset }),
     );
 
-    // Props path relative to rootDir (where command runs)
-    const propsRelativePath = path.join("public", "render-props.json");
+    const propsRelativePath = path.join("public", `render-props-${renderId}.json`);
 
     const command = `npx remotion render app/preview/RenderRoot.tsx GeneratedVideo --props="${propsRelativePath}" --public-dir=public --duration-in-frames=${durationInFrames} "${outputPath}"`;
 
@@ -78,7 +101,7 @@ export async function POST(req: Request) {
 
     const { stdout, stderr } = await execAsync(command, {
       cwd: rootDir,
-      timeout: 10 * 60 * 1000, // 10 minutes timeout
+      timeout: 10 * 60 * 1000,
     });
 
     console.log("Render stdout:", stdout);
@@ -88,6 +111,7 @@ export async function POST(req: Request) {
 
     const fileExists = fs.existsSync(outputPath);
     if (!fileExists) {
+      if (fs.existsSync(propsFile)) fs.unlinkSync(propsFile);
       return NextResponse.json(
         {
           error: "Render completed but output file not found",
@@ -99,18 +123,43 @@ export async function POST(req: Request) {
       );
     }
 
+    const renderedAt = new Date().toISOString();
+
+    const renderEntry = {
+      renderId,
+      videoFile: outputFileName,
+      videoUrl: `/${outputFileName}`,
+      audioFile,
+      transcriptFile,
+      stylePreset: stylePreset || null,
+      durationInFrames,
+      renderedAt,
+    };
+
+    appendRenderEntry(renderEntry);
+
     return NextResponse.json({
       success: true,
       videoUrl: `/${outputFileName}`,
       durationInFrames,
+      renderId,
     });
-  } catch (error: any) {
+  } catch (error) {
+    const errorMessage = error instanceof Error ? error.message : "Unknown error";
+    const errorWithStack = error as Error & { stdout?: string; stderr?: string };
+    try {
+      if (propsFile && fs.existsSync(propsFile)) {
+        fs.unlinkSync(propsFile);
+      }
+    } catch (cleanupError) {
+      console.error("Failed to clean up props file:", cleanupError);
+    }
     console.error("Render error:", error);
     return NextResponse.json(
       {
-        error: error.message,
-        stdout: error.stdout,
-        stderr: error.stderr,
+        error: errorMessage,
+        stdout: errorWithStack.stdout,
+        stderr: errorWithStack.stderr,
       },
       { status: 500 },
     );

@@ -202,6 +202,15 @@ export const BlockTypeSchema = z.enum([
   "captions",
   "emoji_reaction_layer",
   "stylized_accent_effects",
+  "chart_sparkline",
+  "chart_bar",
+  "editorial_news",
+  "bento_grid",
+  "kinetic_typography",
+  "counter_number",
+  "timeline_sequence",
+  "quote_pull",
+  "data_card",
 ]);
 
 export const LayerBlockSchema = z.object({
@@ -224,9 +233,12 @@ export const LayerBlockSchema = z.object({
   active_behavior: z.string().describe("Animation while visible"),
   exit_behavior: z.string().describe("How it exits"),
   data_binding: z.string().optional().describe("Data source if applicable"),
+  visual_entity_id: z.string().optional().describe("ID of the synthesized/detected visual entity"),
   text_content: z.string().optional(),
   fallback_component: z.string().optional(),
 });
+
+export type LayerBlock = z.infer<typeof LayerBlockSchema>;
 
 export const SceneSchema = z.object({
   scene_id: z.string(),
@@ -279,7 +291,103 @@ export const StyleGuardrailSchema = z.object({
     .number()
     .describe("Novelty interval (6-10s recommended)"),
   require_motif_recurrence: z.boolean().describe("Recurring design elements"),
+  require_animation_completion: z
+    .boolean()
+    .describe("Animated elements must fully complete before scene ends"),
+  require_visual_per_n_seconds: z
+    .number()
+    .optional()
+    .describe("Something visual must appear every X seconds"),
+  max_consecutive_text_scenes: z
+    .number()
+    .optional()
+    .describe("Maximum text-only scenes in a row"),
+  min_transition_types: z
+    .number()
+    .optional()
+    .describe("Minimum unique transition types in video"),
+  enforce_transition_for_every_scene: z
+    .boolean()
+    .describe("Every scene transition must be defined"),
+  ban_adjacent_same_category: z
+    .boolean()
+    .describe("No two scenes in a row using same component category"),
+  ban_static_pan: z
+    .boolean()
+    .describe("No slow panning shots that don't serve narrative"),
 });
+
+export const EnhancedStyleGuardrailSchema = z.object({
+  ban_generic_feature_grid: z.boolean().default(true),
+  ban_overuse_of_same_transition: z.boolean().default(true),
+  ban_centered_everything: z.boolean().default(true),
+  ban_constant_max_energy: z.boolean().default(true),
+  ban_decorative_motion_without_information: z.boolean().default(true),
+  require_scene_contrast: z.boolean().default(true),
+  require_single_focal_anchor_per_shot: z.boolean().default(true),
+  require_novelty_every_n_seconds: z.number().default(6),
+  require_motif_recurrence: z.boolean().default(true),
+  require_animation_completion: z.boolean().default(true),
+  require_visual_per_n_seconds: z.number().optional(),
+  max_consecutive_text_scenes: z.number().default(2),
+  min_transition_types: z.number().default(3),
+  enforce_transition_for_every_scene: z.boolean().default(true),
+  ban_adjacent_same_category: z.boolean().default(true),
+  ban_static_pan: z.boolean().default(true),
+});
+
+export const TransitionSchema = z.object({
+  type: z.string().describe("Transition type ID from registry"),
+  duration_ms: z.number().describe("Transition duration in milliseconds"),
+  energy_impact: z.number().describe("-2 to +2 energy impact"),
+  reason: z.string().describe("Why this transition was chosen"),
+});
+
+export const NarrativeStructureSchema = z.object({
+  hook: z.object({
+    text: z.string(),
+    duration_estimate: z.number(),
+    visual_type: z.string(),
+    emotional_target: z.enum(["surprise", "curiosity", "shock", "awe", "engagement"]),
+  }),
+  context: z.object({
+    text: z.string(),
+    duration_estimate: z.number(),
+    visual_type: z.string(),
+    setting_detail: z.string(),
+  }),
+  problem: z.object({
+    text: z.string(),
+    duration_estimate: z.number(),
+    visual_type: z.string(),
+    tension_point: z.string(),
+  }),
+  evidence: z.object({
+    text: z.string(),
+    duration_estimate: z.number(),
+    scenes: z.array(z.object({
+      visual_type: z.string(),
+      data_point: z.string(),
+      animation_style: z.string(),
+    })),
+  }),
+  takeaway: z.object({
+    text: z.string(),
+    duration_estimate: z.number(),
+    visual_type: z.string(),
+    emotional_target: z.enum(["resolution", "call_to_action", "reflection", "memorable"]),
+  }),
+});
+
+export const VisualTimingMapSchema = z.array(z.object({
+  timestamp_start: z.number(),
+  timestamp_end: z.number(),
+  content_summary: z.string(),
+  visual_needed: z.boolean(),
+  component_suggestion: z.string().optional(),
+  animation_duration_min: z.number(),
+  animation_duration_max: z.number(),
+}));
 
 export const QualityReviewSchema = z.object({
   clarity_score: z.number().min(1).max(10),
@@ -288,6 +396,7 @@ export const QualityReviewSchema = z.object({
   pacing_score: z.number().min(1).max(10),
   anti_generic_score: z.number().min(1).max(10),
   information_density_score: z.number().min(1).max(10),
+  visual_coverage_score: z.number().min(0).max(100).optional().describe("Percentage of scenes with visual entities"),
   revision_notes: z.array(z.string()),
 });
 
@@ -302,7 +411,6 @@ export const CinematicInfographicSpecV2Schema = z.object({
     brand_style_preset: z.string(),
   }),
   creative_direction: CreativeDirectionSchema,
-  audience_cognition: AudienceCognitionSchema,
   sequences: z.array(SequenceSchema),
   scenes: z.array(SceneSchema),
   style_guardrails: StyleGuardrailSchema,
@@ -351,6 +459,38 @@ export const ScenePlanSchema = z.object({
   audio_cues: z.string().optional(),
   success_criteria: z.string(),
   blocks: z.array(LayerBlockSchema),
+  audio_timestamp_start: z.number().optional(),
+  audio_timestamp_end: z.number().optional(),
+  animation_completion_required: z.boolean().default(true),
+  minimum_duration_for_animation: z.number().optional(),
+  energy: z.number().min(1).max(10).optional(),
+  transition_in_detail: TransitionSchema.optional(),
+  transition_out_detail: TransitionSchema.optional(),
+});
+
+export const EnhancedScenePlanSchema = z.object({
+  scene_id: z.string(),
+  start_time: z.number(),
+  end_time: z.number(),
+  duration: z.number(),
+  purpose: z.string(),
+  narration_text: z.string().optional(),
+  on_screen_text: z.string().optional(),
+  visual_summary: z.string(),
+  narrative_job: z.string().describe("One job only - what does this scene accomplish?"),
+  emotional_job: z.string().describe("What feeling does this evoke?"),
+  energy: z.number().min(1).max(10).default(5),
+  category: z.string().optional().describe("Component category for contrast checking"),
+  transition_in: TransitionSchema.optional(),
+  transition_out: TransitionSchema.optional(),
+  animation_completion_required: z.boolean().default(true),
+  minimum_duration_for_animation: z.number().optional(),
+  audio_timestamp_start: z.number().optional(),
+  audio_timestamp_end: z.number().optional(),
+  blocks: z.array(LayerBlockSchema),
+  contrast_with_previous: z.string().optional().describe("How this differs from previous scene"),
+  why_not_generic: z.string().optional().describe("What makes this scene memorable"),
+  pacing_note: z.string().optional(),
 });
 
 export const QualityGatesSchema = z.object({
@@ -385,4 +525,36 @@ export const CinematicInfographicSpecSchema = z.object({
 
 export type CinematicInfographicSpec = z.infer<
   typeof CinematicInfographicSpecSchema
+>;
+
+export const EnhancedCinematicInfographicSpecSchema = z.object({
+  spec_version: z.string().default("2.0.0"),
+  generated_at: z.string(),
+  generator: z.string().default("enhanced-pipeline"),
+  research_input: z.object({
+    narrative_structure: NarrativeStructureSchema,
+    visual_timing_map: VisualTimingMapSchema,
+    energy_curve: z.array(z.number()),
+    scene_count_estimate: z.number(),
+    total_duration_estimate: z.number(),
+  }).optional(),
+  metadata: GlobalMetadataSchema,
+  story_structure: StoryStructureSchema,
+  style_guardrails: EnhancedStyleGuardrailSchema,
+  scenes: z.array(EnhancedScenePlanSchema),
+  transitions: z.array(TransitionSchema),
+  quality_gates: QualityGatesSchema,
+  energy_curve: z.array(z.number()),
+  validation: z.object({
+    animation_completion_valid: z.boolean(),
+    transition_variety_valid: z.boolean(),
+    scene_contrast_valid: z.boolean(),
+    pacing_valid: z.boolean(),
+    warnings: z.array(z.string()),
+    errors: z.array(z.string()),
+  }),
+});
+
+export type EnhancedCinematicInfographicSpec = z.infer<
+  typeof EnhancedCinematicInfographicSpecSchema
 >;

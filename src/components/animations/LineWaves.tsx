@@ -169,8 +169,9 @@ export default function LineWaves({
     const gl = renderer.gl;
     gl.clearColor(0, 0, 0, 0);
 
+    // eslint-disable-next-line prefer-const -- program is declared here but assigned later due to resize() call
     let program: Program;
-    let currentMouse = [0.5, 0.5];
+    const currentMouse: number[] = [0.5, 0.5];
     let targetMouse = [0.5, 0.5];
 
     function handleMouseMove(e: MouseEvent) {

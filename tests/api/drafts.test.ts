@@ -14,17 +14,17 @@ describe("API Route Validation", () => {
 
   describe("/api/drafts", () => {
     it("should have GET and POST exports", async () => {
-      const module = await import("../../app/api/drafts/route");
-      expect(typeof module.GET).toBe("function");
-      expect(typeof module.POST).toBe("function");
+      const routeModule = await import("../../app/api/drafts/route");
+      expect(typeof routeModule.GET).toBe("function");
+      expect(typeof routeModule.POST).toBe("function");
     });
   });
 
   describe("/api/system-prompt", () => {
     it("should have GET and POST exports", async () => {
-      const module = await import("../../app/api/system-prompt/route");
-      expect(typeof module.GET).toBe("function");
-      expect(typeof module.POST).toBe("function");
+      const routeModule = await import("../../app/api/system-prompt/route");
+      expect(typeof routeModule.GET).toBe("function");
+      expect(typeof routeModule.POST).toBe("function");
     });
   });
 });

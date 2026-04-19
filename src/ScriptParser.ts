@@ -1,7 +1,8 @@
 import { parseScriptVisuals } from './ScriptVisuals';
 import { getStylePreset, selectOptimalComponent, recommendTransition, InformationType, type StylePreset } from './presets/visualStylePresets';
+import type { CinematicInfographicSpec } from './schemas/cinematicInfographicSchema';
 
-type CinematicInfographicProductionSpec = any;
+type CinematicInfographicProductionSpec = CinematicInfographicSpec;
 
 const getComponentForType = (type: string) => {
   const componentMap: Record<string, string> = {
@@ -24,14 +25,17 @@ const getComponentForType = (type: string) => {
  * Legacy script parser for backward compatibility
  */
 export const processFullScript = (script: string) => {
+  if (!script || typeof script !== 'string' || !script.trim()) {
+    return { visuals: [], totalEstimatedDuration: 0 };
+  }
+
   const lines = script.split('\n');
   const visuals = parseScriptVisuals(script);
   
   // Estimate timing based on word count and visual placement
   const wordsPerSecond = 2.5; // Average speaking rate
-  let currentTime = 0;
   
-  const processedVisuals = visuals.map((visual, index) => {
+  const processedVisuals = visuals.map((visual) => {
     // Calculate words before this visual
     const wordsBefore = lines.slice(0, visual.line).join(' ').split(/\s+/).length;
     const estimatedTime = wordsBefore / wordsPerSecond;
@@ -58,7 +62,9 @@ export const processFullScript = (script: string) => {
   
   return {
     visuals: processedVisuals,
-    totalEstimatedDuration: Math.max(...processedVisuals.map(v => v.estimatedStartTime + v.estimatedDuration))
+    totalEstimatedDuration: processedVisuals.length > 0 
+      ? Math.max(...processedVisuals.map(v => v.estimatedStartTime + v.estimatedDuration))
+      : 0
   };
 };
 
@@ -142,7 +148,7 @@ export const convertToProductionSpec = (
       audience: "General",
       tone: "authoritative_professional",
       pacingProfile: "editorial_balanced",
-      aspectRatio: (options.aspectRatio || "16:9") as any,
+      aspectRatio: options.aspectRatio || "16:9",
       durationTarget: processed.totalEstimatedDuration,
       visualDensity: "balanced",
       complexityScore: 5,
@@ -189,6 +195,16 @@ const mapVisualTypeToInformationType = (type: string): InformationType => {
   return mapping[type] || "abstract_concept";
 };
 
+const escapeForJSX = (str: string | undefined): string => {
+  if (!str) return '';
+  return str
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+};
+
 /**
  * Generate Remotion code skeleton from a script
  */
@@ -217,19 +233,22 @@ export const GeneratedVideo: React.FC = () => {
       
 `;
 
-  processed.visuals.forEach((visual) => {
-    code += `      {/* ${visual.raw} */}\n`;
+processed.visuals.forEach((visual) => {
+    const escapedRaw = escapeForJSX(visual.raw);
+    const escapedText = escapeForJSX(visual.content.text);
+    
+    code += `      {/* ${escapedRaw} */}\n`;
     code += `      <Scene start={${visual.estimatedStartTime}} duration={${visual.estimatedDuration}}>\n`;
     
     switch (visual.type) {
       case 'montage':
-        code += `        <Montage images={[]} start={${visual.estimatedStartTime}} duration={${visual.estimatedDuration}} />\n`;
+        code += `        <Montage images={[]} start={${visual.estimatedStartTime}} duration=${visual.estimatedDuration}} />\n`;
         break;
       case 'titleCard':
-        code += `        <TitleCard title="${visual.content.text || ''}" start={${visual.estimatedStartTime}} duration={${visual.estimatedDuration}} />\n`;
+        code += `        <TitleCard title="${escapedText}" start={${visual.estimatedStartTime}} duration={${visual.estimatedDuration}} />\n`;
         break;
       case 'patternInterrupt':
-        code += `        <PatternInterrupt text="${visual.content.text || ''}" start={${visual.estimatedStartTime}} />\n`;
+        code += `        <PatternInterrupt text="${escapedText}" start={${visual.estimatedStartTime}} />\n`;
         break;
       case 'bulletPoints':
         code += `        <BulletPoints start={${visual.estimatedStartTime}} points={[]} />\n`;
@@ -238,7 +257,7 @@ export const GeneratedVideo: React.FC = () => {
         code += `        <FinalScreen start={${visual.estimatedStartTime}} duration=${visual.estimatedDuration} />\n`;
         break;
       default:
-        code += `        {/* Custom visual: ${visual.raw} */}\n`;
+        code += `        {/* Custom visual: ${escapedRaw} */}\n`;
     }
     
     code += `      </Scene>\n\n`;
@@ -258,7 +277,7 @@ export default GeneratedVideo;
  * NEW: Generate Remotion code from Production Spec
  */
 export const generateRemotionCodeFromSpec = (spec: CinematicInfographicProductionSpec) => {
-  let code = `"use client";
+  const code = `"use client";
 import React from 'react';
 import { AbsoluteFill } from 'remotion';
 import { SpecRenderer } from '../../src/renderer/SpecRenderer';

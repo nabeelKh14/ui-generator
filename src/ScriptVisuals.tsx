@@ -589,8 +589,12 @@ export const BulletPoints: React.FC<{
  * **(IMPLICATIONS - Visuals broaden to a global map with data flowing between countries.)**
  * **(FINAL SCREEN: Logo + SUBSCRIBE button)**
  */
-export const parseScriptVisuals = (script: string) => {
-  const visuals = [];
+export const parseScriptVisuals = (script: string): ScriptVisual[] => {
+  if (!script || typeof script !== 'string' || !script.trim()) {
+    return [];
+  }
+
+  const visuals: ScriptVisual[] = [];
   const lines = script.split('\n');
   
   for (let i = 0; i < lines.length; i++) {
@@ -625,7 +629,7 @@ const parseVisualType = (directive: string): string => {
 };
 
 const parseVisualContent = (directive: string) => {
-  const content: Record<string, any> = {};
+  const content: Record<string, string | string[]> = {};
   
   // Extract text after colon
   const colonMatch = directive.match(/:\s*(.*)/);

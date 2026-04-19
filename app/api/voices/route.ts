@@ -18,8 +18,9 @@ export async function GET(_request: Request) {
 
     const data = await response.json();
     return NextResponse.json({ voices: data.voices });
-  } catch (error: any) {
+  } catch (error) {
+    const message = error instanceof Error ? error.message : 'Unknown error';
     console.error('Error fetching voices:', error);
-    return NextResponse.json({ error: error.message }, { status: 500 });
+    return NextResponse.json({ error: message }, { status: 500 });
   }
 }

@@ -42,7 +42,7 @@ export type InformationType =
   | "emotional_emphasis"
   | "abstract_concept";
 
-export function selectOptimalComponent(infoType: InformationType, priority: number, duration: number): string {
+export function selectOptimalComponent(infoType: InformationType, _priority: number, _duration: number): string {
   const componentMap: Record<InformationType, string> = {
     comparison: 'SideBySide',
     timeline: 'Timeline',
@@ -148,6 +148,32 @@ export const visualStylePresets: Record<string, StylePreset> = {
     caption_style: "typewriter_box",
     emphasis_style: "glow_effect"
   },
+  vox_professional: {
+    palette: { background: "#ffffff", primary: "#1a1a1a", secondary: "#6b7280", accents: ["#2563eb", "#059669"] },
+    typography: { heading: "Sora", body: "Inter", style: "modern_professional" },
+    motion_style: "smooth_ease",
+    transition_style: "clean_fades",
+    chart_style: "corporate_clean",
+    shape_language: "rounded_sharp",
+    texture_usage: "subtle_noise",
+    ui_treatment: "modern_cards",
+    policy_3d: "hero_moments",
+    caption_style: "minimal_bottom",
+    emphasis_style: "scale_pop"
+  },
+  startup_launch: {
+    palette: { background: "#0f0f0f", primary: "#f9fafb", secondary: "#9ca3af", accents: ["#8b5cf6", "#06b6d4", "#f59e0b"] },
+    typography: { heading: "Cabinet Grotesk", body: "Inter", style: "geometric_modern" },
+    motion_style: "bouncy_springs",
+    transition_style: "scale_and_blur",
+    chart_style: "gradient_3d",
+    shape_language: "liquid_blobs",
+    texture_usage: "soft_grain",
+    ui_treatment: "glassmorphism",
+    policy_3d: "hero_moments",
+    caption_style: "floating_pill_dynamic",
+    emphasis_style: "glow_effect"
+  },
   consulting_infographic: {
     palette: { background: "#f8f9fa", primary: "#212529", secondary: "#6c757d", accents: ["#0d6efd", "#198754"] },
     typography: { heading: "Merriweather", body: "Open Sans", style: "classic_serif" },
@@ -162,7 +188,12 @@ export const visualStylePresets: Record<string, StylePreset> = {
     emphasis_style: "color_highlight"
   },
   gay_ishaan: {
-    palette: { background: "#080808", primary: "#F0EDE6", secondary: "#555555", accents: ["#E3120B", "#0033FF", "#4DFF6E"] },
+    palette: { 
+      background: "#080808", 
+      primary: "#F0EDE6", 
+      secondary: "#555555", 
+      accents: ["#E3120B", "#0033FF", "#4DFF6E", "#FF4D4D"] 
+    },
     typography: { heading: "Syne", body: "Syne", style: "high_contrast_broadcast" },
     motion_style: "dash_and_grow",
     transition_style: "staggered_fade",

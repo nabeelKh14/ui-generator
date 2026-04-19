@@ -6,7 +6,7 @@ const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY });
 
 export async function POST(req: Request) {
   try {
-    const { script, transcript, metadata } = await req.json();
+    const { script, transcript, metadata, visualEntities, recommendations } = await req.json();
 
     if (!process.env.GEMINI_API_KEY) {
       return NextResponse.json(
@@ -17,6 +17,13 @@ export async function POST(req: Request) {
 
     const userPrompt = `
 You are the Cinematic Planner Agent for high-end animated explainer videos.
+
+VISUAL INTELLIGENCE CONTEXT:
+${JSON.stringify(visualEntities || [])}
+
+Use the provided visual entities to populate scene blocks. Each entity has a \`id\`, \`type\`, \`renderMethod\`, \`animation_hint\`, \`data\`, \`placement\`, and \`styleTreatment\`. Reference entity IDs in blocks where applicable.
+
+When populating scene blocks, prefer using the provided visualEntities. If the script mentions something that matches a detected entity, reference it. If a narrative moment lacks a visual, use the synthesis guidelines to pick an appropriate entity from the provided list.
 
 CRITICAL PLANNING RULES:
 1. One scene = one idea, one emotional job, one reveal
@@ -40,6 +47,55 @@ CRITICAL PLANNING RULES:
    - "location" -> map_element
 11. BACKGROUND vs FOREGROUND: Determine whether each visual serves as background texture, supporting context, or primary subject based on narrative importance.
 12. VARIETY & BALANCE: Avoid overloading with visuals. Use 2D shapes for abstract/concepts, real images for concrete references. One dominant visual per scene max.
+
+ENTITY DISTRIBUTION LOGIC:
+- Match each visual entity's targetBeats to the scene's narrative beat range
+- Allocate entity count per scene based on narrative_job:
+  | narrative_job | entity_count | example_types |
+  |--------------|-------------|--------------|
+  | hook | 2-3 | kinetic_headline + stat_burst |
+  | context | 1-2 | background + icon_cluster |
+  | problem | 2 | comparison + typography |
+  | mechanism | 2-3 | process_diagram + timeline |
+  | evidence | 2-3 | chart + stat_burst + annotation |
+  | comparison | 3-4 | chart + chart + comparison_table |
+  | implication | 2 | globe + abstract_shape |
+  | takeaway | 2-3 | data_monument + quote |
+  | cta | 1-2 | branding + progress_bar |
+- Entity complexity must match scene duration (complex = 5-8s, simple = 2-4s)
+- No scene should have more than 4 blocks (visual overload)
+- At least 80% of scenes must have visual_entity_id populated in blocks
+- All primary/supporting entities must be assigned to a scene block
+
+============================================
+RECOMMENDATIONS (MUST APPLY THESE):
+============================================
+motionIntensity: ${recommendations?.motionIntensity || 5} (1-10)
+- 8-10: explosive animations, high contrast transitions
+- 4-7: fluid animations, smooth transitions  
+- 1-3: restrained, subtle animations, minimal motion
+
+visualDensity: ${recommendations?.visualDensity || 5} (1-10)
+- 8-10: More entities per scene (2-3), shorter scenes (5-7s), complex compositions
+- 4-7: Balanced (1-2 per scene), standard scenes (7-9s)
+- 1-3: Minimal entities (1 per scene), longer scenes (8-12s), breathing room
+
+pacingStrategy: ${recommendations?.pacingStrategy || 'steady'}
+- "cluster_peaks": Group high-intensity visuals together, rest between
+- "spread_peaks": Distribute high-intensity across video
+- "steady": Even distribution
+
+animationPersonality: ${recommendations?.animationPersonality || 'fluid'}
+- "explosive": Use pop, glitch, explode, cascade entries
+- "fluid": Use scale_up, rise, wave, stagger
+- "restrained": Use fade_in, draw_path only
+
+backgroundStyle: ${recommendations?.backgroundStyle || 'ambient'}
+- "dramatic": aurora, particles, high opacity
+- "ambient": gradient, silk, medium opacity
+- "minimal": none, subtle, low opacity
+
+Apply these to all scenes in the plan.
 
 SCHEMA OUTPUT (must follow this exact structure):
 
@@ -150,7 +206,8 @@ SCHEMA OUTPUT (must follow this exact structure):
           "entry_behavior": "how it enters",
           "active_behavior": "animation while visible",
           "exit_behavior": "how it exits",
-          "data_binding": "optional data source",
+          "data_binding": "entity ID from visualEntities array (e.g., 've_01')",
+          "visual_entity_id": "ID of the synthesized/detected visual entity that powers this block",
           "text_content": "optional text",
           "visual_entity": "the visual being rendered (e.g., 'globe', 'map', 'chart', 'logo', 'city', 'person', 'product')",
           "asset_generation_method": "2d_svg|svg_animation|custom_svg|data_driven_render",
@@ -182,6 +239,9 @@ SCHEMA OUTPUT (must follow this exact structure):
     "pacing_score": 1-10,
     "anti_generic_score": 1-10,
     "information_density_score": 1-10,
+    "visual_coverage_score": number (0-100, % of scenes with at least one block with a visual_entity_id),
+    "visual_diversity_score": number (0-10, penalize if >60% use same renderMethod),
+    "synthesis_notes": ["note about any entities that were synthesized vs detected"],
     "revision_notes": ["note1"]
   }
 }
@@ -206,20 +266,46 @@ Return ONLY valid JSON matching this schema. Do not include any markdown formatt
     let jsonStr = response.text || "{}";
     jsonStr = jsonStr.replace(/^```json\n?/, "").replace(/\n?```$/, "");
 
-    let parsed: any;
+    let parsed;
     try {
       parsed = JSON.parse(jsonStr);
       const validated = CinematicInfographicSpecV2Schema.parse(parsed);
+      
+      const scenes = validated.scenes || [];
+      const scenesWithEntities = scenes.filter(s => 
+        s.blocks?.some(b => (b as { visual_entity_id?: string }).visual_entity_id)
+      ).length;
+      const coverage = scenesWithEntities > 0 ? Math.round((scenesWithEntities / scenes.length) * 100) : 0;
+      
+      validated.quality_review = {
+        clarity_score: validated.quality_review?.clarity_score ?? 5,
+        cinematic_score: validated.quality_review?.cinematic_score ?? 5,
+        novelty_score: validated.quality_review?.novelty_score ?? 5,
+        pacing_score: validated.quality_review?.pacing_score ?? 5,
+        anti_generic_score: validated.quality_review?.anti_generic_score ?? 5,
+        information_density_score: validated.quality_review?.information_density_score ?? 5,
+        revision_notes: validated.quality_review?.revision_notes || [],
+      };
+      
+      if (coverage < 80) {
+        validated.quality_review.revision_notes.push(
+          `Warning: Only ${coverage}% scenes have visual entities. Target is 80%.`
+        );
+      }
+      validated.quality_review.visual_coverage_score = coverage;
+      
       return NextResponse.json({ success: true, plan: validated });
-    } catch (e: any) {
-      console.warn("Schema validation failed, returning raw parse:", e.message);
+    } catch (e) {
+      const message = e instanceof Error ? e.message : 'Validation failed';
+      console.warn("Schema validation failed, returning raw parse:", message);
       return NextResponse.json({
         success: true,
         plan: parsed || {},
         raw: jsonStr,
       });
     }
-  } catch (error: any) {
-    return NextResponse.json({ error: error.message }, { status: 500 });
+  } catch (error) {
+    const message = error instanceof Error ? error.message : 'Unknown error';
+    return NextResponse.json({ error: message }, { status: 500 });
   }
 }

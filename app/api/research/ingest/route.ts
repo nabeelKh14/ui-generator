@@ -1,7 +1,14 @@
 import { NextResponse } from 'next/server';
 
-function parseRSS(xmlStr: string) {
-  const items: any[] = [];
+interface RSSItem {
+  title: string;
+  source: string;
+  pubDate: string;
+  link: string;
+}
+
+function parseRSS(xmlStr: string): RSSItem[] {
+  const items: RSSItem[] = [];
   // simple regex parsing for RSS since DOMParser isn't available in Node without jsdom
   const itemRegex = /<item>([\s\S]*?)<\/item>/g;
   let match;
@@ -68,8 +75,9 @@ export async function POST(req: Request) {
     }
 
     return NextResponse.json({ arts: allArts, cmc });
-  } catch (error: any) {
+  } catch (error) {
+    const message = error instanceof Error ? error.message : 'Unknown error';
     console.error('Ingest API error:', error);
-    return NextResponse.json({ error: error.message }, { status: 500 });
+    return NextResponse.json({ error: message }, { status: 500 });
   }
 }

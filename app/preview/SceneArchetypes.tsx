@@ -9,8 +9,8 @@ import {
   staticFile,
 } from "remotion";
 import { useMemo } from "react";
-import type { DesignSystem } from "../../styles/taste-engine";
-import type { CryptoPriceData, NewsArticle } from "../../data/fetchers";
+import type { DesignSystem } from "../../src/styles/taste-engine";
+import type { CryptoPriceData, NewsArticle } from "../../src/data/fetchers";
 
 // ============================================================
 // CHART SCENE - Sparkline, Bar, or Area
@@ -72,24 +72,25 @@ export const ChartScene: React.FC<ChartSceneProps> = ({
 
   const svgWidth = 800;
   const svgHeight = 400;
+  const normalized = normalizedData.normalized || [];
   const sparklinePath = generateSparklinePath(
-    normalizedData.normalized.slice(0, Math.floor(normalizedData.normalized.length * drawProgress)),
+    normalized.slice(0, Math.floor(normalized.length * drawProgress)),
     svgWidth,
     svgHeight
   );
 
   // Generate area fill path
   const generateAreaPath = () => {
-    if (normalizedData.normalized.length === 0) return "";
-    const step = svgWidth / normalizedData.normalized.length;
-    const linePath = normalizedData.normalized
-      .slice(0, Math.floor(normalizedData.normalized.length * drawProgress))
+    if (normalized.length === 0) return "";
+    const step = svgWidth / normalized.length;
+    const linePath = normalized
+      .slice(0, Math.floor(normalized.length * drawProgress))
       .reduce((path, point, i) => {
         const x = i * step;
         const y = svgHeight - (point / 100) * svgHeight;
         return i === 0 ? `M ${x} ${y}` : `${path} L ${x} ${y}`;
       }, "");
-    const lastX = (Math.floor(normalizedData.normalized.length * drawProgress) - 1) * step;
+    const lastX = (Math.floor(normalized.length * drawProgress) - 1) * step;
     return `${linePath} L ${lastX} ${svgHeight} L 0 ${svgHeight} Z`;
   };
 
@@ -160,8 +161,8 @@ export const ChartScene: React.FC<ChartSceneProps> = ({
           {/* Endpoint glow */}
           {drawProgress >= 1 && (
             <circle
-              cx={sparklinePath.split(" ").slice(-2)[0].replace("L", "")}
-              cy={sparklinePath.split(" ").slice(-1)}
+              cx={sparklinePath.split(" ").slice(-2)[0]?.replace("L", "") || "0"}
+              cy={sparklinePath.split(" ").slice(-1)[0] || "0"}
               r="8"
               fill={palette.accent}
               style={{
@@ -367,7 +368,7 @@ export const BentoGridScene: React.FC<BentoGridSceneProps> = ({
   items,
   designSystem,
 }) => {
-  const { palette, typography, layout } = designSystem;
+  const { palette, typography } = designSystem;
 
   return (
     <AbsoluteFill style={{ backgroundColor: palette.background }}>
@@ -380,7 +381,7 @@ export const BentoGridScene: React.FC<BentoGridSceneProps> = ({
         display: "grid",
         gridTemplateColumns: "repeat(3, 1fr)",
         gridTemplateRows: "repeat(2, 1fr)",
-        gap: layout.grid.gap,
+        gap: "16px",
       }}>
         {items.slice(0, 6).map((item, index) => {
           const colSpan = index === 0 ? 2 : 1;
@@ -393,7 +394,7 @@ export const BentoGridScene: React.FC<BentoGridSceneProps> = ({
                 gridColumn: `span ${colSpan}`,
                 gridRow: `span ${rowSpan}`,
                 backgroundColor: palette.surface,
-                borderRadius: layout.borderRadius.lg,
+                borderRadius: "12px",
                 border: `1px solid ${palette.secondary}20`,
                 padding: 24,
                 display: "flex",
@@ -539,7 +540,7 @@ export const DataCardScene: React.FC<DataCardSceneProps> = ({
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const time = frame / fps;
-  const { palette, typography, effects, layout } = designSystem;
+  const { palette, typography } = designSystem;
 
   const opacity = Math.min(1, time / 0.5);
   const scale = interpolate(time, [0, 0.5], [0.9, 1]);
@@ -554,17 +555,15 @@ export const DataCardScene: React.FC<DataCardSceneProps> = ({
           transform: `translate(-50%, -50%) scale(${scale})`,
           opacity,
           backgroundColor: palette.surface,
-          borderRadius: layout.borderRadius.xl,
+          borderRadius: "16px",
           border: `1px solid ${palette.secondary}20`,
           padding: "48px 64px",
           display: "flex",
           flexDirection: "column",
-          alignItems: "center",
+alignItems: "center",
           gap: 16,
-          boxShadow: effects.glass
-            ? `0 25px 50px -12px ${palette.background}80, inset 0 1px 0 ${palette.primary}10`
-            : "none",
-          backdropFilter: effects.glass ? "blur(20px)" : "none",
+          boxShadow: "0 25px 50px -12px rgba(0,0,0,0.25)",
+          backdropFilter: "blur(20px)",
         }}
       >
         <div style={{

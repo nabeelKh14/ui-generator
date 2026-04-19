@@ -77,7 +77,7 @@ export const IntelligenceNetworkVideo: React.FC<{
             <line x1="0" y1="50%" x2="100%" y2="50%" stroke={BRAND_COLORS.dark.accentRed} strokeWidth={10} />
           </svg>
           <FadeIn start={timeToFrame(28, 30)}>
-            <p style={{...headlineStyle, fontSize: 50}}>"They've drawn red lines in the sand..."</p>
+            <p style={{...headlineStyle, fontSize: 50}}>&ldquo;They&rsquo;ve drawn red lines in the sand&hellip;&rdquo;</p>
           </FadeIn>
         </AbsoluteFill>
       </Scene>
@@ -87,12 +87,12 @@ export const IntelligenceNetworkVideo: React.FC<{
         <AbsoluteFill style={{display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'center', gap: 40}}>
           <FadeIn start={timeToFrame(35, 30)}>
             <p style={{...quoteStyle, fontSize: 70, textAlign: 'center'}}>
-              What if it's not about ethics?
+              What if it&rsquo;s not about ethics?
             </p>
           </FadeIn>
           <FadeIn start={timeToFrame(39, 30)}>
             <p style={{...quoteStyle, fontSize: 90, textAlign: 'center'}}>
-              What if it's about <span style={{color: BRAND_COLORS.dark.accentRed}}>control?</span>
+              What if it&rsquo;s about <span style={{color: BRAND_COLORS.dark.accentRed}}>control?</span>
             </p>
           </FadeIn>
         </AbsoluteFill>
@@ -171,7 +171,7 @@ export const IntelligenceNetworkVideo: React.FC<{
           </FadeIn>
           <FadeIn start={timeToFrame(123, 30)}>
             <p style={{...quoteStyle, fontSize: 50, textAlign: 'center', maxWidth: 900, marginTop: 50}}>
-              "Cutting-edge AI is <span style={{color: BRAND_COLORS.dark.accentBlue}}>absolutely essential</span> for national security."
+              &ldquo;Cutting-edge AI is <span style={{color: BRAND_COLORS.dark.accentBlue}}>absolutely essential</span> for national security.&rdquo;
             </p>
           </FadeIn>
           <VisualCallout text="MAR 20th: Treasury Dept. expands Entity List against rivals." start={130} y={75} />
@@ -186,7 +186,7 @@ export const IntelligenceNetworkVideo: React.FC<{
           left={
             <>
               <p style={{...headlineStyle, fontSize: 40, marginBottom: 30}}>
-                The "Conscientious" Objectors
+                The &ldquo;Conscientious&rdquo; Objectors
               </p>
               <div style={{display: 'flex', gap: 20}}>
                 <Logo name="OpenAI" size={100} />
@@ -198,7 +198,7 @@ export const IntelligenceNetworkVideo: React.FC<{
           right={
             <>
               <p style={{...headlineStyle, fontSize: 40, marginBottom: 30}}>
-                The "Patriotic" Pragmatists
+                The &ldquo;Patriotic&rdquo; Pragmatists
               </p>
               <div style={{display: 'flex', gap: 20}}>
                 <Logo name="Palantir" size={100} />
@@ -228,12 +228,12 @@ export const IntelligenceNetworkVideo: React.FC<{
           <div style={{position: 'absolute', width: '80%', height: '60%', border: '1px solid rgba(255,255,255,0.1)', borderRadius: 20, opacity: 0.3}} />
           <FadeIn start={timeToFrame(183, 30)}>
             <p style={{...quoteStyle, fontSize: 70, textAlign: 'center', maxWidth: 1000}}>
-              The real question isn't just what these models can do...
+              The real question isn&rsquo;t just what these models can do&hellip;
             </p>
           </FadeIn>
           <FadeIn start={timeToFrame(189, 30)}>
             <p style={{...quoteStyle, fontSize: 90, textAlign: 'center', marginTop: 40}}>
-              It's about who gets to hold the <span style={{color: BRAND_COLORS.dark.accentRed}}>kill switch.</span>
+              It&rsquo;s about who gets to hold the <span style={{color: BRAND_COLORS.dark.accentRed}}>kill switch.</span>
             </p>
           </FadeIn>
         </AbsoluteFill>

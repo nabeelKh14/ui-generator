@@ -176,12 +176,6 @@ export async function POST(req: Request) {
     const pace = subA.pacingProfile?.averagePace || 'moderate';
 
     const recommendations = {
-      preferredStylePreset: (() => {
-        if (emotionalAvg >= 7 && technicalDepth >= 6) return 'dark_premium_data';
-        if (emotionalAvg >= 5 && technicalDepth <= 3) return 'warm_editorial';
-        if (subA.emotionalArcSummary?.arcShape === 'mountain') return 'dramatic_contrast';
-        return 'dark_premium_data';
-      })(),
       motionIntensity: Math.min(10, Math.max(1, Math.round(emotionalAvg))),
       visualDensity: Math.min(10, Math.max(1, Math.round(visualOpp))),
       pacingStrategy: pace === 'fast' ? 'spread_peaks' : pace === 'slow' ? 'cluster_peaks' : 'steady',

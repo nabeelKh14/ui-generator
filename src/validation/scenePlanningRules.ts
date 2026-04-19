@@ -1,69 +1,169 @@
-import { CinematicInfographicSpec } from "../schemas/cinematicInfographicSchema";
+import type { EditableScenePlan } from '../types/scene-editor';
 
-export function validateCinematicSpec(spec: CinematicInfographicSpec): string[] {
-  const errors: string[] = [];
+interface LayerBlock {
+  visual_entity_id?: string;
+  data_binding?: string;
+  renderMethod?: string;
+  type: string;
+}
 
-  // 1. Hook check
-  if (!spec.story_structure.hook || spec.story_structure.hook.length < 10) {
-    errors.push("Missing or weak hook in story structure.");
-  }
+export interface ValidationResult {
+  passed: boolean;
+  warnings: ValidationWarning[];
+  errors: ValidationError[];
+}
 
-  // 2. Component repetition check
-  let lastSceneComponentTypes: string[] = [];
-  let repetitiveScenesCount = 0;
+export interface ValidationWarning {
+  rule: string;
+  message: string;
+  severity: 'low' | 'medium' | 'high';
+  scene_id?: string;
+  suggestion?: string;
+}
 
-  spec.scenes.forEach((scene, index) => {
-    const currentSceneComponentTypes = scene.blocks.map(b => b.type);
+export interface ValidationError {
+  rule: string;
+  message: string;
+  scene_id?: string;
+}
+
+/**
+ * Validates that scenes have adequate visual coverage.
+ * Each scene should have at least one block with a visual_entity_id.
+ */
+export function validateVisualCoverage(scenes: EditableScenePlan[]): ValidationResult {
+  const warnings: ValidationWarning[] = [];
+  const errors: ValidationError[] = [];
+
+  scenes.forEach((scene) => {
+    const hasVisualBlock = scene.blocks?.some((block: LayerBlock) => 
+      block.visual_entity_id || block.data_binding
+    );
     
-    // Check for adjacent identical scenes
-    if (index > 0 && 
-        lastSceneComponentTypes.length === currentSceneComponentTypes.length &&
-        lastSceneComponentTypes.every((val, i) => val === currentSceneComponentTypes[i])) {
-      repetitiveScenesCount++;
+    if (!hasVisualBlock) {
+      warnings.push({
+        rule: 'visual_coverage',
+        message: `Scene ${scene.scene_id} has no visual entity assigned`,
+        severity: 'medium',
+        scene_id: scene.scene_id,
+        suggestion: 'Add a visual block (chart, stat, map, or typography) to this scene',
+      });
     }
-
-    // Check for excessive text
-    if (scene.blocks.length > 2 && scene.blocks.every(b => b.type === "kinetic_headline" || b.type === "typewriter_segment")) {
-      errors.push(`Scene ${scene.scene_id} is too text-heavy. Need more visual variety.`);
-    }
-
-    lastSceneComponentTypes = currentSceneComponentTypes;
   });
 
-  if (repetitiveScenesCount > 0) {
-    errors.push("No two adjacent scenes should feel compositionally identical. Use different components.");
+  const uncoveredCount = warnings.filter(w => w.rule === 'visual_coverage').length;
+  const coveragePercent = Math.round(((scenes.length - uncoveredCount) / scenes.length) * 100);
+
+  if (coveragePercent < 80) {
+    warnings.push({
+      rule: 'visual_coverage_global',
+      message: `Only ${coveragePercent}% of scenes have visual entities. Target is 80%+`,
+      severity: 'high',
+      suggestion: 'Review scenes without visuals and add synthesized entities',
+    });
   }
 
-  // 3. Data Visualization check
-  const hasDataContent = spec.scenes.some(s => s.data_requirements && s.data_requirements.length > 5);
-  const hasChartComponent = spec.scenes.some(s => s.blocks.some(b => b.type === "chart" || b.type === "metric_card"));
+  return {
+    passed: errors.length === 0,
+    warnings,
+    errors,
+  };
+}
+
+/**
+ * Validates visual diversity — warns if > 60% of scenes use the same renderMethod.
+ */
+export function validateVisualDiversity(scenes: EditableScenePlan[]): ValidationResult {
+  const warnings: ValidationWarning[] = [];
+  const errors: ValidationError[] = [];
+
+  const renderMethodCounts: Record<string, number> = {};
   
-  if (hasDataContent && !hasChartComponent) {
-    errors.push("Data-heavy content detected but no chart/metric components used.");
-  }
+  scenes.forEach((scene) => {
+    scene.blocks?.forEach((block: LayerBlock) => {
+      const method = block.renderMethod || block.type;
+      if (method) {
+        renderMethodCounts[method] = (renderMethodCounts[method] || 0) + 1;
+      }
+    });
+  });
 
-  // 4. Quality Gates
-  if (!spec.quality_gates.boredom_check) {
-    errors.push("Boredom check failed: Pacing or visual variety is lacking.");
-  }
-  if (!spec.quality_gates.generic_visual_check) {
-    errors.push("Generic visual check failed: Output feels templated or lacks premium polish. Ban generic AI-video output.");
-  }
-  if (!spec.quality_gates.premium_polish_check) {
-      errors.push("Premium polish check failed: Must look expensive, deliberate, and authored.");
-  }
+  const totalBlocks = Object.values(renderMethodCounts).reduce((a, b) => a + b, 0);
+  
+  Object.entries(renderMethodCounts).forEach(([method, count]) => {
+    const percent = totalBlocks > 0 ? (count / totalBlocks) * 100 : 0;
+    if (percent > 60) {
+      warnings.push({
+        rule: 'visual_diversity',
+        message: `${method} appears in ${Math.round(percent)}% of visual blocks (${count}/${totalBlocks}). This may feel repetitive.`,
+        severity: 'medium',
+        suggestion: `Consider varying with different renderMethod or reducing ${method} usage`,
+      });
+    }
+  });
 
-  // 5. Motion directions check
-  const missingMotion = spec.scenes.some(s => !s.transition_in || !s.transition_out || !s.motion_language);
-  if (missingMotion) {
-    errors.push("Missing transition or motion language directives in one or more scenes.");
-  }
+  return {
+    passed: errors.length === 0,
+    warnings,
+    errors,
+  };
+}
 
-  // 6. 3D purpose check
-  const has3D = spec.scenes.some(s => s.blocks.some(b => b.type === "hero_3d_object"));
-  if (has3D) {
-      errors.push("3D objects require narrative justification in the scene description.");
-  }
+/**
+ * Validates scene timing — warns if scenes are too short (< 3s) or too long (> 15s).
+ */
+export function validateSceneTiming(scenes: EditableScenePlan[]): ValidationResult {
+  const warnings: ValidationWarning[] = [];
+  const errors: ValidationError[] = [];
 
-  return errors;
+  scenes.forEach((scene) => {
+    const duration = scene.duration || (scene.end_time - scene.start_time);
+    
+    if (duration < 3) {
+      warnings.push({
+        rule: 'scene_timing',
+        message: `Scene ${scene.scene_id} is very short (${duration.toFixed(1)}s). May feel rushed.`,
+        severity: 'low',
+        scene_id: scene.scene_id,
+        suggestion: 'Consider merging with adjacent scene or adding more content',
+      });
+    }
+    
+    if (duration > 15) {
+      warnings.push({
+        rule: 'scene_timing',
+        message: `Scene ${scene.scene_id} is long (${duration.toFixed(1)}s). May lose viewer attention.`,
+        severity: 'medium',
+        scene_id: scene.scene_id,
+        suggestion: 'Consider splitting into multiple scenes for better pacing',
+      });
+    }
+  });
+
+  return {
+    passed: errors.length === 0,
+    warnings,
+    errors,
+  };
+}
+
+/**
+ * Runs all validations and returns combined results.
+ */
+export function validatePlan(scenes: EditableScenePlan[]): ValidationResult {
+  const allWarnings: ValidationWarning[] = [];
+  const allErrors: ValidationError[] = [];
+
+  const coverage = validateVisualCoverage(scenes);
+  const diversity = validateVisualDiversity(scenes);
+  const timing = validateSceneTiming(scenes);
+
+  allWarnings.push(...coverage.warnings, ...diversity.warnings, ...timing.warnings);
+  allErrors.push(...coverage.errors, ...diversity.errors, ...timing.errors);
+
+  return {
+    passed: allErrors.length === 0,
+    warnings: allWarnings,
+    errors: allErrors,
+  };
 }

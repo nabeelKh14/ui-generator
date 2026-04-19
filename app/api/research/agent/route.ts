@@ -45,8 +45,9 @@ export async function POST(req: Request) {
     } else {
       return NextResponse.json({ error: 'No API key provided and no fallback Gemini key found in server.' }, { status: 500 });
     }
-  } catch (error: any) {
+    } catch (error) {
+    const message = error instanceof Error ? error.message : String(error);
     console.error('Agent API error:', error);
-    return NextResponse.json({ error: error.message || String(error) }, { status: 500 });
+    return NextResponse.json({ error: message }, { status: 500 });
   }
 }
