@@ -6,6 +6,7 @@ import { PlaynanceMetrics } from "./compositions/PlaynanceMetrics";
 import { IgamingShare } from "./compositions/IgamingShare";
 import { LaunchVideo } from "./LaunchVideo";
 import { SaasExplainer } from "./SaasExplainer";
+import { VoxVideo } from "./compositions/VoxVideo";
 
 export const RemotionRoot: React.FC = () => {
   return (
@@ -64,6 +65,14 @@ export const RemotionRoot: React.FC = () => {
         id="SaasExplainer"
         component={SaasExplainer}
         durationInFrames={600}
+        fps={30}
+        width={1920}
+        height={1080}
+      />
+      <Composition
+        id="VoxVideo"
+        component={VoxVideo}
+        durationInFrames={1800}
         fps={30}
         width={1920}
         height={1080}
