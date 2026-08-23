@@ -2,7 +2,7 @@
 
 import React from "react";
 import { useCurrentFrame, useVideoConfig, interpolate, Easing } from "remotion";
-import { SparklineChart } from "@/components/charts/SparklineChart";
+import { SparklineChart } from "../charts/SparklineChart";
 
 interface DataCardProps {
   value: string | number;

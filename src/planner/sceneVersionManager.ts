@@ -202,6 +202,30 @@ export function generateDiff(
       .replace(/^\w/, c => c.toUpperCase());
   };
 
+  const deepEqualCheck = (a: unknown, b: unknown): boolean => {
+    if (a === b) return true;
+    if (typeof a !== typeof b) return false;
+    if (a === null || b === null) return a === b;
+    
+    if (typeof a === 'object' && typeof b === 'object') {
+      const aObj = a as Record<string, unknown>;
+      const bObj = b as Record<string, unknown>;
+      
+      const aKeys = Object.keys(aObj);
+      const bKeys = Object.keys(bObj);
+      
+      if (aKeys.length !== bKeys.length) return false;
+      
+      for (const key of aKeys) {
+        if (!deepEqualCheck(aObj[key], bObj[key])) return false;
+      }
+      
+      return true;
+    }
+    
+    return false;
+  };
+
   if (Array.isArray(oldValue) && Array.isArray(newValue)) {
     if (oldValue.length !== newValue.length) {
       diffs.push({
@@ -221,11 +245,11 @@ export function generateDiff(
       const oldVal = (oldValue as Record<string, unknown>)?.[key];
       const newVal = (newValue as Record<string, unknown>)?.[key];
       
-      if (!this?.deepEqual?.(oldVal, newVal)) {
+      if (!deepEqualCheck(oldVal, newVal)) {
         diffs.push(...generateDiff(oldVal, newVal, `${field}.${key}`));
       }
     }
-  } else if (!this?.deepEqual?.(oldValue, newValue)) {
+  } else if (!deepEqualCheck(oldValue, newValue)) {
     diffs.push({
       field,
       label: formatLabel(field),

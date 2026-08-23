@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server';
-import { visualStylePresets, designSystems } from "@/src/design-system";
-import type { StylePreset } from "@/src/presets/visualStylePresets";
+import { visualStylePresets, designSystems } from "@/design-system";
+import type { StylePreset } from "@/presets/visualStylePresets";
 
 function getChartColors(designSystemId: string): string[] {
   const system = designSystems[designSystemId as keyof typeof designSystems] || designSystems.taste;

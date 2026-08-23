@@ -1,0 +1,697 @@
+[
+  {
+    "text": "One",
+    "start": 0,
+    "end": 0.32
+  },
+  {
+    "text": "of",
+    "start": 0.32,
+    "end": 0.5
+  },
+  {
+    "text": "the",
+    "start": 0.5,
+    "end": 0.62
+  },
+  {
+    "text": "biggest",
+    "start": 0.62,
+    "end": 0.9
+  },
+  {
+    "text": "U.S.",
+    "start": 0.9,
+    "end": 1.32
+  },
+  {
+    "text": "trade",
+    "start": 1.32,
+    "end": 1.62
+  },
+  {
+    "text": "reversals",
+    "start": 1.62,
+    "end": 2.16
+  },
+  {
+    "text": "of",
+    "start": 2.16,
+    "end": 2.26
+  },
+  {
+    "text": "the",
+    "start": 2.26,
+    "end": 2.4
+  },
+  {
+    "text": "year",
+    "start": 2.4,
+    "end": 2.82
+  },
+  {
+    "text": "has",
+    "start": 2.82,
+    "end": 3.04
+  },
+  {
+    "text": "turned",
+    "start": 3.04,
+    "end": 3.4
+  },
+  {
+    "text": "into",
+    "start": 3.4,
+    "end": 3.68
+  },
+  {
+    "text": "a",
+    "start": 3.68,
+    "end": 3.78
+  },
+  {
+    "text": "massive",
+    "start": 3.78,
+    "end": 4.22
+  },
+  {
+    "text": "refund",
+    "start": 4.22,
+    "end": 4.56
+  },
+  {
+    "text": "race.",
+    "start": 4.56,
+    "end": 5.1
+  },
+  {
+    "text": "On",
+    "start": 5.1,
+    "end": 5.34
+  },
+  {
+    "text": "April",
+    "start": 5.34,
+    "end": 5.8
+  },
+  {
+    "text": "20,",
+    "start": 5.8,
+    "end": 6.66
+  },
+  {
+    "text": "U.S.",
+    "start": 6.66,
+    "end": 7.12
+  },
+  {
+    "text": "Customs",
+    "start": 7.12,
+    "end": 7.6
+  },
+  {
+    "text": "launched",
+    "start": 7.6,
+    "end": 7.98
+  },
+  {
+    "text": "an",
+    "start": 7.98,
+    "end": 8.12
+  },
+  {
+    "text": "online",
+    "start": 8.12,
+    "end": 8.5
+  },
+  {
+    "text": "portal",
+    "start": 8.5,
+    "end": 9.18
+  },
+  {
+    "text": "so",
+    "start": 9.18,
+    "end": 9.34
+  },
+  {
+    "text": "businesses",
+    "start": 9.34,
+    "end": 9.92
+  },
+  {
+    "text": "can",
+    "start": 9.92,
+    "end": 10.1
+  },
+  {
+    "text": "claim",
+    "start": 10.1,
+    "end": 10.42
+  },
+  {
+    "text": "refunds",
+    "start": 10.42,
+    "end": 10.9
+  },
+  {
+    "text": "on",
+    "start": 10.9,
+    "end": 11.02
+  },
+  {
+    "text": "tariffs",
+    "start": 11.02,
+    "end": 11.42
+  },
+  {
+    "text": "the",
+    "start": 11.42,
+    "end": 11.6
+  },
+  {
+    "text": "Supreme",
+    "start": 11.6,
+    "end": 12
+  },
+  {
+    "text": "Court",
+    "start": 12,
+    "end": 12.28
+  },
+  {
+    "text": "ruled",
+    "start": 12.28,
+    "end": 12.6
+  },
+  {
+    "text": "illegal",
+    "start": 12.6,
+    "end": 13.06
+  },
+  {
+    "text": "in",
+    "start": 13.06,
+    "end": 13.3
+  },
+  {
+    "text": "February.",
+    "start": 13.3,
+    "end": 14.28
+  },
+  {
+    "text": "These",
+    "start": 14.28,
+    "end": 14.54
+  },
+  {
+    "text": "were",
+    "start": 14.54,
+    "end": 14.66
+  },
+  {
+    "text": "tariffs",
+    "start": 14.66,
+    "end": 15.1
+  },
+  {
+    "text": "imposed",
+    "start": 15.1,
+    "end": 15.68
+  },
+  {
+    "text": "under",
+    "start": 15.68,
+    "end": 15.94
+  },
+  {
+    "text": "the",
+    "start": 15.94,
+    "end": 16.1
+  },
+  {
+    "text": "International",
+    "start": 16.1,
+    "end": 16.74
+  },
+  {
+    "text": "Emergency",
+    "start": 16.74,
+    "end": 17.34
+  },
+  {
+    "text": "Economic",
+    "start": 17.34,
+    "end": 17.92
+  },
+  {
+    "text": "Powers",
+    "start": 17.92,
+    "end": 18.34
+  },
+  {
+    "text": "Act,",
+    "start": 18.34,
+    "end": 18.98
+  },
+  {
+    "text": "or",
+    "start": 18.98,
+    "end": 19.46
+  },
+  {
+    "text": "IEEPA,",
+    "start": 19.46,
+    "end": 20.66
+  },
+  {
+    "text": "and",
+    "start": 20.66,
+    "end": 20.88
+  },
+  {
+    "text": "companies",
+    "start": 20.88,
+    "end": 21.36
+  },
+  {
+    "text": "now",
+    "start": 21.36,
+    "end": 21.58
+  },
+  {
+    "text": "have",
+    "start": 21.58,
+    "end": 21.72
+  },
+  {
+    "text": "to",
+    "start": 21.72,
+    "end": 21.84
+  },
+  {
+    "text": "file",
+    "start": 21.84,
+    "end": 22.18
+  },
+  {
+    "text": "through",
+    "start": 22.18,
+    "end": 22.42
+  },
+  {
+    "text": "Customs’",
+    "start": 22.42,
+    "end": 22.92
+  },
+  {
+    "text": "CAPE",
+    "start": 22.92,
+    "end": 23.4
+  },
+  {
+    "text": "system",
+    "start": 23.4,
+    "end": 23.86
+  },
+  {
+    "text": "to",
+    "start": 23.86,
+    "end": 24
+  },
+  {
+    "text": "get",
+    "start": 24,
+    "end": 24.22
+  },
+  {
+    "text": "their",
+    "start": 24.22,
+    "end": 24.4
+  },
+  {
+    "text": "money",
+    "start": 24.4,
+    "end": 24.7
+  },
+  {
+    "text": "back.",
+    "start": 24.7,
+    "end": 25.32
+  },
+  {
+    "text": "The",
+    "start": 25.32,
+    "end": 25.56
+  },
+  {
+    "text": "scale",
+    "start": 25.56,
+    "end": 25.96
+  },
+  {
+    "text": "is",
+    "start": 25.96,
+    "end": 26.16
+  },
+  {
+    "text": "huge:",
+    "start": 26.16,
+    "end": 26.96
+  },
+  {
+    "text": "by",
+    "start": 26.96,
+    "end": 27.24
+  },
+  {
+    "text": "April",
+    "start": 27.24,
+    "end": 27.7
+  },
+  {
+    "text": "9,",
+    "start": 27.7,
+    "end": 28.42
+  },
+  {
+    "text": "56,497",
+    "start": 28.42,
+    "end": 31.06
+  },
+  {
+    "text": "importers",
+    "start": 31.06,
+    "end": 31.78
+  },
+  {
+    "text": "had",
+    "start": 31.78,
+    "end": 31.96
+  },
+  {
+    "text": "already",
+    "start": 31.96,
+    "end": 32.32
+  },
+  {
+    "text": "completed",
+    "start": 32.32,
+    "end": 32.86
+  },
+  {
+    "text": "the",
+    "start": 32.86,
+    "end": 32.96
+  },
+  {
+    "text": "steps",
+    "start": 32.96,
+    "end": 33.36
+  },
+  {
+    "text": "for",
+    "start": 33.36,
+    "end": 33.56
+  },
+  {
+    "text": "electronic",
+    "start": 33.56,
+    "end": 34.2
+  },
+  {
+    "text": "refunds",
+    "start": 34.2,
+    "end": 34.8
+  },
+  {
+    "text": "covering",
+    "start": 34.8,
+    "end": 35.32
+  },
+  {
+    "text": "$127",
+    "start": 35.32,
+    "end": 36.8
+  },
+  {
+    "text": "billion.",
+    "start": 36.8,
+    "end": 38.22
+  },
+  {
+    "text": "That",
+    "start": 38.22,
+    "end": 38.48
+  },
+  {
+    "text": "is",
+    "start": 38.48,
+    "end": 38.64
+  },
+  {
+    "text": "already",
+    "start": 38.64,
+    "end": 39.12
+  },
+  {
+    "text": "more",
+    "start": 39.12,
+    "end": 39.38
+  },
+  {
+    "text": "than",
+    "start": 39.38,
+    "end": 39.54
+  },
+  {
+    "text": "three-quarters",
+    "start": 39.54,
+    "end": 40.24
+  },
+  {
+    "text": "of",
+    "start": 40.24,
+    "end": 40.38
+  },
+  {
+    "text": "the",
+    "start": 40.38,
+    "end": 40.5
+  },
+  {
+    "text": "total",
+    "start": 40.5,
+    "end": 40.82
+  },
+  {
+    "text": "estimated",
+    "start": 40.82,
+    "end": 41.34
+  },
+  {
+    "text": "amount",
+    "start": 41.34,
+    "end": 41.76
+  },
+  {
+    "text": "eligible",
+    "start": 41.76,
+    "end": 42.2
+  },
+  {
+    "text": "for",
+    "start": 42.2,
+    "end": 42.36
+  },
+  {
+    "text": "refunds.",
+    "start": 42.36,
+    "end": 43.08
+  },
+  {
+    "text": "More",
+    "start": 43.08,
+    "end": 43.34
+  },
+  {
+    "text": "than",
+    "start": 43.34,
+    "end": 43.52
+  },
+  {
+    "text": "330,000",
+    "start": 43.52,
+    "end": 45.36
+  },
+  {
+    "text": "importers",
+    "start": 45.36,
+    "end": 46.04
+  },
+  {
+    "text": "paid",
+    "start": 46.04,
+    "end": 46.4
+  },
+  {
+    "text": "these",
+    "start": 46.4,
+    "end": 46.66
+  },
+  {
+    "text": "tariffs",
+    "start": 46.66,
+    "end": 47.04
+  },
+  {
+    "text": "across",
+    "start": 47.04,
+    "end": 47.4
+  },
+  {
+    "text": "53",
+    "start": 47.4,
+    "end": 48.34
+  },
+  {
+    "text": "million",
+    "start": 48.34,
+    "end": 48.74
+  },
+  {
+    "text": "shipments,",
+    "start": 48.74,
+    "end": 49.44
+  },
+  {
+    "text": "so",
+    "start": 49.44,
+    "end": 49.66
+  },
+  {
+    "text": "the",
+    "start": 49.66,
+    "end": 49.8
+  },
+  {
+    "text": "financial",
+    "start": 49.8,
+    "end": 50.36
+  },
+  {
+    "text": "impact",
+    "start": 50.36,
+    "end": 50.84
+  },
+  {
+    "text": "is",
+    "start": 50.84,
+    "end": 51.08
+  },
+  {
+    "text": "enormous.",
+    "start": 51.08,
+    "end": 51.86
+  },
+  {
+    "text": "Now",
+    "start": 51.86,
+    "end": 52.12
+  },
+  {
+    "text": "the",
+    "start": 52.12,
+    "end": 52.32
+  },
+  {
+    "text": "big",
+    "start": 52.32,
+    "end": 52.54
+  },
+  {
+    "text": "question",
+    "start": 52.54,
+    "end": 52.92
+  },
+  {
+    "text": "is",
+    "start": 52.92,
+    "end": 53.3
+  },
+  {
+    "text": "how",
+    "start": 53.3,
+    "end": 53.64
+  },
+  {
+    "text": "fast",
+    "start": 53.64,
+    "end": 54.02
+  },
+  {
+    "text": "businesses",
+    "start": 54.02,
+    "end": 54.64
+  },
+  {
+    "text": "can",
+    "start": 54.64,
+    "end": 54.82
+  },
+  {
+    "text": "navigate",
+    "start": 54.82,
+    "end": 55.3
+  },
+  {
+    "text": "the",
+    "start": 55.3,
+    "end": 55.5
+  },
+  {
+    "text": "system",
+    "start": 55.5,
+    "end": 56
+  },
+  {
+    "text": "and",
+    "start": 56,
+    "end": 56.24
+  },
+  {
+    "text": "actually",
+    "start": 56.24,
+    "end": 56.66
+  },
+  {
+    "text": "receive",
+    "start": 56.66,
+    "end": 57.06
+  },
+  {
+    "text": "the",
+    "start": 57.06,
+    "end": 57.26
+  },
+  {
+    "text": "money",
+    "start": 57.26,
+    "end": 57.54
+  },
+  {
+    "text": "they",
+    "start": 57.54,
+    "end": 57.72
+  },
+  {
+    "text": "are",
+    "start": 57.72,
+    "end": 57.88
+  },
+  {
+    "text": "owed",
+    "start": 57.88,
+    "end": 58.4
+  }
+]

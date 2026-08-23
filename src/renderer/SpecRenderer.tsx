@@ -93,13 +93,13 @@ const BlockRenderer: React.FC<BlockRendererProps> = ({
   sceneStartTime,
 }) => {
   const fps = 30;
-  const blockStartFrame = sceneStartTime * fps + (block.startTime || 0);
+  const blockStartFrame = sceneStartTime * fps + ((block as any).startTime || 0);
 
-  const blockContent = block.text_content || block.data_binding || "";
+  const blockContent = (block as any).text_content || (block as any).data_binding || "";
 
   switch (block.type) {
     case "chart_sparkline":
-      const sparklineData = blockContent.split(",").map(Number).filter(n => !isNaN(n));
+      const sparklineData = blockContent.split(",").map((n: string) => Number(n)).filter((n: number) => !isNaN(n));
       return (
         <SparklineChart
           data={sparklineData.length > 0 ? sparklineData : [10, 20, 15, 25, 22, 30]}
@@ -109,7 +109,7 @@ const BlockRenderer: React.FC<BlockRendererProps> = ({
       );
 
     case "chart_bar":
-      const barData = blockContent.split(",").map(Number).filter(n => !isNaN(n));
+      const barData = blockContent.split(",").map((n: string) => Number(n)).filter((n: number) => !isNaN(n));
       return (
         <BarChart
           data={barData.length > 0 ? barData : [45, 72, 58, 89, 65]}
@@ -281,7 +281,7 @@ export const SpecRenderer: React.FC<SpecRendererProps> = ({ spec }) => {
   const stylePreset = getStylePreset(spec.metadata?.brand_style_preset || "dark_premium_data");
 
   const backgroundColor =
-    spec.metadata?.color_system?.background ||
+    (spec.metadata as any)?.color_system?.background ||
     stylePreset.palette.background ||
     BRAND_COLORS.background;
 

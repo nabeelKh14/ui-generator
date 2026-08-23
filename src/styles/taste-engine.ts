@@ -7,7 +7,7 @@
 //
 // Settings: DESIGN_VARIANCE=7, MOTION_INTENSITY=5, VISUAL_DENSITY=5
 
-import type { ReactFC } from "./types";
+import type { ReactFC } from "@/styles/types";
 
 // --------------------------------------------------------
 // LAYER 1: TASTE BASE (Foundation - inherited by all)

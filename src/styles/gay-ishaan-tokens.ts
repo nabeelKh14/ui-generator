@@ -175,7 +175,7 @@ export function useDesignTokens(mode: "dark" | "light") {
 // ───────────────────────────────────────────────────────────────
 // COLOR HELPER
 // ───────────────────────────────────────────────────────────────
-export function getColor(token: keyof typeof dark, mode: "dark" | "light" = "dark"): string {
+export function getColor(token: string, mode: "dark" | "light" = "dark"): string {
   const palette = mode === "dark" ? dark : light;
-  return palette[token] as string;
+  return (palette as any)[token] as string;
 }

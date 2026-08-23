@@ -1,7 +1,7 @@
 export interface VisualComponentRegistryEntry {
   component_id: string;
   component_name: string;
-  category: "typography" | "charts" | "stat_widgets" | "ui_chat" | "diagrams" | "3d" | "physics" | "lottie_rive" | "shapes_svg" | "audio_captions" | "transitions" | "backgrounds" | "accents_polish";
+  category: "typography" | "charts" | "stat_widgets" | "ui_chat" | "diagrams" | "3d" | "physics" | "lottie_rive" | "shapes_svg" | "audio_captions" | "transitions" | "backgrounds" | "accents_polish" | "layouts";
   import_path: string;
   required_props: string[];
   optional_props: string[];

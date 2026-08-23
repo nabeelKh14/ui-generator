@@ -19,8 +19,8 @@ export interface EditableScenePlan {
   emotional_job: string;
   energy: number;
   category?: string;
-  transition_in?: { type: string; duration_ms: number };
-  transition_out?: { type: string; duration_ms: number };
+  transition_in?: { type: string; duration_ms: number; energy_impact?: number; reason?: string };
+  transition_out?: { type: string; duration_ms: number; energy_impact?: number; reason?: string };
   animation_completion_required?: boolean;
   minimum_duration_for_animation?: number;
   audio_timestamp_start?: number;
@@ -29,12 +29,12 @@ export interface EditableScenePlan {
   contrast_with_previous?: string;
   why_not_generic?: string;
   pacing_note?: string;
-  visual_prompt: string;
-  audio_prompt: string;
-  ai_suggestions: AISuggestion[];
-  user_modifications: ModificationLog[];
-  is_modified: boolean;
-  original_hash: string;
+  visual_prompt?: string;
+  audio_prompt?: string;
+  ai_suggestions?: AISuggestion[];
+  user_modifications?: ModificationLog[];
+  is_modified?: boolean;
+  original_hash?: string;
   color_overrides?: ColorOverrides;
   typography_override?: TypographyOverride;
   motion_override?: MotionOverride;
@@ -93,6 +93,7 @@ export interface AISuggestion {
   timestamp: number;
   prompt: string;
   model: string;
+  scene_id: string;
   changes: Partial<EditableScenePlan>;
   diff: ChangeDiff;
   status: 'pending' | 'accepted' | 'rejected';
@@ -150,7 +151,7 @@ export interface SceneSequence {
 // EDITABLE SPEC TYPE
 // ============================================================================
 
-export interface EditableCinematicInfographicSpec extends EnhancedCinematicInfographicSpec {
+export type EditableCinematicInfographicSpec = EnhancedCinematicInfographicSpec & {
   sequences: SceneSequence[];
   editor_state: EditorState;
   version: string;

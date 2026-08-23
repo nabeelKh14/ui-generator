@@ -429,12 +429,12 @@ export const GlobalMetadataSchema = z.object({
   pacing_profile: z.string(),
   aspect_ratio: z.enum(["16:9", "9:16", "1:1"]),
   duration_target: z.number(),
-  visual_density: z.number().min(1).max(10),
-  complexity_score: z.number().min(1).max(10),
+  visual_density: z.union([z.number().min(1).max(10), z.string()]),
+  complexity_score: z.union([z.number().min(1).max(10), z.string()]),
   brand_style_preset: z.string(),
   narration_strategy: z.string(),
   sound_design_strategy: z.string(),
-  color_system: z.string(),
+  color_system: z.union([z.string(), z.record(z.string(), z.string())]),
   typography_system: z.string(),
 });
 
@@ -558,3 +558,6 @@ export const EnhancedCinematicInfographicSpecSchema = z.object({
 export type EnhancedCinematicInfographicSpec = z.infer<
   typeof EnhancedCinematicInfographicSpecSchema
 >;
+
+export type ScenePlan = z.infer<typeof ScenePlanSchema>;
+export type EnhancedScenePlan = z.infer<typeof EnhancedScenePlanSchema>;

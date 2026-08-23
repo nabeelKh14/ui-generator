@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server';
 import { GoogleGenAI } from '@google/genai';
-import { visualCapabilityRegistry } from "@/src/registry/visualCapabilityRegistry";
+import { visualCapabilityRegistry } from "@/registry/visualCapabilityRegistry";
 
 const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY });
 

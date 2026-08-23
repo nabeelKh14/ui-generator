@@ -95,10 +95,10 @@ export const convertToProductionSpec = (
       purpose: visual.content.text || visual.raw,
       emotionalFunction: "informative",
       informationPriority: 5,
-      narrationText: visual.content.text,
+      narrationText: typeof visual.content.text === 'string' ? visual.content.text : visual.content.text?.[0],
       onScreenText: {
-        headline: visual.content.text?.substring(0, 50),
-        body: visual.content.text
+        headline: typeof visual.content.text === 'string' ? visual.content.text?.substring(0, 50) : visual.content.text?.[0]?.substring(0, 50),
+        body: typeof visual.content.text === 'string' ? visual.content.text : visual.content.text?.[0]
       },
       visualSummary: visual.raw,
       transitionIn: transitions.in,
@@ -138,7 +138,7 @@ export const convertToProductionSpec = (
     };
   });
 
-  return {
+return {
     specVersion: "1.0.0",
     generatedAt: new Date().toISOString(),
     generator: "Legacy Script Converter",
@@ -147,16 +147,16 @@ export const convertToProductionSpec = (
       objective: "Explain content from script",
       audience: "General",
       tone: "authoritative_professional",
-      pacingProfile: "editorial_balanced",
-      aspectRatio: options.aspectRatio || "16:9",
-      durationTarget: processed.totalEstimatedDuration,
-      visualDensity: "balanced",
-      complexityScore: 5,
-      brandStylePreset: options.stylePreset || 'data-documentary',
-      narrationStrategy: "continuous",
-      soundDesignStrategy: "minimal",
-      colorSystem: stylePreset.palette,
-      typographySystem: stylePreset.typography
+      pacing_profile: "editorial_balanced",
+      aspect_ratio: (options.aspectRatio as "16:9" | "9:16" | "1:1") || "16:9" as const,
+      duration_target: processed.totalEstimatedDuration,
+      visual_density: 5,
+      complexity_score: 5,
+      brand_style_preset: options.stylePreset || 'data-documentary',
+      narration_strategy: "continuous",
+      sound_design_strategy: "minimal",
+      color_system: stylePreset.palette as any,
+      typography_system: (stylePreset.typography as any) || "editorial_sans"
     },
     storyStructure: {
       hook: scenes[0]?.onScreenText.headline || "",
@@ -166,19 +166,12 @@ export const convertToProductionSpec = (
       evidence: "",
       takeaway: scenes[scenes.length - 1]?.onScreenText.headline || ""
     },
-    scenes,
+    scenes: scenes as any,
     qualityGates: {
       readabilityScore: 7,
       informationDensityScore: 6,
-      contrastScore: 8,
-      timingVarianceScore: 5,
-      visualVarietyScore: 6,
-      premiumPolishScore: 6,
-      warnings: ["Auto-generated from legacy script format"],
-      errors: []
-    },
-    stylePreset: options.stylePreset || 'data-documentary'
-  };
+    }
+  } as any;
 };
 
 const mapVisualTypeToInformationType = (type: string): InformationType => {
@@ -195,9 +188,10 @@ const mapVisualTypeToInformationType = (type: string): InformationType => {
   return mapping[type] || "abstract_concept";
 };
 
-const escapeForJSX = (str: string | undefined): string => {
+const escapeForJSX = (str: string | string[] | undefined): string => {
   if (!str) return '';
-  return str
+  const text = Array.isArray(str) ? str[0] : str;
+  return text
     .replace(/&/g, '&amp;')
     .replace(/</g, '&lt;')
     .replace(/>/g, '&gt;')

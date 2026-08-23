@@ -6,6 +6,7 @@ import type {
   EditableScenePlan,
   TranscriptWord,
   ModificationLog,
+  VersionSnapshot,
 } from '../../types/scene-editor';
 import { useSceneEditor } from './hooks/useSceneEditor';
 import { SceneTimeline } from './SceneTimeline';
@@ -77,12 +78,30 @@ export const SceneEditor: React.FC<SceneEditorProps> = ({
       if (!spec) return;
       updateScene(sceneId, updates);
 
+      const sceneIndex = spec.scenes.findIndex(s => s.scene_id === sceneId);
+      const hasDurationChange = 'duration' in updates || 'end_time' in updates;
+
+      const updatedScenes = spec.scenes.map(s =>
+        s.scene_id === sceneId ? { ...s, ...updates } : s
+      );
+
+      if (hasDurationChange && sceneIndex >= 0) {
+        const changedScene = updatedScenes[sceneIndex];
+        const timeOffset = changedScene.end_time - (spec.scenes[sceneIndex]?.end_time || 0);
+        
+        for (let i = sceneIndex + 1; i < updatedScenes.length; i++) {
+          updatedScenes[i] = {
+            ...updatedScenes[i],
+            start_time: updatedScenes[i].start_time + timeOffset,
+            end_time: updatedScenes[i].end_time + timeOffset,
+          };
+        }
+      }
+
       const updatedSpec = {
         ...spec,
-        scenes: spec.scenes.map(s =>
-          s.scene_id === sceneId ? { ...s, ...updates } : s
-        ),
-      };
+        scenes: updatedScenes,
+      } as EditableCinematicInfographicSpec;
       onSpecChange(updatedSpec);
     },
     [spec, updateScene, onSpecChange]
@@ -115,6 +134,7 @@ export const SceneEditor: React.FC<SceneEditorProps> = ({
           timestamp: Date.now(),
           prompt: visualPrompt,
           model: 'gemini-3.1-pro-preview',
+          scene_id: scene.scene_id,
           changes: data.scene,
           diff: data.diff,
           status: 'pending',
@@ -130,6 +150,11 @@ export const SceneEditor: React.FC<SceneEditorProps> = ({
 
   const handleDiffAccept = useCallback(() => {
     if (!pendingSuggestion) return;
+
+    if (!pendingSuggestion.diff?.fields || !Array.isArray(pendingSuggestion.diff.fields)) {
+      setPendingSuggestion(null);
+      return;
+    }
 
     const changes = pendingSuggestion.diff.fields.map(f => ({
       field: f.field,
@@ -456,8 +481,8 @@ export const SceneEditor: React.FC<SceneEditorProps> = ({
 };
 
 const VersionHistoryPanel: React.FC<{
-  history: ModificationLog[];
-  getSceneHistory: (sceneId: string) => ModificationLog[];
+  history: VersionSnapshot[];
+  getSceneHistory: (sceneId: string) => VersionSnapshot[];
   onClose: () => void;
 }> = ({ history, onClose }) => {
   return (

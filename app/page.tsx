@@ -4,13 +4,13 @@
 import React, { useState, useEffect, useRef } from "react";
 import { useRouter } from "next/navigation";
 import { Loader2, CheckCircle2, CircleDashed, AlertCircle } from "lucide-react";
-import { SceneEditor } from "@/src/components/scene-editor";
+import { SceneEditor } from "@/components/scene-editor";
 import type {
   EditableCinematicInfographicSpec,
   TranscriptWord,
   SceneSequence,
   EditorState,
-} from "@/src/types/scene-editor";
+} from "@/types/scene-editor";
 
 function computeAvgEnergy(energyCurve?: string[]): number {
   if (!energyCurve || energyCurve.length === 0) return 5;
@@ -265,6 +265,13 @@ export default function Page() {
     setSelectedAsset(timestamp);
     const asset = assets.find((a) => a.timestamp === timestamp);
     if (asset) {
+      // Check if asset is transcript-paired (hasExistingCode) vs standalone audio
+      if (asset.hasTranscript) {
+        // Navigate directly to preview - code already exists in GeneratedVideo.tsx
+        router.push(`/preview?audio=${encodeURIComponent(asset.audioFile)}&transcript=${encodeURIComponent(asset.transcriptFile)}`);
+        return;
+      }
+      // For standalone audio files, set result and let user generate code later
       setResult({
         audioFile: asset.audioFile,
         transcriptFile: asset.transcriptFile,
@@ -1005,7 +1012,7 @@ export default function Page() {
                     value={selectedAsset}
                     onChange={(e) => handleSelectAsset(e.target.value)}
                   >
-                    <option value="">Select Asset...</option>
+                    <option value=""></option>
                     {assets.map((a) => (
                       <option key={a.timestamp} value={a.timestamp}>
                         {a.audioFile}

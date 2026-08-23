@@ -53,6 +53,7 @@ export const getAllSceneColors = (overrides?: Record<string, string>): Record<Sc
     accent: getSceneColor('accent', overrides),
     background: getSceneColor('background', overrides),
     text: getSceneColor('text', overrides),
+    secondary: getSceneColor('secondary', overrides),
   };
 };
 

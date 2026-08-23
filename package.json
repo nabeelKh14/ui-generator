@@ -6,7 +6,7 @@
     "dev": "next dev --turbo",
     "build": "next build --turbo",
     "start": "next start",
-    "lint": "eslint",
+    "lint": "eslint --cache",
     "test": "vitest run",
     "test:watch": "vitest",
     "backfill-renders": "npx tsx scripts/backfill-renders.ts"
@@ -41,6 +41,7 @@
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "@types/three": "^0.160.0",
+    "@vitest/coverage-v8": "^3.2.4",
     "eslint": "^9",
     "eslint-config-next": "16.2.2",
     "tailwindcss": "^4",

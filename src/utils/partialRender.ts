@@ -1,5 +1,12 @@
 import type { EditableScenePlan, AudioSnippet, PartialRenderResult } from '../types/scene-editor';
 
+interface BlockLike {
+  type: string;
+  entry_behavior?: string;
+  data_binding?: string;
+  [key: string]: unknown;
+}
+
 interface PartialRenderOptions {
   scene: EditableScenePlan;
   audioSnippet?: AudioSnippet;
@@ -83,7 +90,7 @@ export async function extractAudioSegment(
           offset += chunk.length;
         }
         
-        const wavBlob = createWavBlob(mergedData, audio.sampleRate);
+        const wavBlob = createWavBlob(mergedData, (audio as any).sampleRate || 44100);
         resolve(wavBlob);
       });
       
@@ -150,23 +157,25 @@ export function generateSceneCode(
   scene: EditableScenePlan,
   audioStartTime: number
 ): string {
-  const blocks = scene.blocks.map(block => {
+  const blocksCode = (scene.blocks as BlockLike[]).map((block) => {
     return `
     <${toComponentName(block.type)}
-      startFrame={${block.entry_behavior === 'fade_in' ? '0' : 'startFrame'}}
-      duration={${scene.duration * 30}}
+      startFrame=${block.entry_behavior === 'fade_in' ? '0' : '{startFrame}'}
+      duration=${scene.duration * 30}
       ${generateBlockProps(block)}
     />`;
   }).join('');
+
+  const importStatements = (scene.blocks as BlockLike[]).map((block) => {
+    const componentName = toComponentName(block.type);
+    return `import { ${componentName} } from "@/components/${getComponentPath(block.type)}";`;
+  }).join('\n');
 
   return `
 "use client";
 import React from "react";
 import { AbsoluteFill, interpolate, useCurrentFrame, Easing } from "remotion";
-${blocks.map(b => {
-  const componentName = extractComponentName(b);
-  return `import { ${componentName} } from "@/components/${getComponentPath(b.type)}";`;
-}).join('\n')}
+${importStatements}
 
 export const SceneComponent: React.FC<{ startFrame?: number }> = ({ startFrame = 0 }) => {
   const frame = useCurrentFrame();
@@ -175,7 +184,7 @@ export const SceneComponent: React.FC<{ startFrame?: number }> = ({ startFrame =
 
   return (
     <AbsoluteFill style={{ backgroundColor: "${scene.color_overrides?.background || '#0a0a0f'}", opacity }}>
-      ${blocks}
+      ${blocksCode}
     </AbsoluteFill>
   );
 };
@@ -206,7 +215,7 @@ function getComponentPath(type: string): string {
   return `visuals/${type.replace('_', '')}`;
 }
 
-function generateBlockProps(block: EditableScenePlan['blocks'][0]): string {
+function generateBlockProps(block: BlockLike): string {
   const props: string[] = [];
   
   if (block.text_content) {
@@ -231,7 +240,7 @@ export async function renderSingleScene(
   options: PartialRenderOptions
 ): Promise<PartialRenderResult | null> {
   try {
-    let audioBlob: Blob | undefined;
+    let audioBlob: Blob | null | undefined;
     
     if (options.audioSnippet) {
       if (options.audioSnippet.script) {
@@ -243,7 +252,7 @@ export async function renderSingleScene(
     
     return {
       videoBlob: new Blob([sceneCode], { type: 'text/plain' }),
-      audioBlob,
+      audioBlob: audioBlob ?? undefined,
       duration: options.scene.duration,
     };
   } catch (error) {

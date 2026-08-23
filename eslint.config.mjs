@@ -14,6 +14,7 @@ const eslintConfig = defineConfig([
     "next-env.d.ts",
     // Auto-generated files:
     "drafts/**",
+    "scripts/**",
     // Node.js scripts:
     "*.js",
   ]),

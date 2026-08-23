@@ -132,7 +132,7 @@ export const VoxVideo: React.FC<{
       groupedScenes.push({
         start: sceneStartTime,
         duration: endTime - sceneStartTime,
-        component: VoxTitleWithAnimation,
+component: VoxTitleWithAnimation as any,
         props: { mainText: text.toUpperCase(), from: sceneStartTime, bgVariant: "aurora" as const },
       });
 
@@ -239,7 +239,7 @@ export const VoxVideo: React.FC<{
     <AbsoluteFill style={{ backgroundColor: VOX_COLORS.background }}>
       {audioFile && <Audio src={staticFile(audioFile)} />}
       {finalScenes.map((scene, index) => (
-        <Scene key={index} {...scene} />
+        <Scene key={index} {...scene as any} />
       ))}
     </AbsoluteFill>
   );

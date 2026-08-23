@@ -171,7 +171,7 @@ value={colors.background || SCENE_COLOR_DEFAULTS.background}
           <select
             value={typography.font ?? SCENE_TYPOGRAPHY_DEFAULTS.font}
             onChange={(e) => onChange({
-              typography_override: { ...typography, font: e.target.value },
+              typography_override: { ...typography, font: e.target.value as 'default' | 'heading' | 'mono' | 'display' },
             })}
           >
             {FONT_OPTIONS.map(opt => (

@@ -68,7 +68,7 @@ export function useSceneEditor(options: UseSceneEditorOptions = {}) {
             versionManager.recordChange(
               sceneId,
               field,
-              (oldScene as Record<string, unknown>)?.[field],
+              (oldScene as unknown as Record<string, unknown>)?.[field],
               newValue,
               'user'
             );
@@ -80,12 +80,12 @@ export function useSceneEditor(options: UseSceneEditorOptions = {}) {
           ...oldScene,
           ...updates,
           is_modified: true,
-        };
+        } as any;
 
         return {
           ...prev,
-          scenes: newScenes,
-        };
+          scenes: newScenes as any,
+        } as any;
       });
       setIsModified(true);
     },
@@ -104,7 +104,7 @@ export function useSceneEditor(options: UseSceneEditorOptions = {}) {
         const sceneIndex = prev.scenes.findIndex(s => s.scene_id === sceneId);
         if (sceneIndex === -1) return prev;
 
-        const oldScene = prev.senes[sceneIndex];
+        const oldScene = prev.scenes[sceneIndex];
 
         versionManager.recordMultipleChanges(sceneId, changes, source);
 
@@ -118,12 +118,12 @@ export function useSceneEditor(options: UseSceneEditorOptions = {}) {
           ...oldScene,
           ...updates,
           is_modified: true,
-        };
+        } as any;
 
         return {
           ...prev,
-          scenes: newScenes,
-        };
+          scenes: newScenes as any,
+        } as any;
       });
       setIsModified(true);
     },

@@ -59,8 +59,8 @@ export const AIReplanModal: React.FC<AIReplanModalProps> = ({
     const fullPrompt = [visualPrompt, customPrompt].filter(Boolean).join(' ');
     
     onSubmit(
-      fullPrompt || scene.visual_prompt,
-      scene.audio_prompt
+      fullPrompt || scene.visual_prompt || '',
+      scene.audio_prompt || ''
     );
   };
 

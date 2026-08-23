@@ -589,12 +589,21 @@ export const BulletPoints: React.FC<{
  * **(IMPLICATIONS - Visuals broaden to a global map with data flowing between countries.)**
  * **(FINAL SCREEN: Logo + SUBSCRIBE button)**
  */
-export const parseScriptVisuals = (script: string): ScriptVisual[] => {
+export interface ParsedVisual {
+  line: number;
+  raw: string;
+  type: string;
+  content: Record<string, string | string[]>;
+}
+
+type VisualContent = Record<string, string | string[]>;
+
+export const parseScriptVisuals = (script: string): ParsedVisual[] => {
   if (!script || typeof script !== 'string' || !script.trim()) {
     return [];
   }
 
-  const visuals: ScriptVisual[] = [];
+  const visuals: ParsedVisual[] = [];
   const lines = script.split('\n');
   
   for (let i = 0; i < lines.length; i++) {

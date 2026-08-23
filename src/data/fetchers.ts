@@ -21,7 +21,6 @@ const CRYPTO_ID_MAP: Record<string, string> = {
   AAVE: "aave",
   XRP: "ripple",
   DOGE: "dogecoin",
-  ADA: "cardano",
   ATOM: "cosmos",
   LTC: "litecoin",
 };
